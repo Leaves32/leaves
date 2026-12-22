@@ -63,10 +63,20 @@ h3{font-size:clamp(25px,2.3vw,32px)}
 .fir{background:#fff}
 
 .past{background:var(--bg)}
-.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 ol{list-style:none}ol li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;padding-block:20px;border-top:1px solid var(--line)}
 ol time{font-weight:600}
-.side{display:grid;gap:28px;align-content:start}.side h3{margin-bottom:6px;font-size:24px}
+.side{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,3.5vw,48px);border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px);padding-top:28px}
+.tree .by{margin-top:6px}.grow{position:relative;display:grid;gap:26px;padding:22px 0 44px;margin-top:6px}
+.grow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+h4{font:500 22px/1.25 var(--serif);margin:0 0 6px;padding-left:92px}ul{list-style:none;margin:0;padding:0}.grow li{padding:5px 0 5px 132px;line-height:1.4}
+.grow path{fill:none;stroke:var(--ink);stroke-linecap:round}.grow .trunk{fill:var(--ink);stroke:none}
+.grow .lf{fill:var(--ink);stroke:var(--bg);stroke-width:.8;transform-box:fill-box;transform-origin:0 100%;animation:sway 5s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.9s)}
+.grow .lf.o{fill:var(--bg);stroke:var(--hot);stroke-width:1.4}
+@keyframes sway{from{rotate:-7deg}to{rotate:8deg}}
+.go .trunk{animation:up 1.8s cubic-bezier(.4,0,.2,1) backwards}@keyframes up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.go .tw{stroke-dasharray:1;animation:tw .9s ease-out backwards;animation-delay:var(--t)}@keyframes tw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.go .lf{animation:open .7s cubic-bezier(.2,1.4,.4,1) backwards,sway 5s ease-in-out infinite alternate;animation-delay:calc(var(--t) + .6s),calc(var(--n)*-.9s)}@keyframes open{from{scale:0}}.side h3{margin-bottom:6px;font-size:24px}
 
 footer{background:#0e0f0e;color:#f1f1ee}
 footer .in{padding-block:clamp(56px,8vw,104px)}
@@ -74,8 +84,9 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 .to{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .to a{border:1px solid #f1f1ee;font-weight:600;text-decoration:none;padding:11px 24px}.to a:hover{background:#f1f1ee;color:#0e0f0e}
 
+@media(max-width:1000px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-.stage,.way .in,.cols{grid-template-columns:minmax(0,1fr)}
+.stage,.way .in,.cols,.side{grid-template-columns:minmax(0,1fr)}
 .o[lang=ja]{font-size:min(6vw,25px)}nav .opt{display:none}.fig{order:-1;height:min(40svh,88vw)}.stage{gap:8px;align-content:start}.seal{font-size:19px;padding:7px}.bio{margin-top:12px}
 .pick{gap:0 20px}#pause{margin-left:0}
 .way .in{min-height:0}.way .art{height:92vw;order:-1}.cut{display:none}nav #lang{margin-left:auto!important}.tate{font-size:min(9vw,40px);justify-self:start}
@@ -156,13 +167,22 @@ ol li{grid-template-columns:minmax(0,1fr)}}
 <li><time>2018–2020</time><div><h3><span lang="en">Software Engineer, Azenta Life Sciences</span><span lang="zh">软件工程师，Azenta Life Sciences</span></h3><p class="by"><span lang="en">Suzhou, China</span><span lang="zh">中国苏州</span></p><p><span lang="en">Built and maintained a sample management system for biotech clients with ASP.NET MVC and SQL Server.</span><span lang="zh">用 ASP.NET MVC 和 SQL Server 为生物科技客户开发和维护样本管理系统。</span></p></div></li>
 <li><time>2014–2017</time><div><h3><span lang="en">BSc, Computer and Information Sciences</span><span lang="zh">计算机与信息科学学士</span></h3><p class="by"><span lang="en">Auckland University of Technology, New Zealand</span><span lang="zh">新西兰奥克兰理工大学</span></p></div></li>
 </ol>
+<div class="tree"><h3><span lang="en">AI skill tree</span><span lang="zh">AI 技能树</span></h3>
+<p class="by"><span lang="en">Solid leaves are skills I use now. Red outlines are still growing.</span><span lang="zh">实心叶子是现在在用的技能，红色空心叶子还在生长。</span></p>
+<div class="grow"><svg aria-hidden="true"></svg>
+<div class="limb"><h4><span lang="en">Building with AI</span><span lang="zh">用 AI 开发</span></h4><ul><li>Claude Code</li><li><span lang="en">Prompts and task breakdown</span><span lang="zh">提示词与任务拆解</span></li><li><span lang="en">Fast working prototypes</span><span lang="zh">快速做出可用原型</span></li></ul></div>
+<div class="limb"><h4><span lang="en">Evaluating AI</span><span lang="zh">评估 AI</span></h4><ul><li><span lang="en">AI training and data evaluation</span><span lang="zh">AI 训练与数据评估</span></li><li><span lang="en">Checking output against sources</span><span lang="zh">对照来源核查输出</span></li></ul></div>
+<div class="limb"><h4><span lang="en">AI in daily business</span><span lang="zh">AI 业务应用</span></h4><ul><li><span lang="en">Bilingual content workflows</span><span lang="zh">双语内容流程</span></li><li><span lang="en">Rule checks with human approval</span><span lang="zh">规则检查加人工审核</span></li><li><span lang="en">Cost estimates for AI tools</span><span lang="zh">AI 工具成本测算</span></li></ul></div>
+<div class="limb new"><h4><span lang="en">Growing next</span><span lang="zh">正在生长</span></h4><ul><li><span lang="en">Agents and MCP tools</span><span lang="zh">智能体与 MCP 工具</span></li><li><span lang="en">Language model APIs in business tools</span><span lang="zh">把大模型 API 接入业务工具</span></li></ul></div>
+</div></div>
+</div>
 <div class="side">
 <div><h3><span lang="en">Languages</span><span lang="zh">语言</span></h3><p><span lang="en">Mandarin (native), English (fluent)</span><span lang="zh">普通话（母语）、英语（流利）</span></p></div>
 <div><h3><span lang="en">Data and analysis</span><span lang="zh">数据与分析</span></h3><p><span lang="en">SQL, data migration and validation, requirements, documentation, Excel</span><span lang="zh">SQL、数据迁移与校验、需求分析、文档撰写、Excel</span></p></div>
 <div><h3><span lang="en">Building</span><span lang="zh">开发</span></h3><p>JavaScript, TypeScript, React, Next.js, Supabase, ASP.NET MVC</p></div>
 <div><h3><span lang="en">How I work</span><span lang="zh">工作方式</span></h3><p><span lang="en">I build with AI tools, one step at a time, and put a working demo online early so people can try it.</span><span lang="zh">借助 AI 工具一步一步开发，尽早把能用的演示放到网上让大家试。</span></p></div>
 </div>
-</div></div></section>
+</div></section>
 </main>
 
 <footer id="contact"><div class="in">
@@ -177,10 +197,19 @@ const root=document.documentElement,q=new URLSearchParams(location.search).get('
 let saved=null;try{saved=localStorage.getItem('home-lang')}catch{}
 const setLang=l=>{root.lang=l};
 setLang([q,saved].find(l=>l==='en'||l==='zh')||(navigator.language.startsWith('zh')?'zh':'en'));
-$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(layout)};
+$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(()=>{layout();drawTree()})};
 
 const tate=$('.tate');tate.innerHTML=[...tate.getAttribute('aria-label')].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c}</i>`+(c==='、'?'<br>':'')).join('');
 
+/* The skill tree is drawn to fit the list: trunk first, then limbs, twigs and leaves */
+const grow=$('.grow'),drawTree=()=>{const b=grow.getBoundingClientRect(),h=b.height,X=y=>26+10*Math.sin(y/h*5+.6),mid=e=>{const r=e.getBoundingClientRect();return r.top-b.top+Math.min(r.height/2,16)};
+let l='',m='',n=0;const top=mid($('h4',grow))+30;for(let y=h;y>=top;y-=4){const w=1.2+8*Math.pow((y-top)/(h-top),.8)+(y>h-60?Math.pow((y-h+60)/60,2.6)*13:0);l+=`L${X(y)-w} ${y}`;m=`L${X(y)+w} ${y}`+m}
+let o=`<path class="trunk" d="M${(l+m).slice(1)}Z"/>`;
+for(const g of $$('.limb',grow)){const li=$$('li',g),y0=mid($('h4',g)),y1=mid(li.at(-1))+26,x1=X(y1),nw=g.classList.contains('new'),t=(1-y1/h)*1.5,B=k=>[(1-k)**3*x1+3*(1-k)**2*k*(x1+30)+3*(1-k)*k*k*64+k**3*82,(1-k)**3*y1+3*(1-k)**2*k*(y1-14)+3*(1-k)*k*k*(y0+34)+k**3*y0];
+o+=`<path class="tw" pathLength="1" style="--t:${t}s" stroke-width="3" d="M${x1} ${y1}C${x1+30} ${y1-14} 64 ${y0+34} 82 ${y0}"/>`;
+li.forEach((e,i)=>{const y=mid(e);let k=0;while(k<1&&B(k)[1]>y+13)k+=.02;const[x,v]=B(k),tt=t+.3+(li.length-i)*.15;
+o+=`<path class="tw" pathLength="1" style="--t:${tt}s" stroke-width="1.5" d="M${x} ${v}Q${x+14} ${y+5} 98 ${y+4}"/><path class="lf${nw?' o':''}" style="--t:${tt}s;--n:${n++}" d="M98 ${y+5}C99 ${y-6} 108 ${y-11} 124 ${y-10} 122 ${y+3} 112 ${y+9} 98 ${y+5}Z"/>`})}
+$('svg',grow).innerHTML=o};
 let moving=!matchMedia('(prefers-reduced-motion:reduce)').matches,mx=-1e4,my=-1e4,px=.5;
 const fit=(c)=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;return[r.width,r.height,d]};
 
@@ -260,15 +289,15 @@ $('#pause').onclick=()=>{moving=!moving;label();moving?(t0=now-6,last=0,requestA
 let last=0;
 const tick=ms=>{if(!moving)return;const dt=last?Math.min((ms-last)/16.67,2.5):1;last=ms;now+=dt/60;
 if(seen.top){if(now-t0>11)go((cur+1)%3);stepLeaves(dt)}if(seen.stoa)marble();if(seen.cube)cube();requestAnimationFrame(tick)};
-const size=()=>{layout();[SW,SH,SDp]=fit(sc);[KW,KH,KD]=fit(kc);marble();cube()};
+const size=()=>{layout();drawTree();[SW,SH,SDp]=fit(sc);[KW,KH,KD]=fit(kc);marble();cube()};
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;px=e.clientX/innerWidth});
 document.addEventListener('pointerleave',()=>{mx=my=-1e4});addEventListener('pointerup',e=>{if(e.pointerType==='touch')mx=my=-1e4});
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id)seen[e.target.id]=e.isIntersecting;else if(e.isIntersecting)e.target.classList.add('go')}},{threshold:.01});
 for(const e of[$('#top'),sc,kc])io.observe(e);
-const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('go')},{threshold:.35});io2.observe($('.mus'));
+const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('go')},{threshold:.25});io2.observe($('.mus'));io2.observe(grow);
 size();aim();for(const p of P){p.x=R()*W*1.1-W*.1;p.y=R()*H*1.2-H*.3}label();
 if(moving)requestAnimationFrame(tick);else snap();
-let rw=innerWidth;const ro=new ResizeObserver(()=>size());ro.observe($('#top'));
+let rw=innerWidth;const ro=new ResizeObserver(()=>size());ro.observe($('#top'));const rt=new ResizeObserver(drawTree);rt.observe(grow);
 document.fonts?.ready.then(size);
 }
 </script>
