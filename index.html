@@ -507,10 +507,13 @@ const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#3
 const GALLERY=[
 {f:'dismas/hero.webp',w:1091,h:1991,href:'gallery/dismas/',t:{en:'Dismas',zh:'Dismas'},n:{en:'Darkest Dungeon II. Open his page',zh:'《Darkest Dungeon II》，打开人物页'}},
 {f:'musashi/card.webp',w:736,h:818,href:'gallery/musashi/',t:{en:'Miyamoto Musashi',zh:'宫本武藏'},n:{en:'Vagabond. Open his page',zh:'《浪客行》，打开人物页'}},
+{f:'hornet/card.webp',w:1560,h:1201,href:'gallery/hornet/',t:{en:'Hornet',zh:'大黄蜂'},n:{en:'Hollow Knight: Silksong. Open her page',zh:'《空洞骑士：丝之歌》，打开人物页'}},
 {f:'night-road-desktop.jpg',w:2560,h:1440,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for computers',zh:'壁纸，电脑版'}},
 {f:'night-road-phone.jpg',w:1170,h:2532,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}},
 {f:'crossing-desktop.jpg',w:2560,h:1440,t:{en:'The Crossing',zh:'渡'},n:{en:'Wallpaper for computers',zh:'壁纸，电脑版'}},
-{f:'crossing-phone.jpg',w:1170,h:2532,t:{en:'The Crossing',zh:'渡'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}}];
+{f:'crossing-phone.jpg',w:1170,h:2532,t:{en:'The Crossing',zh:'渡'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}},
+{f:'thread-desktop.jpg',w:2560,h:1440,t:{en:'One Thread',zh:'一线'},n:{en:'Wallpaper for computers',zh:'壁纸，电脑版'}},
+{f:'thread-phone.jpg',w:1170,h:2532,t:{en:'One Thread',zh:'一线'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}}];
 const two=o=>`<span lang="en">${o.en}</span><span lang="zh">${o.zh}</span>`,cap=g=>two(g.t)+(g.n?`<small>${two(g.n)}</small>`:''),look=$('.look'),roll=$('.roll'),BIG=GALLERY.filter(g=>!g.href);let pic=0;
 $('.paper').innerHTML=GALLERY.map(g=>`<figure><${g.href?`a href="${g.href}"`:'button type="button"'}><img loading="lazy" src="gallery/${g.f}" width="${g.w}" height="${g.h}" alt="${g.t.en===g.t.zh?g.t.en:g.t.en+' '+g.t.zh}"></${g.href?'a':'button'}><figcaption>${cap(g)}</figcaption></figure>`).join('');
 const view=i=>{pic=(i+BIG.length)%BIG.length;const g=BIG[pic],m=$('img',look);m.src='gallery/'+g.f;m.alt=g.t.en+' '+g.t.zh;$('p',look).innerHTML=cap(g);if(!look.open)look.showModal()};

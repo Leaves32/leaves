@@ -19,7 +19,16 @@ const FIGURES = [
     [.53, .27, .19, .17, 0, .0042, 1.2, 0],           // breath
     [.13, .70, .15, .22, .022, .004, 1.4, .4],        // reeds
     [.29, .76, .10, .17, .017, .004, 1.55, 1.5],
-    [.92, .76, .08, .15, .017, .004, 1.45, 2.8]]}];
+    [.92, .76, .08, .15, .017, .004, 1.45, 2.8]]},
+  {at: ['hornet/hornet.webp', 'hornet/card.webp'], air: 'silk', parts: [
+    [.77, .19, .20, .16, .013, .016, 1.1, 0],         // silk, upper loop
+    [.07, .32, .09, .13, .012, .008, 1.2, 1.4],       // silk, by the mask
+    [.78, .50, .10, .13, .013, .008, 1.15, 2.4],      // silk, behind the needle
+    [.12, .83, .11, .14, .012, .010, 1.05, .7],       // silk, lower loop
+    [.33, .88, .17, .07, .006, .010, 1.05, 1.6],
+    [.47, .43, .10, .13, .012, .009, 1.7, .4],        // cloak, back edge
+    [.36, .74, .12, .09, .013, .004, 1.5, 1.8],       // cloak, hem
+    [.34, .54, .28, .30, 0, .0042, 1.3, 0]]}];        // breath
 const N = 8;
 const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const FRAG = `precision highp float;varying vec2 v;uniform sampler2D pic;uniform float t;uniform vec4 a[${N}];uniform vec4 b[${N}];
@@ -73,6 +82,13 @@ function air(box, img, fig) {
     return t => { x.clearRect(0, 0, W, H); for (const l of L) { const q = ((t + 4 + l.lag * 2.1) % (l.len + 3)) / l.len; if (q > 1) continue;
       const X = W * (l.x - q * .72) + Math.sin(q * 9 + l.r) * W * .05, Y = H * (-.04 + q * .98);
       x.save(); x.translate(X, Y); x.rotate(Math.sin(q * 11 + l.r) * 1.1 + l.r); x.scale(l.s * W / 480, l.s * W / 480 * (.45 + .55 * Math.abs(Math.cos(q * 8 + l.r)))); x.globalAlpha = .82 * Math.min(1, q * 8, (1 - q) * 5); x.fillStyle = '#141514'; x.fill(LEAF); x.restore(); } };
+  }
+  if (fig.air === 'silk') {   // loose threads, drifting through
+    const S = [0, 1, 2, 3].map(i => ({len: 15 + i * 2.6, lag: i * 5.3, y: [.24, .62, .42, .80][i], l: [.34, .26, .22, .30][i], r: i * 2.1}));
+    return t => { x.clearRect(0, 0, W, H); x.lineCap = 'round'; for (const s of S) { const q = ((t + 5 + s.lag) % (s.len + 2)) / s.len; if (q > 1) continue;
+      const X = W * (1.05 - q * 1.35), Y = H * (s.y - q * .10), n = 26;
+      x.strokeStyle = '#fff'; x.globalAlpha = .9 * Math.min(1, q * 6, (1 - q) * 6); x.lineWidth = Math.max(1, W * .0022); x.beginPath();
+      for (let i = 0; i <= n; i++) { const u = i / n, a = X + u * s.l * W, b = Y + Math.sin(u * 5 - t * .9 + s.r) * H * .032 * (1 - u * .5) + Math.sin(u * 2.2 - t * .35) * H * .02; i ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke(); } x.globalAlpha = 1; };
   }
   return t => { x.clearRect(0, 0, W, H); const w = img.offsetWidth, X0 = img.offsetLeft + w * fig.from[0], Y0 = H - box.clientHeight + img.offsetTop + img.offsetHeight * fig.from[1], n = 30, life = 6;
     for (let i = 0; i < n; i++) { const q = (t / life + i / n) % 1, turn = Math.floor(t / life + i / n) * 1.3 + i * .12, r = w * (.013 + .062 * q);
