@@ -119,7 +119,7 @@ nav:has(.opt:focus-visible) .opt:not(:focus-visible) em{opacity:0}.opt:focus-vis
 .roll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;padding:14px max(5vw,16px,(100vw - 1240px)/2) 18px}
 .paper{display:flex;width:max-content;background:#fff;border-inline:16px solid var(--ink);padding:36px 40px 24px;gap:40px;--h:clamp(260px,50vh,500px);box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
 .paper figure{flex:none}.paper :is(button,a){display:block;padding:0}.paper img{height:var(--h);width:auto;transition:opacity .25s}.paper :is(button,a):hover img{opacity:.86}
-.paper figcaption,.look p{font:400 19px/1.35 var(--serif);margin-top:14px}.paper small,.look small{display:block;font:15px/1.5 "Hanken Grotesk","PingFang SC",sans-serif;color:var(--mute)}
+.paper .sway{position:absolute;pointer-events:none;transition:opacity .25s}.paper a:hover .sway{opacity:.86}.paper figcaption,.look p{font:400 19px/1.35 var(--serif);margin-top:14px}.paper small,.look small{display:block;font:15px/1.5 "Hanken Grotesk","PingFang SC",sans-serif;color:var(--mute)}
 .look{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:20px clamp(16px,4vw,56px);background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8;--ink:#f1f1ee;--bg:#0e0f0e}.look[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
 .look img{width:100%;height:100%;object-fit:contain}.look .bar{display:flex;gap:8px;justify-content:flex-end}.look p{margin:0;text-align:center}
 @media(max-width:760px){.gh>div+div{display:none}.roll{padding:0 5vw;overflow:visible}.paper{width:auto;flex-direction:column;border-inline:0;border-block:14px solid var(--ink);padding:24px 18px;gap:32px}.paper :is(button,a),.paper img{width:100%;height:auto}}
@@ -506,8 +506,11 @@ const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#3
 /* Pictures live in gallery/. w and h are the file's real size; t is the title, n a short line such as place and year. href, if given, opens a page of its own instead of the large view. An empty list hides the page. */
 const GALLERY=[
 {f:'dismas/hero.webp',w:1091,h:1991,href:'gallery/dismas/',t:{en:'Dismas',zh:'Dismas'},n:{en:'Darkest Dungeon II. Open his page',zh:'《Darkest Dungeon II》，打开人物页'}},
+{f:'musashi/card.webp',w:736,h:818,href:'gallery/musashi/',t:{en:'Miyamoto Musashi',zh:'宫本武藏'},n:{en:'Vagabond. Open his page',zh:'《浪客行》，打开人物页'}},
 {f:'night-road-desktop.jpg',w:2560,h:1440,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for computers',zh:'壁纸，电脑版'}},
-{f:'night-road-phone.jpg',w:1170,h:2532,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}}];
+{f:'night-road-phone.jpg',w:1170,h:2532,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}},
+{f:'crossing-desktop.jpg',w:2560,h:1440,t:{en:'The Crossing',zh:'渡'},n:{en:'Wallpaper for computers',zh:'壁纸，电脑版'}},
+{f:'crossing-phone.jpg',w:1170,h:2532,t:{en:'The Crossing',zh:'渡'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}}];
 const two=o=>`<span lang="en">${o.en}</span><span lang="zh">${o.zh}</span>`,cap=g=>two(g.t)+(g.n?`<small>${two(g.n)}</small>`:''),look=$('.look'),roll=$('.roll'),BIG=GALLERY.filter(g=>!g.href);let pic=0;
 $('.paper').innerHTML=GALLERY.map(g=>`<figure><${g.href?`a href="${g.href}"`:'button type="button"'}><img loading="lazy" src="gallery/${g.f}" width="${g.w}" height="${g.h}" alt="${g.t.en===g.t.zh?g.t.en:g.t.en+' '+g.t.zh}"></${g.href?'a':'button'}><figcaption>${cap(g)}</figcaption></figure>`).join('');
 const view=i=>{pic=(i+BIG.length)%BIG.length;const g=BIG[pic],m=$('img',look);m.src='gallery/'+g.f;m.alt=g.t.en+' '+g.t.zh;$('p',look).innerHTML=cap(g);if(!look.open)look.showModal()};
@@ -533,5 +536,6 @@ let rw=innerWidth;const ro=new ResizeObserver(()=>size());ro.observe($('#top'));
 document.fonts?.ready.then(size);
 }
 </script>
+<script src="gallery/alive.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+/* Quiet motion for the gallery's figures. Everything here stops under prefers-reduced-motion. */
+@property --drawn{syntax:"<angle>";inherits:false;initial-value:360deg}
+.him{--px:0;--py:0}
+body>nav,.hero>div:first-child{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+.him .enso{-webkit-mask:conic-gradient(from 27deg,#000 var(--drawn),transparent calc(var(--drawn) + 5deg));mask:conic-gradient(from 27deg,#000 var(--drawn),transparent calc(var(--drawn) + 5deg));animation:draw 2.1s .25s cubic-bezier(.5,.05,.25,1) backwards,breathe 11s 2.4s ease-in-out infinite;transform:translate(calc(var(--px)*-10px),calc(var(--py)*-7px))}
+.him>:is(img,.sway){transform:translate(calc(var(--px)*6px),0);animation:arrive 1.5s .1s ease-out backwards}
+}
+@media(max-width:820px){.him{margin-top:44px}}
+@keyframes draw{from{--drawn:0deg}to{--drawn:360deg}}
+@keyframes breathe{50%{scale:1.018}}
+@keyframes arrive{from{opacity:0;filter:blur(7px)}}
+.sway,.air{position:absolute;pointer-events:none}
+.air{left:0;bottom:0;width:100%;height:calc(100% + 130px)}
