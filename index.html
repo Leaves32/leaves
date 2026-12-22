@@ -7,7 +7,7 @@
 <meta name="description" content="Leaves. I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.">
 <meta property="og:title" content="Leaves">
 <meta property="og:description" content="I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23b3261a'/%3E%3Cpath d='M7 25C6 13 13 6 26 6 26 19 19 26 7 25ZM7 25 19 13' fill='%23fff' stroke='%23b3261a' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23dededb'/%3E%3Cpath d='M7 59Q27 28 59 5 41 41 7 59Z' fill='%23a82117'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,10 @@ nav a,nav button{white-space:nowrap;flex:none}nav a{text-decoration:none;font-we
 #snd{display:inline-flex;align-items:center;gap:10px;font-weight:600;border:1px solid var(--ink);padding:0 14px}
 #snd i{display:flex;align-items:center;gap:3px;height:16px}#snd i b{width:2px;height:16px;background:currentColor;scale:1 .2}
 #snd[aria-pressed=true] i b{scale:1 .6;animation:wave 1.7s ease-in-out infinite alternate}#snd[aria-pressed=true] b:nth-child(2){animation-delay:-.6s}#snd[aria-pressed=true] b:nth-child(3){animation-delay:-1.2s}@keyframes wave{from{scale:1 .2}to{scale:1 1}}
-#snd.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;background:var(--bg);color:var(--ink)}
+#play{position:relative;display:flex;flex:none}#tune{border:1px solid var(--ink);border-left:0;padding:0 11px;display:grid;place-items:center}#tune[aria-expanded=true] svg{rotate:180deg}
+#tunes{position:absolute;right:0;top:calc(100% + 6px);z-index:9;width:max-content;min-width:100%;background:#fff;border:1px solid var(--ink);padding:6px 0}#tunes[hidden]{display:none}.float #tunes{top:auto;bottom:calc(100% + 6px)}
+nav #tunes button{display:block;width:100%;min-height:44px;padding:0 20px 0 16px;border:0;border-left:4px solid transparent;text-align:left;color:#141514;background:none}nav #tunes button:hover{background:#ecece9}nav #tunes button[aria-pressed=true]{border-left-color:#a82117;font-weight:600}nav #tunes button:focus-visible{outline:2px solid #141514;outline-offset:-3px}
+#play.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;background:var(--bg);color:var(--ink)}
 #lang{font-weight:600;border:1px solid;padding:0 14px}
 .stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:12px 24px}
 .fig{height:min(74svh,46vw)}
@@ -122,7 +125,7 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 
 @media(max-width:1160px){.rack .in{grid-template-columns:minmax(0,1fr);padding-block:24px 40px}}
 @media(max-width:1000px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1000px){nav{gap:0 18px}nav{flex-wrap:wrap}nav .opt{order:10;font-size:15px}nav #n1{flex-basis:100%;height:0;padding:0;overflow:hidden;visibility:hidden}nav #snd{margin-left:auto}[data-view] nav #snd{margin-left:0}}
+@media(max-width:1000px){nav{gap:0 18px}nav{flex-wrap:wrap}nav .opt{order:10;font-size:15px}nav #n1{flex-basis:100%;height:0;padding:0;overflow:hidden;visibility:hidden}nav #play{margin-left:auto}[data-view] nav #play{margin-left:0}}
 @media(max-width:360px){nav{gap:0 11px}nav .opt{font-size:14px}}
 @media(max-width:760px){footer .in{padding-bottom:104px}
 .stage,.way .in,.cols,.side,.work,.duo{grid-template-columns:minmax(0,1fr)}
@@ -138,7 +141,7 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 <header id="top">
 <canvas id="leaves" aria-hidden="true"></canvas>
 <nav class="in">
-<button id="snd" type="button" aria-pressed="false" style="order:8"><i aria-hidden="true"><b></b><b></b><b></b></i><span lang="en">Music</span><span lang="zh">音乐</span></button>
+<div id="play" style="order:8"><button id="snd" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span lang="en">Music</span><span lang="zh">音乐</span></button><button id="tune" type="button" aria-expanded="false" aria-controls="tunes" aria-label="Choose music 选曲"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.500 6 6.500 11 1.500" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div id="tunes" role="group" aria-label="Music 音乐" hidden></div></div>
 <button id="lang" type="button" style="order:9"><span lang="en">中文</span><span lang="zh">English</span></button>
 <a class="home" href="#top">Leaves</a>
 <a class="opt" href="#ways" id="n1"><span lang="en">Principles</span><span lang="zh">信条</span></a>
@@ -379,61 +382,33 @@ kx.beginPath();id.forEach((m,q)=>{const p=v[m],z=1+p[2]*.035;q?kx.lineTo(p[0]*S*
 const g=70+175*l;kx.fillStyle=core?`rgb(${110+95*l},${22+22*l},${14+16*l})`:`rgb(${g},${g},${g-2})`;kx.fill();kx.strokeStyle=core?'#6d120b':'#141514';kx.stroke()}}};
 
 /* Music: original and generated live, so no two visits sound the same. One voice per principle. */
-/*music*/
-const makeMusic=(ac,out)=>{const D3=146.83,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],st=n=>Math.pow(2,n/12),sr=ac.sampleRate;
-const G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},O=(f,to,t,e,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);if(e)o.stop(e);return o};
-const wet=ac.createConvolver(),ir=ac.createBuffer(2,sr*5.5,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<d.length;i++){const k=i/d.length;l+=(Math.random()*2-1-l)*(.5-.42*k);d[i]=l*Math.pow(1-k,3.2)}}
-wet.buffer=ir;wet.connect(G(.9,out));
-let bus;const fresh=()=>{bus=ac.createGain();bus.connect(G(.75,out));bus.connect(wet)};fresh();
-const noise=ac.createBuffer(1,sr*3,sr);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-const drone=t=>{const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=260;const g=G(0,out);f.connect(g);f.connect(G(.25,wet));g.gain.setTargetAtTime(.5,t,3);
-[[.5,.15],[.5015,.11],[.75,.05],[1,.055],[1.003,.04]].forEach(([k,v],i)=>{const a=G(v,f);O(D3*k,a,t);O(.05+i*.017,G(v*.45,a.gain),t)})};
-/* plucked string (koto, lyre) */
-const cache={},pluck=(f,t,v,soft=.5)=>{const key=f.toFixed(1)+soft;let b=cache[key];const N=Math.round(sr/f-.5);
-if(!b){b=cache[key]=ac.createBuffer(1,sr*5,sr);const d=b.getChannelData(0);let l=0,m=0,q=0;for(let i=0;i<N;i++){l+=(Math.random()*2-1-l)*soft;d[i]=l}for(let i=0;i<N;i++)m+=d[i]/N;for(let i=0;i<N;i++)d[i]-=m;
-const k=Math.pow(.001,1/(f*4.6));for(let i=N;i<d.length;i++)d[i]=k*.5*(d[i-N]+(i>N?d[i-N-1]:0));for(const x of d)q=Math.max(q,Math.abs(x));for(let i=0;i<d.length;i++)d[i]*=Math.min(1,(d.length-i)/sr)/q}
-const s=ac.createBufferSource();s.buffer=b;s.playbackRate.value=f*(N+.5)/sr;const g=G(0,bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);s.connect(g);s.start(t)};
-/* breathy bamboo flute that slides into and out of each note */
-const flute=(f,t,d,v)=>{const g=G(0,bus),e=t+d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.75,t+.35);g.gain.linearRampToValueAtTime(v,t+d*.55);g.gain.linearRampToValueAtTime(0,e);
-[[1,1],[2,.22],[3,.1],[4,.03]].forEach(([k,a])=>{const o=O(f*k,G(a,g),t,e+.1);o.detune.setValueAtTime(-85,t);o.detune.linearRampToValueAtTime(0,t+.28);o.detune.setValueAtTime(0,e-.45);o.detune.linearRampToValueAtTime(-45,e);
-const w=G(0,o.detune);w.gain.setValueAtTime(0,t+d*.35);w.gain.linearRampToValueAtTime(17,t+d*.75);O(4.6,w,t,e+.1)});
-const n=ac.createBufferSource(),b=ac.createBiquadFilter();n.buffer=noise;n.loop=true;b.type='bandpass';b.frequency.value=f*2;b.Q.value=2.2;n.connect(b);b.connect(G(.2,g));n.start(t,Math.random()*2);n.stop(e+.1)};
-const bell=(f,t,v,d,parts)=>parts.forEach(([k,a,q])=>{const g=G(0,bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(1e-4,t+d*q);O(f*k,g,t,t+d*q+.1)});
-const BOWL=[[1,1,1],[1.004,.7,1],[2.71,.35,.6],[5.15,.12,.3]],PURE=[[1,1,1],[2,.22,.6],[3,.07,.35]];
-let turn=0;
-const P=[
-/* Musashi: flute and low koto in the miyako-bushi scale, with long silences */
-t=>{turn++;if(turn%2)bell(D3,t,.12,9,BOWL);pluck(D3/2,t+.3,.4,.3);let u=t+1.8;const m=pick([[7,8,7,5],[0,1,0],[5,7,5,1,0],[12,8,7],[7,5,1,0]]);
-m.forEach((n,i)=>{const d=rnd(1.5,2.2)*(i===m.length-1?1.8:1);flute(D3*2*st(n),u,d+.25,.105);if(Math.random()<.4)pluck(D3*st(pick([0,5,7])),u+d*.5,.22,.35);u+=d});
-[0,7,12].forEach((n,i)=>Math.random()<.6&&pluck(D3*st(n),u+.7+i*.5,.22,.35));return u-t+rnd(3.2,4.6)},
-/* Stoicism: slow lyre chords, steady as breathing */
-t=>{let u=t;for(const c of pick([[[0,7,12,15],[-2,5,10,14]],[[5,9,12,17],[0,7,14,15]],[[-4,3,8,12],[-2,5,9,14]]])){const w=rnd(.52,.66);[...c,c[2],c[1]].forEach((n,i)=>pluck(D3*st(n),u+i*w+rnd(0,.04),i?.26:.36,.42));
-c.slice(0,3).forEach(n=>{const g=G(0,bus);g.gain.setValueAtTime(0,u);g.gain.linearRampToValueAtTime(.022,u+2);g.gain.linearRampToValueAtTime(0,u+6);O(D3*st(n),g,u,u+6.1,'triangle')});
-pluck(D3*2*st(pick([0,3,5,7,10])),u+w*6.5,.2,.45);u+=w*6.5+1.9}return u-t+rnd(1,2)},
-/* First principles: whole-number ratios only, two voices turning 3 against 2 */
-t=>{bell(D3/2,t,.13,8,PURE);const a=[1,3/2,2,5/2],b=[3,5/2,4,3,15/4,9/2],k=Math.random()*6|0;for(let i=0;i<8;i++)bell(D3*a[(i+k)%4],t+i*1.5,.085,4.5,PURE);for(let i=0;i<5;i++)bell(D3*b[(i+k)%6],t+.75+i*2.25,.05,5,PURE);return 13.5}];
-return{drone,phrase:(m,t)=>P[m](t),cut:t=>{bus.gain.setTargetAtTime(0,t,.5);fresh()}}};
-/*end*/
-let ac=null,mu,vol,timer,mood=0,on=false,back=false;
-const next=()=>{clearTimeout(timer);if(!on)return;const d=mu.phrase(mood,ac.currentTime+.12);timer=setTimeout(next,d*1000)};
-const shift=k=>{if(k===mood)return;mood=k;if(!on)return;clearTimeout(timer);mu.cut(ac.currentTime);timer=setTimeout(next,900)};
-const music=async v=>{on=v;$('#snd').setAttribute('aria-pressed',v);clearTimeout(timer);
-if(v){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(ac.destination);vol=ac.createGain();vol.gain.value=0;vol.connect(c);mu=makeMusic(ac,vol);mu.drone(ac.currentTime)}
-await ac.resume();if(!on)return;vol.gain.cancelScheduledValues(ac.currentTime);vol.gain.setTargetAtTime(.8,ac.currentTime,.9);next()}
-else if(ac){vol.gain.cancelScheduledValues(ac.currentTime);vol.gain.setTargetAtTime(0,ac.currentTime,.25);mu.cut(ac.currentTime);timer=setTimeout(()=>ac.suspend(),1400)}};
+/* Background music: starts with the first tune, then plays through the list */
+const TUNES=[['empty-mountain','Empty mountain','空山'],['still-water','Still water','静水'],['dusk','Dusk','暮色'],['sea-of-clouds','Sea of clouds','云海'],['in-motion','In motion','运行']];
+const au=new Audio();au.preload='none';
+let on=false,back=false,tune=-1,fade;
+const ramp=(to,ms,done)=>{clearInterval(fade);const from=au.volume,t=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t)/ms);au.volume=from+(to-from)*k;if(k===1){clearInterval(fade);done&&done()}},40)};
+const mark=()=>{$('#snd').setAttribute('aria-pressed',on);$$('#tunes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===Math.max(tune,0)))};
+const music=v=>{on=v;mark();if(v){if(tune<0){tune=0;au.src='music/'+TUNES[0][0]+'.m4a';au.volume=0}au.play().then(()=>ramp(1,1200),()=>{if(on&&au.error){on=false;mark()}})}else ramp(0,500,()=>au.pause())};
+const choose=k=>{const go=()=>{tune=k;au.src='music/'+TUNES[k][0]+'.m4a';au.volume=0;music(true)};if(on&&!au.paused&&k!==tune)ramp(0,400,go);else if(k!==tune)go();else music(true)};
+au.onended=()=>setTimeout(()=>{if(on)choose((tune+1)%TUNES.length)},1500);
+const menu=v=>{$('#tunes').hidden=!v;$('#tune').setAttribute('aria-expanded',v)};
+$('#tunes').innerHTML=TUNES.map(t=>`<button type="button"><span lang="en">${t[1]}</span><span lang="zh">${t[2]}</span></button>`).join('');
+$$('#tunes button').forEach((b,i)=>b.onclick=()=>{choose(i);menu(false);$('#tune').focus({preventScroll:true})});
+$('#tune').onclick=()=>menu($('#tunes').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('#play'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tunes').hidden){menu(false);$('#tune').focus()}});mark();
 $('#snd').onclick=()=>music(!on);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){back=on;if(on)music(false)}else if(back)music(true)});
-new IntersectionObserver(([e])=>$('#snd').classList.toggle('float',!e.isIntersecting)).observe($('nav'));
-const io3=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)shift($$('.way').indexOf(e.target))},{threshold:.5});$$('.way').forEach(e=>io3.observe(e));
+new IntersectionObserver(([e])=>$('#play').classList.toggle('float',!e.isIntersecting)).observe($('nav'));
 
 const seen={top:true},go=(k)=>{cur=k;t0=now;aim();$$('.say blockquote').forEach((b,i)=>b.classList.toggle('on',i===k));
 $$('.pick [aria-pressed]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));if(!moving)snap()};
-$$('.pick [aria-pressed]').forEach((b,i)=>b.onclick=()=>{go(i);shift(i)});
+$$('.pick [aria-pressed]').forEach((b,i)=>b.onclick=()=>go(i));
 const label=()=>{$('#pause').innerHTML=moving?'<span lang="en">Pause motion</span><span lang="zh">暂停动画</span>':'<span lang="en">Play motion</span><span lang="zh">播放动画</span>';$('.pick').classList.toggle('run',moving);root.classList.toggle('still',!moving)};
 $('#pause').onclick=()=>{moving=!moving;label();moving?(t0=now-6,last=0,requestAnimationFrame(tick)):snap()};
 let last=0;
 const tick=ms=>{if(!moving)return;const dt=last?Math.min((ms-last)/16.67,2.5):1;last=ms;now+=dt/60;
-if(seen.top&&!root.dataset.view){if(now-t0>11){go((cur+1)%3);mood=cur};stepLeaves(dt)}if(seen.stoa)marble();if(seen.cube)cube();requestAnimationFrame(tick)};
+if(seen.top&&!root.dataset.view){if(now-t0>11)go((cur+1)%3);stepLeaves(dt)}if(seen.stoa)marble();if(seen.cube)cube();requestAnimationFrame(tick)};
 const size=()=>{layout();drawTree();[SW,SH,SDp]=fit(sc);[KW,KH,KD]=fit(kc);marble();cube()};
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;px=e.clientX/innerWidth});
 document.addEventListener('pointerleave',()=>{mx=my=-1e4});addEventListener('pointerup',e=>{if(e.pointerType==='touch')mx=my=-1e4});
