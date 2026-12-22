@@ -118,11 +118,11 @@ nav:has(.opt:focus-visible) .opt:not(:focus-visible) em{opacity:0}.opt:focus-vis
 .gb{border:1px solid var(--ink);width:52px;height:48px;display:grid;place-items:center}.gb:hover{background:var(--ink);color:var(--bg)}.gb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 .roll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;padding:14px max(5vw,16px,(100vw - 1240px)/2) 18px}
 .paper{display:flex;width:max-content;background:#fff;border-inline:16px solid var(--ink);padding:36px 40px 24px;gap:40px;--h:clamp(260px,50vh,500px);box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
-.paper figure{flex:none}.paper button{display:block;padding:0}.paper img{height:var(--h);width:auto;transition:opacity .25s}.paper button:hover img{opacity:.86}
+.paper figure{flex:none}.paper :is(button,a){display:block;padding:0}.paper img{height:var(--h);width:auto;transition:opacity .25s}.paper :is(button,a):hover img{opacity:.86}
 .paper figcaption,.look p{font:400 19px/1.35 var(--serif);margin-top:14px}.paper small,.look small{display:block;font:15px/1.5 "Hanken Grotesk","PingFang SC",sans-serif;color:var(--mute)}
 .look{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:20px clamp(16px,4vw,56px);background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8;--ink:#f1f1ee;--bg:#0e0f0e}.look[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
 .look img{width:100%;height:100%;object-fit:contain}.look .bar{display:flex;gap:8px;justify-content:flex-end}.look p{margin:0;text-align:center}
-@media(max-width:760px){.gh>div+div{display:none}.roll{padding:0 5vw;overflow:visible}.paper{width:auto;flex-direction:column;border-inline:0;border-block:14px solid var(--ink);padding:24px 18px;gap:32px}.paper button,.paper img{width:100%;height:auto}}
+@media(max-width:760px){.gh>div+div{display:none}.roll{padding:0 5vw;overflow:visible}.paper{width:auto;flex-direction:column;border-inline:0;border-block:14px solid var(--ink);padding:24px 18px;gap:32px}.paper :is(button,a),.paper img{width:100%;height:auto}}
 
 .past{background:var(--bg)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
@@ -503,11 +503,14 @@ I’d recommend it to anyone who cares about social issues.`,zh:`翻开它，是
 {t:{en:'How to Stop Worrying and Start Living',zh:'人性的优点'},a:{en:'Dale Carnegie, 1948',zh:'戴尔·卡耐基，1948'},s:{en:'Carnegie',zh:'卡耐基'},about:{en:'Practical ways to handle worry, starting with living one day at a time.',zh:'应对忧虑的实用方法，第一条就是只活在今天。'},review:{en:'',zh:''}},
 {t:{en:'The Diary of a CEO',zh:'The Diary of a CEO'},a:{en:'Steven Bartlett, 2023',zh:'史蒂文·巴特利特，2023'},s:{en:'Bartlett',zh:'巴特利特'},about:{en:'Thirty-three laws of business and life from the host of the podcast of the same name.',zh:'同名播客主持人总结的 33 条商业与人生法则。'},review:{en:'',zh:''}}];
 const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#34373a','#f1f1ee'],['#ecece9','#141514'],['#777b76','#fff'],['#a9aca7','#141514'],['#454845','#f1f1ee'],['#cfd0cc','#141514'],['#5d615d','#fff']],WID=[62,56,74,66,70,64,72,60,68,76],HEI=[372,344,400,360,384,408,352,376,416,366];
-/* Pictures live in gallery/. w and h are the file's real size; t is the title, n a short line such as place and year. An empty list hides the page. */
-const GALLERY=[];
-const two=o=>`<span lang="en">${o.en}</span><span lang="zh">${o.zh}</span>`,cap=g=>two(g.t)+(g.n?`<small>${two(g.n)}</small>`:''),look=$('.look'),roll=$('.roll');let pic=0;
-$('.paper').innerHTML=GALLERY.map(g=>`<figure><button type="button"><img loading="lazy" src="gallery/${g.f}" width="${g.w}" height="${g.h}" alt="${g.t.en} ${g.t.zh}"></button><figcaption>${cap(g)}</figcaption></figure>`).join('');
-const view=i=>{pic=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[pic],m=$('img',look);m.src='gallery/'+g.f;m.alt=g.t.en+' '+g.t.zh;$('p',look).innerHTML=cap(g);if(!look.open)look.showModal()};
+/* Pictures live in gallery/. w and h are the file's real size; t is the title, n a short line such as place and year. href, if given, opens a page of its own instead of the large view. An empty list hides the page. */
+const GALLERY=[
+{f:'dismas/hero.webp',w:1091,h:1991,href:'gallery/dismas/',t:{en:'Dismas',zh:'Dismas'},n:{en:'Darkest Dungeon II. Open his page',zh:'《Darkest Dungeon II》，打开人物页'}},
+{f:'night-road-desktop.jpg',w:2560,h:1440,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for computers',zh:'壁纸，电脑版'}},
+{f:'night-road-phone.jpg',w:1170,h:2532,t:{en:'Night Road',zh:'夜路'},n:{en:'Wallpaper for phones',zh:'壁纸，手机版'}}];
+const two=o=>`<span lang="en">${o.en}</span><span lang="zh">${o.zh}</span>`,cap=g=>two(g.t)+(g.n?`<small>${two(g.n)}</small>`:''),look=$('.look'),roll=$('.roll'),BIG=GALLERY.filter(g=>!g.href);let pic=0;
+$('.paper').innerHTML=GALLERY.map(g=>`<figure><${g.href?`a href="${g.href}"`:'button type="button"'}><img loading="lazy" src="gallery/${g.f}" width="${g.w}" height="${g.h}" alt="${g.t.en===g.t.zh?g.t.en:g.t.en+' '+g.t.zh}"></${g.href?'a':'button'}><figcaption>${cap(g)}</figcaption></figure>`).join('');
+const view=i=>{pic=(i+BIG.length)%BIG.length;const g=BIG[pic],m=$('img',look);m.src='gallery/'+g.f;m.alt=g.t.en+' '+g.t.zh;$('p',look).innerHTML=cap(g);if(!look.open)look.showModal()};
 $$('.paper button').forEach((e,i)=>e.onclick=()=>view(i));$$('[data-to]').forEach(e=>e.onclick=()=>view(pic+ +e.dataset.to));$('[data-shut]').onclick=()=>look.close();
 look.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d)view(pic+d)};$$('[data-go]').forEach(e=>e.onclick=()=>roll.scrollBy({left:e.dataset.go*innerWidth*.7,behavior:'smooth'}));
 if(!GALLERY.length)$('nav a[href="#gallery"]').remove();

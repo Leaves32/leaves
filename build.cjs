@@ -81,7 +81,8 @@ copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);copy.innerHT
 for (const b of BOOKS) if (!fs.existsSync(at('covers', slug(b) + '.jpg'))) console.log('missing cover:', slug(b));
 const done = BOOKS.filter(b => b.review.en || b.review.zh);
 for (const b of done) { fs.mkdirSync(at('books', slug(b)), { recursive: true }); fs.writeFileSync(at('books', slug(b), 'index.html'), page(b)); console.log('books/' + slug(b)); }
-fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, ...done.map(b => `${SITE}books/${slug(b)}/`)].map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+const rooms = fs.existsSync(at('gallery')) ? fs.readdirSync(at('gallery')).filter(r => fs.existsSync(at('gallery', r, 'index.html'))) : [];
+fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, ...done.map(b => `${SITE}books/${slug(b)}/`), ...rooms.map(r => `${SITE}gallery/${r}/`)].map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 /* Sharing images, 1200 x 630, photographed from the site itself */
 if (process.env.PLAYWRIGHT) (async () => {
