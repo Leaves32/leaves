@@ -111,7 +111,7 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--hot);te
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 ol{list-style:none}ol li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;padding-block:20px;border-top:1px solid var(--line)}
 ol time{font-weight:600}
-.side{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,3.5vw,48px);border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px);padding-top:28px}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3.5vw,48px);border-top:1px solid var(--line);margin-top:clamp(28px,4vw,48px);padding-top:28px}
 .tree .by{margin-top:6px}.grow{position:relative;display:grid;gap:26px;padding:22px 0 44px;margin-top:6px}
 .grow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 h4{font:500 22px/1.25 var(--serif);margin:0 0 6px;padding-left:92px}ul{list-style:none;margin:0;padding:0}.grow li{padding:5px 0 5px 132px;line-height:1.4}
@@ -130,7 +130,6 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 .to a{border:1px solid #f1f1ee;font-weight:600;text-decoration:none;padding:11px 24px}.to a:hover{background:#f1f1ee;color:#0e0f0e}
 
 @media(max-width:1160px){.rack .in{grid-template-columns:minmax(0,1fr);padding-block:24px 40px}}
-@media(max-width:1000px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){nav{gap:0 18px}nav{flex-wrap:wrap}nav .opt{order:10;font-size:15px}nav #n1{flex-basis:100%;height:0;padding:0;overflow:hidden;visibility:hidden}nav #play{margin-left:auto}[data-view] nav #play{margin-left:0}}
 @media(max-width:360px){nav{gap:0 11px}nav .opt{font-size:14px}nav #snd{padding:0 10px;gap:7px}nav #tune{padding:0 8px}nav #lang{padding:0 10px}[data-view] nav .home{font-size:26px}}
 @media(max-width:760px){footer .in{padding-bottom:104px}
@@ -232,7 +231,6 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 <div><h3><span lang="en">Languages</span><span lang="zh">语言</span></h3><p><span lang="en">Mandarin (native), English (fluent)</span><span lang="zh">普通话（母语）、英语（流利）</span></p></div>
 <div><h3><span lang="en">Data and analysis</span><span lang="zh">数据与分析</span></h3><p><span lang="en">SQL, data migration and validation, requirements, documentation, Excel</span><span lang="zh">SQL、数据迁移与校验、需求分析、文档撰写、Excel</span></p></div>
 <div><h3><span lang="en">Building</span><span lang="zh">开发</span></h3><p>JavaScript, TypeScript, React, Next.js, Supabase, ASP.NET MVC</p></div>
-<div><h3><span lang="en">How I work</span><span lang="zh">工作方式</span></h3><p><span lang="en">I build with AI tools, one step at a time, and put a working demo online early so people can try it.</span><span lang="zh">借助 AI 工具一步一步开发，尽早把能用的演示放到网上让大家试。</span></p></div>
 </div>
 </div></section>
 <section class="view" id="projects"><div class="in">
@@ -456,8 +454,8 @@ I’d recommend it to anyone who wants to change but doesn’t know where to sta
 
 推荐给想改变却不知道从哪里开始的人，也推荐给总是三分钟热度的人，比如我。`}},
 {t:{en:'Work, Consumerism and the New Poor',zh:'工作、消费主义和新穷人'},a:{en:'Zygmunt Bauman, 1998',zh:'齐格蒙特·鲍曼，1998'},s:{en:'Bauman',zh:'鲍曼'},about:{en:'How a society of producers became a society of consumers, and what being poor means in each.',zh:'社会如何从生产者社会变成消费者社会，“贫穷”的含义又怎样随之改变。'},review:{en:'',zh:''}},
-{t:{en:'Cognitive Awakening',zh:'认知觉醒'},a:{en:'Zhou Ling (in Chinese)',zh:'周岭'},s:{en:'Zhou Ling',zh:'周岭'},about:{en:'How the brain works, and how attention and self-awareness can drive change.',zh:'从大脑的运作方式讲起，谈如何用专注力和元认知推动自我改变。'},review:{en:'',zh:''}},
-{t:{en:'Underlying Logic',zh:'底层逻辑'},a:{en:'Liu Run (in Chinese)',zh:'刘润'},s:{en:'Liu Run',zh:'刘润'},about:{en:'A business consultant looks for the logic that stays the same while circumstances change.',zh:'一位商业顾问在不断变化的现象背后，寻找不变的逻辑。'},review:{en:'',zh:''}},
+{card:1,t:{en:'Cognitive Awakening',zh:'认知觉醒'},a:{en:'Zhou Ling (in Chinese)',zh:'周岭'},s:{en:'Zhou Ling',zh:'周岭'},about:{en:'How the brain works, and how attention and self-awareness can drive change.',zh:'从大脑的运作方式讲起，谈如何用专注力和元认知推动自我改变。'},review:{en:'',zh:''}},
+{card:1,t:{en:'Underlying Logic',zh:'底层逻辑'},a:{en:'Liu Run (in Chinese)',zh:'刘润'},s:{en:'Liu Run',zh:'刘润'},about:{en:'A business consultant looks for the logic that stays the same while circumstances change.',zh:'一位商业顾问在不断变化的现象背后，寻找不变的逻辑。'},review:{en:'',zh:''}},
 {t:{en:'How to Stop Worrying and Start Living',zh:'人性的优点'},a:{en:'Dale Carnegie, 1948',zh:'戴尔·卡耐基，1948'},s:{en:'Carnegie',zh:'卡耐基'},about:{en:'Practical ways to handle worry, starting with living one day at a time.',zh:'应对忧虑的实用方法，第一条就是只活在今天。'},review:{en:'',zh:''}},
 {t:{en:'The Diary of a CEO',zh:'The Diary of a CEO'},a:{en:'Steven Bartlett, 2023',zh:'史蒂文·巴特利特，2023'},s:{en:'Bartlett',zh:'巴特利特'},about:{en:'Thirty-three laws of business and life from the host of the podcast of the same name.',zh:'同名播客主持人总结的 33 条商业与人生法则。'},review:{en:'',zh:''}}];
 const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#34373a','#f1f1ee'],['#ecece9','#141514'],['#777b76','#fff'],['#a9aca7','#141514'],['#454845','#f1f1ee'],['#cfd0cc','#141514'],['#5d615d','#fff']],WID=[62,56,74,66,70,64,72,60,68,76],HEI=[372,344,400,360,384,408,352,376,416,366];
@@ -468,7 +466,7 @@ shelf.innerHTML=BOOKS.map((b,i)=>`<button class="spine${b.review.en||b.review.zh
 function showBook(){const l=root.lang,b=BOOKS[book];$$('.spine').forEach((e,i)=>{e.setAttribute('aria-pressed',i===book);e.firstChild.textContent=BOOKS[i].t[l];e.lastChild.textContent=BOOKS[i].s[l]});
 $('#bt').textContent=b.t[l];$('#ba').textContent=b.a[l];$('#bb').textContent=b.about[l];
 const v=b.review[l]||b.review.zh||b.review.en;$('#rev').textContent=v||(l==='zh'?'还没写。':'Not written yet.');$('#rev').classList.toggle('none',!v);
-const own=$('#own'),slug=b.t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),cv=$('#cv'),src='covers/'+slug+'.jpg';own.hidden=!v;own.href='books/'+slug+'/';if(cv.getAttribute('src')!==src)cv.src=src;cv.alt=l==='zh'?'《'+b.t.zh+'》封面':'Cover of '+b.t.en;const n=NAMES[root.dataset.view];document.title=n?n[l]+' · Leaves':'Leaves'}
+const own=$('#own'),slug=b.t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),cv=$('#cv'),src='covers/'+slug+'.jpg';own.hidden=!v;own.href='books/'+slug+'/';if(cv.getAttribute('src')!==src)cv.src=src;/* card: no English edition, so the picture is a title card made for this site */cv.alt=l==='zh'?'《'+b.t.zh+'》'+(b.card?'书名卡':'封面'):(b.card?'Title card for ':'Cover of ')+b.t.en;const n=NAMES[root.dataset.view];document.title=n?n[l]+' · Leaves':'Leaves'}
 $$('.spine').forEach((e,i)=>e.onclick=()=>{book=i;showBook()});showBook();
 
 const route=first=>{const h=location.hash.slice(1),v=NAMES[h]?h:'',was=root.dataset.view||'';if(v)root.dataset.view=v;else if(h!=='contact')delete root.dataset.view;
