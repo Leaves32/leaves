@@ -385,19 +385,26 @@ const g=70+175*l;kx.fillStyle=core?`rgb(${110+95*l},${22+22*l},${14+16*l})`:`rgb
 /* Background music: starts with the first tune, then plays through the list */
 const TUNES=[['empty-mountain','Empty mountain','空山'],['still-water','Still water','静水'],['dusk','Dusk','暮色'],['sea-of-clouds','Sea of clouds','云海'],['in-motion','In motion','运行']];
 const au=new Audio();au.preload='none';
+const desk=matchMedia('(hover:hover) and (pointer:fine)').matches,LOUD=desk?.35:1; /* quieter on computers, where it starts by itself */
 let on=false,back=false,tune=-1,fade;
 const ramp=(to,ms,done)=>{clearInterval(fade);const from=au.volume,t=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t)/ms);au.volume=from+(to-from)*k;if(k===1){clearInterval(fade);done&&done()}},40)};
 const mark=()=>{$('#snd').setAttribute('aria-pressed',on);$$('#tunes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===Math.max(tune,0)))};
-const music=v=>{on=v;mark();if(v){if(tune<0){tune=0;au.src='music/'+TUNES[0][0]+'.m4a';au.volume=0}au.play().then(()=>ramp(1,1200),()=>{if(on&&au.error){on=false;mark()}})}else ramp(0,500,()=>au.pause())};
+const music=v=>{on=v;mark();if(v){if(tune<0){tune=0;au.src='music/'+TUNES[0][0]+'.m4a';au.volume=0}au.play().then(()=>ramp(LOUD,1200),e=>{if(on&&(au.error||e.name==='NotAllowedError')){on=false;mark()}})}else ramp(0,500,()=>au.pause())};
 const choose=k=>{const go=()=>{tune=k;au.src='music/'+TUNES[k][0]+'.m4a';au.volume=0;music(true)};if(on&&!au.paused&&k!==tune)ramp(0,400,go);else if(k!==tune)go();else music(true)};
 au.onended=()=>setTimeout(()=>{if(on)choose((tune+1)%TUNES.length)},1500);
 const menu=v=>{$('#tunes').hidden=!v;$('#tune').setAttribute('aria-expanded',v)};
 $('#tunes').innerHTML=TUNES.map(t=>`<button type="button"><span lang="en">${t[1]}</span><span lang="zh">${t[2]}</span></button>`).join('');
-$$('#tunes button').forEach((b,i)=>b.onclick=()=>{choose(i);menu(false);$('#tune').focus({preventScroll:true})});
+$$('#tunes button').forEach((b,i)=>b.onclick=()=>{choose(i);keep(true);menu(false);$('#tune').focus({preventScroll:true})});
 $('#tune').onclick=()=>menu($('#tunes').hidden);
 document.addEventListener('click',e=>{if(!e.target.closest('#play'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#tunes').hidden){menu(false);$('#tune').focus()}});mark();
-$('#snd').onclick=()=>music(!on);
+const keep=v=>{try{v?localStorage.removeItem('home-music'):localStorage.setItem('home-music','off')}catch{}};
+$('#snd').onclick=()=>{music(!on);keep(on)};
+/* On computers, try to play on arrival. Browsers often block that, so the first click or key press starts it instead.
+   A visitor who turned the music off is left in peace next time. */
+let quiet=null;try{quiet=localStorage.getItem('home-music')}catch{}
+if(desk&&quiet!=='off'){const off=()=>{removeEventListener('click',first,true);removeEventListener('keydown',first,true)},first=e=>{if(e.key==='Escape')return;off();if(!on&&!e.target.closest?.('#play'))music(true)};
+addEventListener('click',first,true);addEventListener('keydown',first,true);if(document.hidden)back=true;else music(true)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){back=on;if(on)music(false)}else if(back)music(true)});
 new IntersectionObserver(([e])=>$('#play').classList.toggle('float',!e.isIntersecting)).observe($('nav'));
 
