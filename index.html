@@ -27,7 +27,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #top{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 #leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 nav{position:relative;display:flex;align-items:center;gap:6px 28px;padding-block:14px}
-nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a,nav button{white-space:nowrap;flex:none}nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#snd{display:inline-flex;align-items:center;gap:10px;font-weight:600;border:1px solid var(--ink);padding:0 14px}
+#snd i{display:flex;align-items:center;gap:3px;height:16px}#snd i b{width:2px;height:16px;background:currentColor;scale:1 .2}
+#snd[aria-pressed=true] i b{scale:1 .6;animation:wave 1.7s ease-in-out infinite alternate}#snd[aria-pressed=true] b:nth-child(2){animation-delay:-.6s}#snd[aria-pressed=true] b:nth-child(3){animation-delay:-1.2s}@keyframes wave{from{scale:1 .2}to{scale:1 1}}
+#snd.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;background:var(--bg);color:var(--ink)}
 #lang{font-weight:600;border:1px solid;padding:0 14px}
 .stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:12px 24px}
 .fig{height:min(74svh,46vw)}
@@ -62,6 +66,37 @@ h3{font-size:clamp(25px,2.3vw,32px)}
 .sto{background:#bfc1bd;--mute:#3a3d3a}
 .fir{background:#fff}
 
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3.5vw,48px)}
+article{display:flex;flex-direction:column;gap:10px}
+article.big{grid-column:1/-1}.duo>div{align-self:center}
+.pic{display:block;overflow:hidden;margin-bottom:8px;background:#fff}
+.pic img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .8s,filter .5s}
+@media(hover:hover){.pic img{filter:grayscale(1) contrast(1.05)}article:hover .pic img,.pic:focus-visible img{filter:none}.pic:hover img{transform:scale(1.03)}}
+.duo{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(16px,3vw,40px);align-items:end}
+article p{max-width:62ch}.by{color:var(--mute);font-size:15px}
+.go2{display:flex;flex-wrap:wrap;gap:4px 24px}.go2 a{font-weight:600;color:var(--hot);padding-block:9px;text-underline-offset:5px}
+.go2 a.src{color:var(--mute);font-weight:500}
+.book{grid-column:1/-1;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,36px)}
+
+
+/* Projects and Book reviews are views of this page, so the music keeps playing between them */
+#n1{margin-left:auto}[data-view] #n1{margin-left:0}.view{display:none}.home{display:none;font:400 30px/1 var(--serif)}
+[data-view] #top{min-height:0}[data-view] :is(#leaves,.stage,.pick,#ways,#past){display:none}[data-view] nav .home{display:block;margin-right:auto}
+[data-view=projects] #projects,[data-view=books] #books{display:block}
+nav [aria-current]{text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:7px}
+.view h1{font-size:clamp(48px,6vw,84px);outline:0}.view{padding-top:clamp(28px,4vw,56px)}
+.lead{font:400 clamp(19px,1.5vw,22px)/1.5 var(--serif);max-width:36em;margin:14px 0 clamp(28px,3vw,40px)}
+#books{padding-bottom:0}
+.rack{background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8}.rack .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:48px}
+.hold{overflow-x:auto;overflow-y:hidden;padding-top:30px}.shelf{display:flex;align-items:flex-end;gap:4px;width:max-content;border-bottom:12px solid #2f322f}
+.rack h2{font-size:clamp(32px,3.6vw,52px);margin:0 0 12px}.rack .t{margin-top:20px}
+.spine{flex:none;writing-mode:vertical-rl;width:var(--w);height:var(--h);padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font:500 20px/1.15 var(--serif);color:var(--c);background:linear-gradient(90deg,#0005,#0000 14%,#fff2 32%,#0000 55%,#0004),var(--b);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.spine small{font:500 13px/1 "Hanken Grotesk","PingFang SC",sans-serif;opacity:.85;white-space:nowrap}
+.spine:hover{transform:translateY(-12px)}.spine[aria-pressed=true]{--b:#a82117!important;--c:#fff!important;transform:translateY(-26px)}
+.spine:focus-visible{outline-color:#fff;outline-offset:-5px}
+.note{background:#fff;padding-block:clamp(36px,5vw,72px)}
+#rev{font:400 20px/1.7 var(--serif);max-width:38em;margin-top:12px;white-space:pre-line}#rev.none{color:var(--mute)}
+
 .past{background:var(--bg)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 ol{list-style:none}ol li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;padding-block:20px;border-top:1px solid var(--line)}
@@ -84,13 +119,16 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 .to{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .to a{border:1px solid #f1f1ee;font-weight:600;text-decoration:none;padding:11px 24px}.to a:hover{background:#f1f1ee;color:#0e0f0e}
 
+@media(max-width:1160px){.rack .in{grid-template-columns:minmax(0,1fr);padding-block:24px 40px}}
 @media(max-width:1000px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){nav{gap:0 18px}nav{flex-wrap:wrap}nav .opt{order:10;font-size:15px}nav #n1{flex-basis:100%;height:0;padding:0;overflow:hidden;visibility:hidden}nav #snd{margin-left:auto}[data-view] nav #snd{margin-left:0}}
+@media(max-width:360px){nav{gap:0 11px}nav .opt{font-size:14px}}
 @media(max-width:760px){
-.stage,.way .in,.cols,.side{grid-template-columns:minmax(0,1fr)}
-.o[lang=ja]{font-size:min(6vw,25px)}nav .opt{display:none}.fig{order:-1;height:min(40svh,88vw)}.stage{gap:8px;align-content:start}.seal{font-size:19px;padding:7px}.bio{margin-top:12px}
+.stage,.way .in,.cols,.side,.work,.duo{grid-template-columns:minmax(0,1fr)}
+.o[lang=ja]{font-size:min(6vw,25px)}.fig{order:-1;height:min(40svh,88vw)}.stage{gap:8px;align-content:start}.seal{font-size:19px;padding:7px}.bio{margin-top:12px}
 .pick{gap:0 20px}#pause{margin-left:0}
-.way .in{min-height:0}.way .art{height:92vw;order:-1}.cut{display:none}nav #lang{margin-left:auto!important}.tate{font-size:min(9vw,40px);justify-self:start}
-ol li{grid-template-columns:minmax(0,1fr)}}
+.way .in{min-height:0}.way .art{height:92vw;order:-1}.cut{display:none}.tate{font-size:min(9vw,40px);justify-self:start}
+.duo .pic:last-child:not(:first-child){display:none}ol li{grid-template-columns:minmax(0,1fr)}}
 .still *{animation:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -99,9 +137,13 @@ ol li{grid-template-columns:minmax(0,1fr)}}
 <header id="top">
 <canvas id="leaves" aria-hidden="true"></canvas>
 <nav class="in">
+<button id="snd" type="button" aria-pressed="false" style="order:8"><i aria-hidden="true"><b></b><b></b><b></b></i><span lang="en">Music</span><span lang="zh">音乐</span></button>
 <button id="lang" type="button" style="order:9"><span lang="en">中文</span><span lang="zh">English</span></button>
-<a href="#ways" class="opt" style="margin-left:auto"><span lang="en">Principles</span><span lang="zh">信条</span></a>
+<a class="home" href="#top">Leaves</a>
+<a class="opt" href="#ways" id="n1"><span lang="en">Principles</span><span lang="zh">信条</span></a>
 <a class="opt" href="#past"><span lang="en">Background</span><span lang="zh">经历</span></a>
+<a class="opt" href="#projects"><span lang="en">Projects</span><span lang="zh">项目</span></a>
+<a class="opt" href="#books"><span lang="en">Book reviews</span><span lang="zh">书评</span></a>
 <a class="opt" href="#contact"><span lang="en">Contact</span><span lang="zh">联系</span></a>
 </nav>
 <div class="in stage">
@@ -183,6 +225,60 @@ ol li{grid-template-columns:minmax(0,1fr)}}
 <div><h3><span lang="en">How I work</span><span lang="zh">工作方式</span></h3><p><span lang="en">I build with AI tools, one step at a time, and put a working demo online early so people can try it.</span><span lang="zh">借助 AI 工具一步一步开发，尽早把能用的演示放到网上让大家试。</span></p></div>
 </div>
 </div></section>
+<section class="view" id="projects"><div class="in">
+<h1 tabindex="-1"><span lang="en">Projects</span><span lang="zh">项目</span></h1>
+<p class="lead"><span lang="en">Everything here is live. Open one and try it.</span><span lang="zh">这里的项目都已上线，点开就能试用。</span></p>
+<div class="work">
+
+<article>
+<a class="pic" href="https://leaves32.github.io/stockroom-ledger/"><img loading="lazy" src="images/stock.jpg" width="1280" height="800" alt="Stockroom Ledger stock list"></a>
+<h3><span lang="en">Stockroom Ledger</span><span lang="zh">Stockroom Ledger 库存台账</span></h3>
+<p><span lang="en">Inventory for a small importer. Balances come from every recorded movement, and a shipment posts only when the picked count matches the order.</span><span lang="zh">给小型进口批发商用的库存系统。结余由每笔出入库算出，拣货数量和订单一致才能出库。</span></p>
+<p class="by"><span lang="en">English, Simplified and Traditional Chinese. Sample data.</span><span lang="zh">英文、简体和繁体中文。示例数据。</span></p>
+<div class="go2"><a href="https://leaves32.github.io/stockroom-ledger/"><span lang="en">Open the demo</span><span lang="zh">打开演示</span></a><a class="src" href="https://github.com/Leaves32/stockroom-ledger"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
+</article>
+
+<article>
+<a class="pic" data-zh="https://leaves32.github.io/realty-crm-demo/?lang=zh" href="https://leaves32.github.io/realty-crm-demo/"><img loading="lazy" src="images/crm.jpg" width="1280" height="800" alt="Realty Team CRM dashboard"></a>
+<h3><span lang="en">Realty Team CRM</span><span lang="zh">地产团队 CRM</span></h3>
+<p><span lang="en">Clients, a drag-and-drop deal board, follow-up reminders, listing matches and reports. Built to learn how mainstream CRMs are organized.</span><span lang="zh">客户管理、可拖动的交易看板、跟进提醒、房源匹配和报表。为学习主流 CRM 的结构而做。</span></p>
+<p class="by"><span lang="en">English and Chinese. All data is fictional. Plain HTML, CSS and JavaScript.</span><span lang="zh">中英双语，数据均为虚构。使用原生 HTML、CSS 和 JavaScript。</span></p>
+<div class="go2"><a data-zh="https://leaves32.github.io/realty-crm-demo/?lang=zh" href="https://leaves32.github.io/realty-crm-demo/"><span lang="en">Open the demo</span><span lang="zh">打开演示</span></a><a class="src" href="https://github.com/Leaves32/realty-crm-demo"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
+</article>
+
+<article>
+<a class="pic" href="https://leaves32.github.io/personality-town/"><img loading="lazy" src="images/town.jpg" width="1280" height="800" alt="Personality Town pixel-art home page"></a>
+<h3><span lang="en">Personality Town</span><span lang="zh">人格小镇</span></h3>
+<p><span lang="en">A pixel-art town where everyday situations, with follow-up questions that adapt to your answers, lead to a personal report. For reflection, not diagnosis.</span><span lang="zh">在像素小镇里回答日常情境题，系统会根据你的回答追问，最后生成一份报告。用于自我探索，不是专业测评。</span></p>
+<p class="by"><span lang="en">In Chinese. React, TypeScript, Vite.</span><span lang="zh">中文。使用 React、TypeScript 和 Vite。</span></p>
+<div class="go2"><a href="https://leaves32.github.io/personality-town/"><span lang="en">Visit the town</span><span lang="zh">进入小镇</span></a><a class="src" href="https://github.com/Leaves32/personality-town"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
+</article>
+
+<article>
+<a class="pic" href="https://leaves32.github.io/#/sql"><img loading="lazy" src="images/sql.jpg" width="1280" height="800" alt="SQL course lesson on INNER JOIN"></a>
+<h3><span lang="en">Family site and SQL course</span><span lang="zh">家庭网站与 SQL 课程</span></h3>
+<p><span lang="en">Our family blog, which also holds a full SQL course: 19 illustrated lessons, 2 projects and 104 exercises that run and grade themselves in the browser.</span><span lang="zh">我们家的博客，里面有一套完整的 SQL 课程：19 节图解课、2 个实战项目和 104 道练习，直接在浏览器里运行并自动批改。</span></p>
+<p class="by"><span lang="en">English, Chinese and Vietnamese. SQLite in the browser.</span><span lang="zh">中文、英文和越南语。在浏览器里运行 SQLite。</span></p>
+<div class="go2"><a href="https://leaves32.github.io/#/sql"><span lang="en">Start the course</span><span lang="zh">开始学 SQL</span></a><a href="https://leaves32.github.io/"><span lang="en">Family site</span><span lang="zh">家庭网站</span></a><a class="src" href="https://github.com/Leaves32/Leaves32.github.io"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
+</article>
+
+<article class="book">
+<h3>MySQL from Zero</h3>
+<p><span lang="en">A one-page MySQL tutorial for beginners. Edit each query right on the page, then try three practice questions per lesson.</span><span lang="zh">给零基础读者的单页 MySQL 教程。可以直接在页面上修改查询语句，每课配三道练习。</span></p>
+<div class="go2"><a href="https://claude.ai/artifact/1BAsnehG5KbdangJAdWRL9"><span lang="en">Open the tutorial</span><span lang="zh">打开教程</span></a></div>
+</article>
+</div></div></section>
+
+<section class="view" id="books"><div class="in">
+<h1 tabindex="-1"><span lang="en">Book reviews</span><span lang="zh">书评</span></h1>
+<p class="lead"><span lang="en">Books on my shelf. Pull one out to read about it.</span><span lang="zh">我书架上的书，抽出一本看看。</span></p>
+</div>
+<div class="rack"><div class="in">
+<div class="hold"><div class="shelf" role="group" aria-label="Bookshelf"></div></div>
+<div aria-live="polite"><h2 id="bt"></h2><p class="by" id="ba"></p><p class="t" id="bb"></p></div>
+</div></div>
+<div class="note"><div class="in"><h3><span lang="en">My review</span><span lang="zh">我的书评</span></h3><p id="rev"></p></div></div></section>
+
 </main>
 
 <footer id="contact"><div class="in">
@@ -197,12 +293,12 @@ const root=document.documentElement,q=new URLSearchParams(location.search).get('
 let saved=null;try{saved=localStorage.getItem('home-lang')}catch{}
 const setLang=l=>{root.lang=l};
 setLang([q,saved].find(l=>l==='en'||l==='zh')||(navigator.language.startsWith('zh')?'zh':'en'));
-$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(()=>{layout();drawTree()})};
+$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(()=>{layout();drawTree()});showBook()};
 
 const tate=$('.tate');tate.innerHTML=[...tate.getAttribute('aria-label')].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c}</i>`+(c==='、'?'<br>':'')).join('');
 
 /* The skill tree is drawn to fit the list: trunk first, then limbs, twigs and leaves */
-const grow=$('.grow'),drawTree=()=>{const b=grow.getBoundingClientRect(),h=b.height,X=y=>26+10*Math.sin(y/h*5+.6),mid=e=>{const r=e.getBoundingClientRect();return r.top-b.top+Math.min(r.height/2,16)};
+const grow=$('.grow'),drawTree=()=>{const b=grow.getBoundingClientRect(),h=b.height;if(!h)return;const X=y=>26+10*Math.sin(y/h*5+.6),mid=e=>{const r=e.getBoundingClientRect();return r.top-b.top+Math.min(r.height/2,16)};
 let l='',m='',n=0;const top=mid($('h4',grow))+30;for(let y=h;y>=top;y-=4){const w=1.2+8*Math.pow((y-top)/(h-top),.8)+(y>h-60?Math.pow((y-h+60)/60,2.6)*13:0);l+=`L${X(y)-w} ${y}`;m=`L${X(y)+w} ${y}`+m}
 let o=`<path class="trunk" d="M${(l+m).slice(1)}Z"/>`;
 for(const g of $$('.limb',grow)){const li=$$('li',g),y0=mid($('h4',g)),y1=mid(li.at(-1))+26,x1=X(y1),nw=g.classList.contains('new'),t=(1-y1/h)*1.5,B=k=>[(1-k)**3*x1+3*(1-k)**2*k*(x1+30)+3*(1-k)*k*k*64+k**3*82,(1-k)**3*y1+3*(1-k)**2*k*(y1-14)+3*(1-k)*k*k*(y0+34)+k**3*y0];
@@ -281,14 +377,62 @@ for(const[ax,id,sg2]of F){const n=rot(ax===0?sg2:0,ax===1?sg2:0,ax===2?sg2:0);if
 kx.beginPath();id.forEach((m,q)=>{const p=v[m],z=1+p[2]*.035;q?kx.lineTo(p[0]*S*z,p[1]*S*z):kx.moveTo(p[0]*S*z,p[1]*S*z)});kx.closePath();
 const g=70+175*l;kx.fillStyle=core?`rgb(${110+95*l},${22+22*l},${14+16*l})`:`rgb(${g},${g},${g-2})`;kx.fill();kx.strokeStyle=core?'#6d120b':'#141514';kx.stroke()}}};
 
+/* Music: original and generated live, so no two visits sound the same. One voice per principle. */
+/*music*/
+const makeMusic=(ac,out)=>{const D3=146.83,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],st=n=>Math.pow(2,n/12),sr=ac.sampleRate;
+const G=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},O=(f,to,t,e,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.connect(to);o.start(t);if(e)o.stop(e);return o};
+const wet=ac.createConvolver(),ir=ac.createBuffer(2,sr*5.5,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<d.length;i++){const k=i/d.length;l+=(Math.random()*2-1-l)*(.5-.42*k);d[i]=l*Math.pow(1-k,3.2)}}
+wet.buffer=ir;wet.connect(G(.9,out));
+let bus;const fresh=()=>{bus=ac.createGain();bus.connect(G(.75,out));bus.connect(wet)};fresh();
+const noise=ac.createBuffer(1,sr*3,sr);{const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+const drone=t=>{const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=260;const g=G(0,out);f.connect(g);f.connect(G(.25,wet));g.gain.setTargetAtTime(.5,t,3);
+[[.5,.15],[.5015,.11],[.75,.05],[1,.055],[1.003,.04]].forEach(([k,v],i)=>{const a=G(v,f);O(D3*k,a,t);O(.05+i*.017,G(v*.45,a.gain),t)})};
+/* plucked string (koto, lyre) */
+const cache={},pluck=(f,t,v,soft=.5)=>{const key=f.toFixed(1)+soft;let b=cache[key];const N=Math.round(sr/f-.5);
+if(!b){b=cache[key]=ac.createBuffer(1,sr*5,sr);const d=b.getChannelData(0);let l=0,m=0,q=0;for(let i=0;i<N;i++){l+=(Math.random()*2-1-l)*soft;d[i]=l}for(let i=0;i<N;i++)m+=d[i]/N;for(let i=0;i<N;i++)d[i]-=m;
+const k=Math.pow(.001,1/(f*4.6));for(let i=N;i<d.length;i++)d[i]=k*.5*(d[i-N]+(i>N?d[i-N-1]:0));for(const x of d)q=Math.max(q,Math.abs(x));for(let i=0;i<d.length;i++)d[i]*=Math.min(1,(d.length-i)/sr)/q}
+const s=ac.createBufferSource();s.buffer=b;s.playbackRate.value=f*(N+.5)/sr;const g=G(0,bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);s.connect(g);s.start(t)};
+/* breathy bamboo flute that slides into and out of each note */
+const flute=(f,t,d,v)=>{const g=G(0,bus),e=t+d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.75,t+.35);g.gain.linearRampToValueAtTime(v,t+d*.55);g.gain.linearRampToValueAtTime(0,e);
+[[1,1],[2,.22],[3,.1],[4,.03]].forEach(([k,a])=>{const o=O(f*k,G(a,g),t,e+.1);o.detune.setValueAtTime(-85,t);o.detune.linearRampToValueAtTime(0,t+.28);o.detune.setValueAtTime(0,e-.45);o.detune.linearRampToValueAtTime(-45,e);
+const w=G(0,o.detune);w.gain.setValueAtTime(0,t+d*.35);w.gain.linearRampToValueAtTime(17,t+d*.75);O(4.6,w,t,e+.1)});
+const n=ac.createBufferSource(),b=ac.createBiquadFilter();n.buffer=noise;n.loop=true;b.type='bandpass';b.frequency.value=f*2;b.Q.value=2.2;n.connect(b);b.connect(G(.2,g));n.start(t,Math.random()*2);n.stop(e+.1)};
+const bell=(f,t,v,d,parts)=>parts.forEach(([k,a,q])=>{const g=G(0,bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(1e-4,t+d*q);O(f*k,g,t,t+d*q+.1)});
+const BOWL=[[1,1,1],[1.004,.7,1],[2.71,.35,.6],[5.15,.12,.3]],PURE=[[1,1,1],[2,.22,.6],[3,.07,.35]];
+let turn=0;
+const P=[
+/* Musashi: flute and low koto in the miyako-bushi scale, with long silences */
+t=>{turn++;if(turn%2)bell(D3,t,.12,9,BOWL);pluck(D3/2,t+.3,.4,.3);let u=t+1.8;const m=pick([[7,8,7,5],[0,1,0],[5,7,5,1,0],[12,8,7],[7,5,1,0]]);
+m.forEach((n,i)=>{const d=rnd(1.5,2.2)*(i===m.length-1?1.8:1);flute(D3*2*st(n),u,d+.25,.105);if(Math.random()<.4)pluck(D3*st(pick([0,5,7])),u+d*.5,.22,.35);u+=d});
+[0,7,12].forEach((n,i)=>Math.random()<.6&&pluck(D3*st(n),u+.7+i*.5,.22,.35));return u-t+rnd(3.2,4.6)},
+/* Stoicism: slow lyre chords, steady as breathing */
+t=>{let u=t;for(const c of pick([[[0,7,12,15],[-2,5,10,14]],[[5,9,12,17],[0,7,14,15]],[[-4,3,8,12],[-2,5,9,14]]])){const w=rnd(.52,.66);[...c,c[2],c[1]].forEach((n,i)=>pluck(D3*st(n),u+i*w+rnd(0,.04),i?.26:.36,.42));
+c.slice(0,3).forEach(n=>{const g=G(0,bus);g.gain.setValueAtTime(0,u);g.gain.linearRampToValueAtTime(.022,u+2);g.gain.linearRampToValueAtTime(0,u+6);O(D3*st(n),g,u,u+6.1,'triangle')});
+pluck(D3*2*st(pick([0,3,5,7,10])),u+w*6.5,.2,.45);u+=w*6.5+1.9}return u-t+rnd(1,2)},
+/* First principles: whole-number ratios only, two voices turning 3 against 2 */
+t=>{bell(D3/2,t,.13,8,PURE);const a=[1,3/2,2,5/2],b=[3,5/2,4,3,15/4,9/2],k=Math.random()*6|0;for(let i=0;i<8;i++)bell(D3*a[(i+k)%4],t+i*1.5,.085,4.5,PURE);for(let i=0;i<5;i++)bell(D3*b[(i+k)%6],t+.75+i*2.25,.05,5,PURE);return 13.5}];
+return{drone,phrase:(m,t)=>P[m](t),cut:t=>{bus.gain.setTargetAtTime(0,t,.5);fresh()}}};
+/*end*/
+let ac=null,mu,vol,timer,mood=0,on=false,back=false;
+const next=()=>{clearTimeout(timer);if(!on)return;const d=mu.phrase(mood,ac.currentTime+.12);timer=setTimeout(next,d*1000)};
+const shift=k=>{if(k===mood)return;mood=k;if(!on)return;clearTimeout(timer);mu.cut(ac.currentTime);timer=setTimeout(next,900)};
+const music=async v=>{on=v;$('#snd').setAttribute('aria-pressed',v);clearTimeout(timer);
+if(v){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(ac.destination);vol=ac.createGain();vol.gain.value=0;vol.connect(c);mu=makeMusic(ac,vol);mu.drone(ac.currentTime)}
+await ac.resume();if(!on)return;vol.gain.cancelScheduledValues(ac.currentTime);vol.gain.setTargetAtTime(.8,ac.currentTime,.9);next()}
+else if(ac){vol.gain.cancelScheduledValues(ac.currentTime);vol.gain.setTargetAtTime(0,ac.currentTime,.25);mu.cut(ac.currentTime);timer=setTimeout(()=>ac.suspend(),1400)}};
+$('#snd').onclick=()=>music(!on);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){back=on;if(on)music(false)}else if(back)music(true)});
+new IntersectionObserver(([e])=>$('#snd').classList.toggle('float',!e.isIntersecting)).observe($('nav'));
+const io3=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)shift($$('.way').indexOf(e.target))},{threshold:.5});$$('.way').forEach(e=>io3.observe(e));
+
 const seen={top:true},go=(k)=>{cur=k;t0=now;aim();$$('.say blockquote').forEach((b,i)=>b.classList.toggle('on',i===k));
 $$('.pick [aria-pressed]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));if(!moving)snap()};
-$$('.pick [aria-pressed]').forEach((b,i)=>b.onclick=()=>go(i));
+$$('.pick [aria-pressed]').forEach((b,i)=>b.onclick=()=>{go(i);shift(i)});
 const label=()=>{$('#pause').innerHTML=moving?'<span lang="en">Pause motion</span><span lang="zh">暂停动画</span>':'<span lang="en">Play motion</span><span lang="zh">播放动画</span>';$('.pick').classList.toggle('run',moving);root.classList.toggle('still',!moving)};
 $('#pause').onclick=()=>{moving=!moving;label();moving?(t0=now-6,last=0,requestAnimationFrame(tick)):snap()};
 let last=0;
 const tick=ms=>{if(!moving)return;const dt=last?Math.min((ms-last)/16.67,2.5):1;last=ms;now+=dt/60;
-if(seen.top){if(now-t0>11)go((cur+1)%3);stepLeaves(dt)}if(seen.stoa)marble();if(seen.cube)cube();requestAnimationFrame(tick)};
+if(seen.top&&!root.dataset.view){if(now-t0>11){go((cur+1)%3);mood=cur};stepLeaves(dt)}if(seen.stoa)marble();if(seen.cube)cube();requestAnimationFrame(tick)};
 const size=()=>{layout();drawTree();[SW,SH,SDp]=fit(sc);[KW,KH,KD]=fit(kc);marble();cube()};
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;px=e.clientX/innerWidth});
 document.addEventListener('pointerleave',()=>{mx=my=-1e4});addEventListener('pointerup',e=>{if(e.pointerType==='touch')mx=my=-1e4});
@@ -297,6 +441,34 @@ for(const e of[$('#top'),sc,kc])io.observe(e);
 const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('go')},{threshold:.25});io2.observe($('.mus'));io2.observe(grow);
 size();aim();for(const p of P){p.x=R()*W*1.1-W*.1;p.y=R()*H*1.2-H*.3}label();
 if(moving)requestAnimationFrame(tick);else snap();
+
+/* Bookshelf. To publish a review, fill in `review` for that book; line breaks become paragraphs. */
+const BOOKS=[
+{t:{en:'The Stranger',zh:'局外人'},a:{en:'Albert Camus, 1942',zh:'阿尔贝·加缪，1942'},s:{en:'Camus',zh:'加缪'},about:{en:'Meursault, a clerk in Algiers, kills a man. At his trial he is judged as much for not weeping at his mother’s funeral.',zh:'阿尔及尔的小职员默尔索杀了一个人。法庭审判他时，他没有在母亲葬礼上流泪这件事，和杀人本身一样被拿来定罪。'},review:{en:'',zh:''}},
+{t:{en:'Strait Is the Gate',zh:'窄门'},a:{en:'André Gide, 1909',zh:'安德烈·纪德，1909'},s:{en:'Gide',zh:'纪德'},about:{en:'Jérôme and his cousin Alissa love each other, but she gives up earthly happiness for her faith.',zh:'杰罗姆和表姐阿莉莎彼此相爱，阿莉莎却为了信仰放弃了尘世的幸福。'},review:{en:'',zh:''}},
+{t:{en:'Counselling for Toads',zh:'蛤蟆先生去看心理医生'},a:{en:'Robert de Board, 1998',zh:'罗伯特·戴博德，1998'},s:{en:'de Board',zh:'戴博德'},about:{en:'Toad from The Wind in the Willows sinks into depression and works through it in a series of counselling sessions.',zh:'《柳林风声》里的蛤蟆陷入抑郁，在一次次心理咨询中慢慢认识自己。'},review:{en:'',zh:''}},
+{t:{en:'Deep Work',zh:'深度工作'},a:{en:'Cal Newport, 2016',zh:'卡尔·纽波特，2016'},s:{en:'Newport',zh:'纽波特'},about:{en:'Why undistracted concentration is becoming rare and valuable, and how to train it.',zh:'为什么不受干扰的专注越来越稀缺、越来越有价值，以及怎样训练它。'},review:{en:'',zh:''}},
+{t:{en:'Atomic Habits',zh:'原子习惯'},a:{en:'James Clear, 2018',zh:'詹姆斯·克利尔，2018'},s:{en:'Clear',zh:'克利尔'},about:{en:'How small habits add up, and four simple laws for building good ones and dropping bad ones.',zh:'微小的习惯如何积累成大的改变，以及养成好习惯、戒掉坏习惯的四条法则。'},review:{en:'',zh:''}},
+{t:{en:'Work, Consumerism and the New Poor',zh:'工作、消费主义和新穷人'},a:{en:'Zygmunt Bauman, 1998',zh:'齐格蒙特·鲍曼，1998'},s:{en:'Bauman',zh:'鲍曼'},about:{en:'How a society of producers became a society of consumers, and what being poor means in each.',zh:'社会如何从生产者社会变成消费者社会，“贫穷”的含义又怎样随之改变。'},review:{en:'',zh:''}},
+{t:{en:'Cognitive Awakening',zh:'认知觉醒'},a:{en:'Zhou Ling (in Chinese)',zh:'周岭'},s:{en:'Zhou Ling',zh:'周岭'},about:{en:'How the brain works, and how attention and self-awareness can drive change.',zh:'从大脑的运作方式讲起，谈如何用专注力和元认知推动自我改变。'},review:{en:'',zh:''}},
+{t:{en:'Underlying Logic',zh:'底层逻辑'},a:{en:'Liu Run (in Chinese)',zh:'刘润'},s:{en:'Liu Run',zh:'刘润'},about:{en:'A business consultant looks for the logic that stays the same while circumstances change.',zh:'一位商业顾问在不断变化的现象背后，寻找不变的逻辑。'},review:{en:'',zh:''}},
+{t:{en:'How to Stop Worrying and Start Living',zh:'人性的优点'},a:{en:'Dale Carnegie, 1948',zh:'戴尔·卡耐基，1948'},s:{en:'Carnegie',zh:'卡耐基'},about:{en:'Practical ways to handle worry, starting with living one day at a time.',zh:'应对忧虑的实用方法，第一条就是只活在今天。'},review:{en:'',zh:''}},
+{t:{en:'The Diary of a CEO',zh:'The Diary of a CEO'},a:{en:'Steven Bartlett, 2023',zh:'史蒂文·巴特利特，2023'},s:{en:'Bartlett',zh:'巴特利特'},about:{en:'Thirty-three laws of business and life from the host of the podcast of the same name.',zh:'同名播客主持人总结的 33 条商业与人生法则。'},review:{en:'',zh:''}}];
+const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#34373a','#f1f1ee'],['#ecece9','#141514'],['#777b76','#fff'],['#a9aca7','#141514'],['#454845','#f1f1ee'],['#cfd0cc','#141514'],['#5d615d','#fff']],WID=[62,56,74,66,70,64,72,60,68,76],HEI=[372,344,400,360,384,408,352,376,416,366];
+const NAMES={projects:{en:'Projects',zh:'项目'},books:{en:'Book reviews',zh:'书评'}};
+let book=0;const shelf=$('.shelf');
+shelf.innerHTML=BOOKS.map((b,i)=>`<button class="spine" type="button" style="--w:${WID[i]}px;--h:${HEI[i]}px;--b:${COVER[i][0]};--c:${COVER[i][1]}"><span></span><small></small></button>`).join('');
+/* a function declaration, so the language button can call it at any time */
+function showBook(){const l=root.lang,b=BOOKS[book];$$('.spine').forEach((e,i)=>{e.setAttribute('aria-pressed',i===book);e.firstChild.textContent=BOOKS[i].t[l];e.lastChild.textContent=BOOKS[i].s[l]});
+$('#bt').textContent=b.t[l];$('#ba').textContent=b.a[l];$('#bb').textContent=b.about[l];
+const v=b.review[l]||b.review.zh||b.review.en;$('#rev').textContent=v||(l==='zh'?'还没写。':'Not written yet.');$('#rev').classList.toggle('none',!v);const n=NAMES[root.dataset.view];document.title=n?n[l]+' · Leaves':'Leaves'}
+$$('.spine').forEach((e,i)=>e.onclick=()=>{book=i;showBook()});showBook();
+
+const route=first=>{const h=location.hash.slice(1),v=NAMES[h]?h:'',was=root.dataset.view||'';if(v)root.dataset.view=v;else if(h!=='contact')delete root.dataset.view;
+showBook();$$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(v){scrollTo({top:0,behavior:'instant'});if(!first)$('#'+v+' h1').focus({preventScroll:true})}else if(was&&h&&h!=='contact')requestAnimationFrame(()=>$('#'+CSS.escape(h))?.scrollIntoView({behavior:'instant'}))};
+addEventListener('hashchange',()=>route());route(true);if(root.dataset.view){history.scrollRestoration='manual';addEventListener('load',()=>requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'})))}
+
 let rw=innerWidth;const ro=new ResizeObserver(()=>size());ro.observe($('#top'));const rt=new ResizeObserver(drawTree);rt.observe(grow);
 document.fonts?.ready.then(size);
 }
