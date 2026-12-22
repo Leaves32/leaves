@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaves</title>
+<meta name="description" content="Leaves. I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.">
+<meta property="og:title" content="Leaves">
+<meta property="og:description" content="I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23b3261a'/%3E%3Cpath d='M7 25C6 13 13 6 26 6 26 19 19 26 7 25ZM7 25 19 13' fill='%23fff' stroke='%23b3261a' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dddedb;--ink:#141514;--mute:#4c4f4c;--line:#b4b6b2;--hot:#a82117;
+--serif:"EB Garamond","Noto Serif SC","Songti SC",Georgia,serif;--ja:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif SC",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body [lang=zh],html[lang=zh] body [lang=en]{display:none}
+h1,h2,h3,p,ol,figure,blockquote{margin:0;padding:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;text-wrap:balance}
+a{color:inherit}img{max-width:100%;display:block}canvas{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+[lang=ja]{font-family:var(--ja)}
+
+#top{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+#leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+nav{position:relative;display:flex;align-items:center;gap:6px 28px;padding-block:14px}
+nav a{text-decoration:none;font-weight:500;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#lang{font-weight:600;border:1px solid;padding:0 14px}
+.stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:12px 24px}
+.fig{height:min(74svh,46vw)}
+.name{display:flex;align-items:flex-start;gap:18px}
+h1{font-size:clamp(76px,11vw,168px);letter-spacing:-.035em;line-height:.9;font-weight:400}
+.seal{font:500 26px/1 var(--ja);color:#fff;background:var(--hot);padding:9px;margin-top:.5em}
+.bio{margin-top:22px;max-width:30em;font:400 clamp(19px,1.5vw,22px)/1.45 var(--serif);text-wrap:pretty}
+.say{display:grid;margin-top:clamp(28px,5vh,56px)}
+.say blockquote{grid-area:1/1;transition:opacity .9s,visibility .9s}.say blockquote:not(.on){opacity:0;visibility:hidden}
+.o{font:400 clamp(25px,2.5vw,37px)/1.35 var(--serif);text-wrap:balance}
+.o[lang=ja]{font-family:var(--ja);font-weight:500}
+.t{font:400 clamp(19px,1.5vw,22px)/1.5 var(--serif);margin-top:10px;max-width:34em}
+cite{display:block;font-style:normal;font-size:15px;color:var(--mute);margin-top:10px}
+.pick{position:relative;display:flex;flex-wrap:wrap;gap:0 28px;border-top:1px solid var(--line);padding-block:8px 14px}
+.pick button{padding:0;font-weight:500;color:var(--mute);background:linear-gradient(var(--hot),var(--hot)) 0 85%/0 2px no-repeat}
+.pick [aria-pressed=true]{color:var(--ink);background-size:100% 2px}
+.pick.run [aria-pressed=true]{animation:bar 11s linear}@keyframes bar{from{background-size:0 2px}}
+#pause{margin-left:auto;background:none}
+
+section{padding-block:clamp(56px,8vw,112px)}
+h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.02em;margin-bottom:clamp(24px,3.5vw,48px)}
+h3{font-size:clamp(25px,2.3vw,32px)}
+.way{padding:0;position:relative;overflow:hidden}
+.way .in{min-height:min(860px,96svh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,7vw,96px)}
+.way figure{display:grid;gap:clamp(32px,4vw,56px)}
+.way .art{width:100%;height:min(700px,78svh)}
+.mus{background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8}
+.tate{writing-mode:vertical-rl;font:500 clamp(32px,min(4.6vw,6.6svh),64px)/1.75 var(--ja);letter-spacing:.06em;justify-self:center;height:11.5em}
+.tate i{font-style:normal}.go .tate i{animation:ink 1.4s both;animation-delay:calc(var(--i)*.13s)}@keyframes ink{from{opacity:.22}}
+.cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cut path{fill:var(--hot)}.go .cut path{animation:cut .5s cubic-bezier(.7,0,.2,1) 2.6s backwards}@keyframes cut{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.sto{background:#bfc1bd;--mute:#3a3d3a}
+.fir{background:#fff}
+
+.past{background:var(--bg)}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+ol{list-style:none}ol li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 20px;padding-block:20px;border-top:1px solid var(--line)}
+ol time{font-weight:600}
+.side{display:grid;gap:28px;align-content:start}.side h3{margin-bottom:6px;font-size:24px}
+
+footer{background:#0e0f0e;color:#f1f1ee}
+footer .in{padding-block:clamp(56px,8vw,104px)}
+footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
+.to{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.to a{border:1px solid #f1f1ee;font-weight:600;text-decoration:none;padding:11px 24px}.to a:hover{background:#f1f1ee;color:#0e0f0e}
+
+@media(max-width:760px){
+.stage,.way .in,.cols{grid-template-columns:minmax(0,1fr)}
+.o[lang=ja]{font-size:min(6vw,25px)}nav .opt{display:none}.fig{order:-1;height:min(40svh,88vw)}.stage{gap:8px;align-content:start}.seal{font-size:19px;padding:7px}.bio{margin-top:12px}
+.pick{gap:0 20px}#pause{margin-left:0}
+.way .in{min-height:0}.way .art{height:92vw;order:-1}.cut{display:none}nav #lang{margin-left:auto!important}.tate{font-size:min(9vw,40px);justify-self:start}
+ol li{grid-template-columns:minmax(0,1fr)}}
+.still *{animation:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="top">
+<canvas id="leaves" aria-hidden="true"></canvas>
+<nav class="in">
+<button id="lang" type="button" style="order:9"><span lang="en">中文</span><span lang="zh">English</span></button>
+<a href="#ways" class="opt" style="margin-left:auto"><span lang="en">Principles</span><span lang="zh">信条</span></a>
+<a class="opt" href="#past"><span lang="en">Background</span><span lang="zh">经历</span></a>
+<a class="opt" href="#contact"><span lang="en">Contact</span><span lang="zh">联系</span></a>
+</nav>
+<div class="in stage">
+<div>
+<div class="name"><h1>Leaves</h1><span class="seal" aria-hidden="true">葉</span></div>
+<p class="bio"><span lang="en">I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.</span><span lang="zh">遇事先追到根上，只在自己能改变的地方用力，日日打磨，直到答案变得简单。</span></p>
+<div class="say">
+<blockquote class="on"><p class="o" lang="ja">我事におゐて後悔をせず</p><p class="t"><span lang="en">In what concerns me, I hold no regrets.</span><span lang="zh">于己之事，不作后悔。</span></p><cite><span lang="en">Miyamoto Musashi, Dokkōdō, 1645</span><span lang="zh">宫本武藏《独行道》，1645</span></cite></blockquote>
+<blockquote><p class="o" lang="el">Τῶν ὄντων τὰ μέν ἐστιν ἐφ’ ἡμῖν, τὰ δὲ οὐκ ἐφ’ ἡμῖν.</p><p class="t"><span lang="en">Some things are up to us, and some are not.</span><span lang="zh">有些事取决于我们，有些事不取决于我们。</span></p><cite><span lang="en">Epictetus, Enchiridion 1</span><span lang="zh">爱比克泰德《手册》第 1 章</span></cite></blockquote>
+<blockquote><p class="o" lang="und">Nullius in verba</p><p class="t"><span lang="en">Take nobody’s word for it.</span><span lang="zh">不要轻信任何人的话。</span></p><cite><span lang="en">Motto of the Royal Society, after Horace</span><span lang="zh">英国皇家学会格言，语出贺拉斯</span></cite></blockquote>
+</div>
+</div>
+<div class="fig"></div>
+</div>
+<div class="in pick run" role="group" aria-label="Principles">
+<button type="button" aria-pressed="true"><span lang="en">Musashi</span><span lang="zh">宫本武藏</span></button>
+<button type="button" aria-pressed="false"><span lang="en">Stoicism</span><span lang="zh">斯多葛</span></button>
+<button type="button" aria-pressed="false"><span lang="en">First principles</span><span lang="zh">第一性原理</span></button>
+<button type="button" id="pause"><span lang="en">Pause motion</span><span lang="zh">暂停动画</span></button>
+</div>
+</header>
+
+<main>
+<div id="ways">
+<section class="way mus">
+<svg class="cut" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M352 600Q470 290 562 0 474 292 352 600Z"/></svg>
+<div class="in">
+<p class="tate" lang="ja" aria-label="千日の稽古を鍛とし、万日の稽古を練とす"></p>
+<div>
+<h2><span lang="en">Musashi</span><span lang="zh">宫本武藏</span></h2>
+<figure>
+<blockquote><p class="t"><span lang="en">A thousand days of practice to forge, ten thousand days of practice to refine.</span><span lang="zh">千日之练为锻，万日之练为炼。</span></p><cite><span lang="en">The Book of Five Rings, Water Scroll, 1645</span><span lang="zh">《五轮书》水之卷，1645</span></cite></blockquote>
+<blockquote><p class="o" lang="ja">身をあさく思、世をふかく思ふ</p><p class="t"><span lang="en">Think lightly of yourself and deeply of the world.</span><span lang="zh">看轻自己，看重世界。</span></p><cite><span lang="en">Dokkōdō, 1645</span><span lang="zh">《独行道》，1645</span></cite></blockquote>
+</figure></div></div></section>
+
+<section class="way sto"><div class="in">
+<div>
+<h2><span lang="en">Stoicism</span><span lang="zh">斯多葛主义</span></h2>
+<figure>
+<blockquote><p class="o" lang="el">Μηκέθ’ ὅλως περὶ τοῦ οἷόν τινα εἶναι τὸν ἀγαθὸν ἄνδρα διαλέγεσθαι, ἀλλὰ εἶναι τοιοῦτον.</p><p class="t"><span lang="en">Stop discussing what a good person is like, and be one.</span><span lang="zh">别再谈论好人该是什么样，去做一个好人。</span></p><cite><span lang="en">Marcus Aurelius, Meditations 10.16</span><span lang="zh">马可·奥勒留《沉思录》10.16</span></cite></blockquote>
+<blockquote><p class="o" lang="und">Omnia aliena sunt, tempus tantum nostrum est.</p><p class="t"><span lang="en">Everything else belongs to others. Only time is ours.</span><span lang="zh">一切皆属他物，唯有时间属于我们。</span></p><cite><span lang="en">Seneca, Letters to Lucilius 1.3</span><span lang="zh">塞涅卡《致鲁基里乌斯书信集》1.3</span></cite></blockquote>
+</figure></div>
+<canvas class="art" id="stoa" role="img" aria-label="Fluted marble columns with sunlight moving across them"></canvas>
+</div></section>
+
+<section class="way fir"><div class="in">
+<canvas class="art" id="cube" role="img" aria-label="A solid cube that separates into its parts and shows a red core"></canvas>
+<div>
+<h2><span lang="en">First principles</span><span lang="zh">第一性原理</span></h2>
+<figure>
+<blockquote><p class="o" lang="el">Τότε γὰρ οἰόμεθα γιγνώσκειν ἕκαστον, ὅταν τὰ αἴτια γνωρίσωμεν τὰ πρῶτα καὶ τὰς ἀρχὰς τὰς πρώτας.</p><p class="t"><span lang="en">We think we know a thing only once we have grasped its first causes and first principles.</span><span lang="zh">只有认识了一件事物的最初原因和第一原理，我们才认为自己认识了它。</span></p><cite><span lang="en">Aristotle, Physics 184a</span><span lang="zh">亚里士多德《物理学》184a</span></cite></blockquote>
+<blockquote><p class="o" lang="fr">Diviser chacune des difficultés en autant de parcelles qu’il se pourrait.</p><p class="t"><span lang="en">Divide each difficulty into as many parts as possible.</span><span lang="zh">把每个难题尽可能分成许多小部分。</span></p><cite><span lang="en">Descartes, Discourse on the Method, Part II, 1637 (abridged)</span><span lang="zh">笛卡尔《谈谈方法》第二部分，1637（节录）</span></cite></blockquote>
+</figure></div></div></section>
+</div>
+
+<section class="past" id="past"><div class="in">
+<h2><span lang="en">From data migration to small-business tools</span><span lang="zh">从数据迁移到小商家工具</span></h2>
+<div class="cols">
+<ol>
+<li><time>2026–2028</time><div><h3><span lang="en">MA in Leadership, Business Stream</span><span lang="zh">领导力硕士（商业方向）</span></h3><p class="by"><span lang="en">Trinity Western University, Langley, BC. In progress.</span><span lang="zh">西三一大学，BC 省兰里，在读</span></p></div></li>
+<li><time><span lang="en">2025–now</span><span lang="zh">2025 至今</span></time><div><h3><span lang="en">AI training and data evaluation</span><span lang="zh">AI 训练与数据评估</span></h3><p class="by"><span lang="en">Freelance, remote, part-time</span><span lang="zh">自由职业，远程兼职</span></p></div></li>
+<li><time>2020–2023</time><div><h3><span lang="en">Business Analyst, GienTech</span><span lang="zh">业务分析师，中电金信（GienTech）</span></h3><p class="by"><span lang="en">Guangzhou, China</span><span lang="zh">中国广州</span></p><p><span lang="en">Data mapping, cleansing and validation for HSBC’s insurance data migration. Led development of a migration tool that made the process 30% more efficient.</span><span lang="zh">参与汇丰保险数据迁移项目，负责数据映射、清洗和校验。主导开发的迁移工具让流程效率提高了 30%。</span></p></div></li>
+<li><time>2018–2020</time><div><h3><span lang="en">Software Engineer, Azenta Life Sciences</span><span lang="zh">软件工程师，Azenta Life Sciences</span></h3><p class="by"><span lang="en">Suzhou, China</span><span lang="zh">中国苏州</span></p><p><span lang="en">Built and maintained a sample management system for biotech clients with ASP.NET MVC and SQL Server.</span><span lang="zh">用 ASP.NET MVC 和 SQL Server 为生物科技客户开发和维护样本管理系统。</span></p></div></li>
+<li><time>2014–2017</time><div><h3><span lang="en">BSc, Computer and Information Sciences</span><span lang="zh">计算机与信息科学学士</span></h3><p class="by"><span lang="en">Auckland University of Technology, New Zealand</span><span lang="zh">新西兰奥克兰理工大学</span></p></div></li>
+</ol>
+<div class="side">
+<div><h3><span lang="en">Languages</span><span lang="zh">语言</span></h3><p><span lang="en">Mandarin (native), English (fluent)</span><span lang="zh">普通话（母语）、英语（流利）</span></p></div>
+<div><h3><span lang="en">Data and analysis</span><span lang="zh">数据与分析</span></h3><p><span lang="en">SQL, data migration and validation, requirements, documentation, Excel</span><span lang="zh">SQL、数据迁移与校验、需求分析、文档撰写、Excel</span></p></div>
+<div><h3><span lang="en">Building</span><span lang="zh">开发</span></h3><p>JavaScript, TypeScript, React, Next.js, Supabase, ASP.NET MVC</p></div>
+<div><h3><span lang="en">How I work</span><span lang="zh">工作方式</span></h3><p><span lang="en">I build with AI tools, one step at a time, and put a working demo online early so people can try it.</span><span lang="zh">借助 AI 工具一步一步开发，尽早把能用的演示放到网上让大家试。</span></p></div>
+</div>
+</div></div></section>
+</main>
+
+<footer id="contact"><div class="in">
+<h2><span lang="en">Let’s talk</span><span lang="zh">联系我</span></h2>
+<p><span lang="en">I’m interested in business analysis, data and operations work, and in small businesses that need a bilingual website or tool.</span><span lang="zh">我对业务分析、数据和运营类工作感兴趣，也欢迎需要双语网站或工具的小商家联系我。</span></p>
+<div class="to"><a href="https://www.linkedin.com/in/xingrui-du-4a6a64270">LinkedIn</a><a href="https://github.com/Leaves32">GitHub</a></div>
+</div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],R=Math.random,TAU=Math.PI*2;
+const root=document.documentElement,q=new URLSearchParams(location.search).get('lang');
+let saved=null;try{saved=localStorage.getItem('home-lang')}catch{}
+const setLang=l=>{root.lang=l};
+setLang([q,saved].find(l=>l==='en'||l==='zh')||(navigator.language.startsWith('zh')?'zh':'en'));
+$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(layout)};
+
+const tate=$('.tate');tate.innerHTML=[...tate.getAttribute('aria-label')].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c}</i>`+(c==='、'?'<br>':'')).join('');
+
+let moving=!matchMedia('(prefers-reduced-motion:reduce)').matches,mx=-1e4,my=-1e4,px=.5;
+const fit=(c)=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;return[r.width,r.height,d]};
+
+/* Figures are point sets in a unit square: x, y, angle, order (0..1) */
+const line=(o,x1,y1,x2,y2,n,a,b,w=.004)=>{for(let i=0;i<n;i++){const t=R();o.push([x1+(x2-x1)*t+(R()-.5)*w,y1+(y2-y1)*t+(R()-.5)*w,Math.atan2(y2-y1,x2-x1),a+(b-a)*t])}};
+const enso=n=>{const o=[],br=Array.from({length:30},()=>.45+R()*.6);
+while(o.length<n){const t=R(),k=R()*30|0;if(t>br[k])continue;const a=-2.1+t*TAU*.955,w=.105*Math.pow(Math.sin(Math.PI*Math.min(1,t*.86+.1)),.6),r=.375+(k/29-.5)*w-.018*t;o.push([.5+r*Math.cos(a)*1.02,.5+r*Math.sin(a),a+Math.PI/2,t])}return o};
+const temple=n=>{const o=[],m=n/100;
+line(o,.06,.3,.5,.1,8*m,.8,.95,.012);line(o,.94,.3,.5,.1,8*m,.8,.95,.012);line(o,.06,.3,.94,.3,10*m,.75,.85,.014);line(o,.08,.36,.92,.36,8*m,.7,.8,.01);
+for(let i=0;i<4;i++){const x=.17+i*.22;for(let k=-3;k<=3;k++)line(o,x+k*.0125,.42,x+k*.0155,.82,(k===3||k===-3?2.3:1.35)*m,.6,.2);line(o,x-.062,.395,x+.062,.395,2.2*m,.65,.7,.018)}
+for(let k=0;k<3;k++)line(o,.07-k*.025,.845+k*.035,.93+k*.025,.845+k*.035,5.4*m,0,.12,.01);return o};
+const euclid=n=>{const o=[],m=n/100,r=.29,ax=.355,bx=.645,y=.56,cy=y-r*Math.sqrt(3)/2;
+line(o,ax,y,bx,y,12*m,0,.15,.007);
+for(const[c,s,e]of[[ax,.15,.5],[bx,.4,.75]])for(let i=0;i<27*m;i++){const t=R(),a=t*TAU,k=(R()-.5)*.004;o.push([c+(r+k)*Math.cos(a),y+(r+k)*Math.sin(a),a+Math.PI/2,s+(e-s)*t])}
+line(o,ax,y,.5,cy,12*m,.75,.9,.007);line(o,bx,y,.5,cy,12*m,.75,.9,.007);
+for(const[x,v]of[[ax,y],[bx,y],[.5,cy]])for(let i=0;i<3*m;i++){const a=R()*TAU,k=R()*.011;o.push([x+k*Math.cos(a),v+k*Math.sin(a),a,.9])}return o};
+const FIG=[enso,temple,euclid];
+
+const cv=$('#leaves'),cx=cv.getContext('2d'),fig=$('.fig'),N=innerWidth<760?1700:3000;
+const leaf=c=>{const s=document.createElement('canvas');s.width=48;s.height=20;const g=s.getContext('2d');g.fillStyle=c;g.beginPath();g.moveTo(1,10);g.bezierCurveTo(14,-3,32,0,47,10);g.bezierCurveTo(32,18,14,22,1,10);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=1.1;g.beginPath();g.moveTo(4,10);g.lineTo(40,10);g.stroke();return s};
+const SP=['#141514','#2b2d2b','#4b4e4b','#a82117'].map(leaf);
+let W=0,H=0,D=1,box=null,cur=0,t0=0,now=0;
+const P=Array.from({length:N},(_,i)=>({x:0,y:0,vx:0,vy:0,a:R()*TAU,ph:R()*TAU,s:.75+R()*.7,c:i%41===0?3:R()*2.6|0,free:0}));
+const aim=()=>{const o=FIG[cur](N);for(let i=o.length-1;i>0;i--){const j=R()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+P.forEach((p,i)=>{const f=o[i%o.length];p.f=f});place()};
+const place=()=>{for(const p of P){p.tx=box.x+p.f[0]*box.s;p.ty=box.y+p.f[1]*box.s}};
+const draw=()=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);const k=box.s/560*D*(N<2000?.36:.27);
+for(const p of P){const c=Math.cos(p.a)*k*p.s,s=Math.sin(p.a)*k*p.s;cx.setTransform(c,s,-s,c,p.x*D,p.y*D);cx.drawImage(SP[p.c],-24,-10)}};
+const snap=()=>{for(const p of P){p.x=p.tx;p.y=p.ty;p.vx=p.vy=0;p.free=0;p.a=p.f[2]+Math.sin(p.ph)*.35}draw()};
+const layout=()=>{[W,H,D]=fit(cv);const c=cv.getBoundingClientRect(),r=fig.getBoundingClientRect(),s=Math.min(r.width,r.height);box={x:r.left-c.left+(r.width-s)/2,y:r.top-c.top+(r.height-s)/2,s};if(P[0].f){place();if(!moving)snap()}};
+const stepLeaves=dt=>{const t=now-t0;
+if(R()<.5){const p=P[R()*N|0];if(t>5&&p.free<now){p.free=now+4+R()*3;p.vx=R()*.8;p.vy=.2}}
+for(const p of P){const w=Math.sin(p.y*.006+now*.7+p.ph*.25);
+if(p.free>now){p.vx+=(.018+w*.05)*dt;p.vy+=(.02+Math.cos(now*2+p.ph)*.02)*dt;p.vx*=.985;p.vy*=.98;p.a+=(.02+w*.03)*dt}
+else if(t<.5+p.f[3]*1.7){p.vx+=(.16+w*.2)*dt;p.vy+=(Math.cos(p.x*.007+now+p.ph*.4)*.2-.02)*dt;p.vx*=.965;p.vy*=.965;p.a+=.05*w*dt}
+else{p.vx+=(p.tx+Math.sin(now*.8+p.ph)*1.3-p.x)*.006*dt;p.vy+=(p.ty+Math.cos(now*.7+p.ph)*1.3-p.y)*.006*dt;const f=Math.pow(.88,dt);p.vx*=f;p.vy*=f;
+let d=(p.f[2]+Math.sin(now*.9+p.ph)*.35-p.a)%Math.PI;if(d>Math.PI/2)d-=Math.PI;if(d<-Math.PI/2)d+=Math.PI;p.a+=d*.06*dt}
+const dx=p.x-mx,dy=p.y-my,q2=dx*dx+dy*dy;if(q2<9000){const k=(1-q2/9000)*1.3*dt/Math.sqrt(q2+1);p.vx+=dx*k;p.vy+=dy*k}
+p.x+=p.vx*dt;p.y+=p.vy*dt}
+draw()};
+
+/* Marble: each column is a one-pixel strip, lit by a moving sun, then stretched row by row */
+const sc=$('#stoa'),sx=sc.getContext('2d'),strip=document.createElement('canvas');strip.width=240;strip.height=2;const sg=strip.getContext('2d'),sd=sg.createImageData(240,2);
+const grain=document.createElement('canvas');grain.width=grain.height=256;{const g=grain.getContext('2d');for(let i=0;i<5200;i++){g.fillStyle=`rgba(${R()<.5?'255,255,255':'40,42,40'},${R()*.09})`;g.fillRect(R()*256,R()*256,1+R()*2,1+R()*9)}}
+let SW=0,SH=0,SDp=1;
+const marble=()=>{const L=Math.sin(now*.28)*.95+(px-.5)*.9,lx=Math.sin(L),lz=Math.cos(L);
+for(let row=0;row<2;row++)for(let i=0;i<240;i++){const u=(i+.5)/120-1,th=Math.asin(u);let n=th;if(!row){const f=(th/Math.PI*11+100.5)%1;n=th-(f-.5)*1.75;if(f<.07||f>.93)n=th}
+const l=Math.max(0,Math.sin(n)*lx+Math.cos(n)*lz),b=62+182*Math.pow(l,.9)*(.55+.45*Math.max(0,Math.cos(th-L))),k=(row*240+i)*4;sd.data[k]=b;sd.data[k+1]=b;sd.data[k+2]=b*.985;sd.data[k+3]=255}
+sg.putImageData(sd,0,0);
+const w=SW,h=SH;sx.setTransform(SDp,0,0,SDp,0,0);sx.clearRect(0,0,w,h);
+const cw=w*.29,top=h*.09;
+for(let c=0;c<3;c++){const x=w*(.18+c*.32),cast=lx*cw*.12;
+for(let y=top+h*.085;y<h;y+=3){const v=(y-top)/(h-top),r=cw*(.4+.1*v-.012*Math.sin(v*Math.PI));sx.drawImage(strip,0,0,240,1,x-r,y,r*2,3.6)}
+for(let y=0;y<h*.05;y+=1.5){const v=y/(h*.05),r=cw*(.53-.13*v*v);sx.drawImage(strip,0,1,240,1,x-r,top+h*.036+y,r*2,2)}
+const sh=sx.createLinearGradient(0,top+h*.08,0,top+h*(.2+.08*Math.abs(lz)));sh.addColorStop(0,'rgba(18,20,18,.62)');sh.addColorStop(1,'rgba(18,20,18,0)');sx.fillStyle=sh;sx.fillRect(x-cw*.42+Math.max(0,cast),top+h*.082,cw*.84-Math.abs(cast),h*.2);
+const g=150+70*lz|0;sx.fillStyle=`rgb(${g},${g},${g-3})`;sx.fillRect(x-cw*.55,top,cw*1.1,h*.038);sx.fillStyle='rgba(18,20,18,.45)';sx.fillRect(x-cw*.55,top+h*.034,cw*1.1,h*.004)}
+const e=168+60*lz|0;sx.fillStyle=`rgb(${e},${e},${e-3})`;sx.fillRect(0,0,w,top-2);sx.fillStyle='rgba(18,20,18,.35)';sx.fillRect(0,top*.52,w,2);sx.fillRect(0,top-5,w,4);
+sx.globalCompositeOperation='source-atop';sx.fillStyle=sx.createPattern(grain,'repeat');sx.fillRect(0,0,w,h);sx.globalCompositeOperation='source-over'};
+
+/* A cube of 27 parts around one red core */
+const kc=$('#cube'),kx=kc.getContext('2d');let KW=0,KH=0,KD=1;
+const F=[[0,[1,3,7,5],1],[0,[0,4,6,2],-1],[1,[2,6,7,3],1],[1,[0,1,5,4],-1],[2,[4,5,7,6],1],[2,[0,2,3,1],-1]];
+const cube=()=>{const e=moving?Math.pow(.5-.5*Math.cos(now*.55),1.6):.55,ry=.65+now*.12+(px-.5)*.8,rx=.52,cy=Math.cos(ry),sy=Math.sin(ry),ca=Math.cos(rx),sa=Math.sin(rx),S=Math.min(KW,KH)*.108,gap=1+e*1.5;
+const rot=(x,y,z)=>{const a=x*cy+z*sy,b=-x*sy+z*cy;return[a,y*ca-b*sa,y*sa+b*ca]};
+const cs=[];for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)for(let k=-1;k<2;k++)cs.push([i,j,k,rot(i,j,k)[2]]);cs.sort((a,b)=>a[3]-b[3]);
+kx.setTransform(KD,0,0,KD,KW/2*KD,KH/2*KD);kx.clearRect(-KW/2,-KH/2,KW,KH);kx.lineJoin='round';kx.lineWidth=1.2;
+for(const[i,j,k]of cs){const core=!i&&!j&&!k,v=[];for(let b=0;b<8;b++)v.push(rot(i*gap+(b&1)-.5,j*gap+(b>>1&1)-.5,k*gap+(b>>2)-.5));
+for(const[ax,id,sg2]of F){const n=rot(ax===0?sg2:0,ax===1?sg2:0,ax===2?sg2:0);if(n[2]<=0)continue;const l=Math.max(0,-n[1]*.72+n[0]*.35+n[2]*.45);
+kx.beginPath();id.forEach((m,q)=>{const p=v[m],z=1+p[2]*.035;q?kx.lineTo(p[0]*S*z,p[1]*S*z):kx.moveTo(p[0]*S*z,p[1]*S*z)});kx.closePath();
+const g=70+175*l;kx.fillStyle=core?`rgb(${110+95*l},${22+22*l},${14+16*l})`:`rgb(${g},${g},${g-2})`;kx.fill();kx.strokeStyle=core?'#6d120b':'#141514';kx.stroke()}}};
+
+const seen={top:true},go=(k)=>{cur=k;t0=now;aim();$$('.say blockquote').forEach((b,i)=>b.classList.toggle('on',i===k));
+$$('.pick [aria-pressed]').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));if(!moving)snap()};
+$$('.pick [aria-pressed]').forEach((b,i)=>b.onclick=()=>go(i));
+const label=()=>{$('#pause').innerHTML=moving?'<span lang="en">Pause motion</span><span lang="zh">暂停动画</span>':'<span lang="en">Play motion</span><span lang="zh">播放动画</span>';$('.pick').classList.toggle('run',moving);root.classList.toggle('still',!moving)};
+$('#pause').onclick=()=>{moving=!moving;label();moving?(t0=now-6,last=0,requestAnimationFrame(tick)):snap()};
+let last=0;
+const tick=ms=>{if(!moving)return;const dt=last?Math.min((ms-last)/16.67,2.5):1;last=ms;now+=dt/60;
+if(seen.top){if(now-t0>11)go((cur+1)%3);stepLeaves(dt)}if(seen.stoa)marble();if(seen.cube)cube();requestAnimationFrame(tick)};
+const size=()=>{layout();[SW,SH,SDp]=fit(sc);[KW,KH,KD]=fit(kc);marble();cube()};
+addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;px=e.clientX/innerWidth});
+document.addEventListener('pointerleave',()=>{mx=my=-1e4});addEventListener('pointerup',e=>{if(e.pointerType==='touch')mx=my=-1e4});
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.target.id)seen[e.target.id]=e.isIntersecting;else if(e.isIntersecting)e.target.classList.add('go')}},{threshold:.01});
+for(const e of[$('#top'),sc,kc])io.observe(e);
+const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('go')},{threshold:.35});io2.observe($('.mus'));
+size();aim();for(const p of P){p.x=R()*W*1.1-W*.1;p.y=R()*H*1.2-H*.3}label();
+if(moving)requestAnimationFrame(tick);else snap();
+let rw=innerWidth;const ro=new ResizeObserver(()=>size());ro.observe($('#top'));
+document.fonts?.ready.then(size);
+}
+</script>
+</body>
+</html>
