@@ -92,6 +92,7 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--hot);te
 .rack h2{font-size:clamp(32px,3.6vw,52px);margin:0 0 12px}.rack .t{margin-top:20px}
 .spine{flex:none;writing-mode:vertical-rl;width:var(--w);height:var(--h);padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font:500 20px/1.15 var(--serif);color:var(--c);background:linear-gradient(90deg,#0005,#0000 14%,#fff2 32%,#0000 55%,#0004),var(--b);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s}
 .spine small{font:500 13px/1 "Hanken Grotesk","PingFang SC",sans-serif;opacity:.85;white-space:nowrap}
+.spine.has{position:relative}.spine.has::before{content:'';position:absolute;top:9px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#a82117}.spine.has[aria-pressed=true]::before{background:#fff}
 .spine:hover{transform:translateY(-12px)}.spine[aria-pressed=true]{--b:#a82117!important;--c:#fff!important;transform:translateY(-26px)}
 .spine:focus-visible{outline-color:#fff;outline-offset:-5px}
 .note{background:#fff;padding-block:clamp(36px,5vw,72px)}
@@ -271,7 +272,7 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 
 <section class="view" id="books"><div class="in">
 <h1 tabindex="-1"><span lang="en">Book reviews</span><span lang="zh">书评</span></h1>
-<p class="lead"><span lang="en">Books on my shelf. Pull one out to read about it.</span><span lang="zh">我书架上的书，抽出一本看看。</span></p>
+<p class="lead"><span lang="en">Books on my shelf. A dot on the spine means I’ve written a review.</span><span lang="zh">我书架上的书，书脊上有圆点的已经写了书评。</span></p>
 </div>
 <div class="rack"><div class="in">
 <div class="hold"><div class="shelf" role="group" aria-label="Bookshelf"></div></div>
@@ -442,13 +443,29 @@ const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.
 size();aim();for(const p of P){p.x=R()*W*1.1-W*.1;p.y=R()*H*1.2-H*.3}label();
 if(moving)requestAnimationFrame(tick);else snap();
 
-/* Bookshelf. To publish a review, fill in `review` for that book; line breaks become paragraphs. */
+/* Bookshelf. To publish a review, fill in `review` for that book; a blank line starts a new paragraph. */
 const BOOKS=[
 {t:{en:'The Stranger',zh:'局外人'},a:{en:'Albert Camus, 1942',zh:'阿尔贝·加缪，1942'},s:{en:'Camus',zh:'加缪'},about:{en:'Meursault, a clerk in Algiers, kills a man. At his trial he is judged as much for not weeping at his mother’s funeral.',zh:'阿尔及尔的小职员默尔索杀了一个人。法庭审判他时，他没有在母亲葬礼上流泪这件事，和杀人本身一样被拿来定罪。'},review:{en:'',zh:''}},
 {t:{en:'Strait Is the Gate',zh:'窄门'},a:{en:'André Gide, 1909',zh:'安德烈·纪德，1909'},s:{en:'Gide',zh:'纪德'},about:{en:'Jérôme and his cousin Alissa love each other, but she gives up earthly happiness for her faith.',zh:'杰罗姆和表姐阿莉莎彼此相爱，阿莉莎却为了信仰放弃了尘世的幸福。'},review:{en:'',zh:''}},
 {t:{en:'Counselling for Toads',zh:'蛤蟆先生去看心理医生'},a:{en:'Robert de Board, 1998',zh:'罗伯特·戴博德，1998'},s:{en:'de Board',zh:'戴博德'},about:{en:'Toad from The Wind in the Willows sinks into depression and works through it in a series of counselling sessions.',zh:'《柳林风声》里的蛤蟆陷入抑郁，在一次次心理咨询中慢慢认识自己。'},review:{en:'',zh:''}},
 {t:{en:'Deep Work',zh:'深度工作'},a:{en:'Cal Newport, 2016',zh:'卡尔·纽波特，2016'},s:{en:'Newport',zh:'纽波特'},about:{en:'Why undistracted concentration is becoming rare and valuable, and how to train it.',zh:'为什么不受干扰的专注越来越稀缺、越来越有价值，以及怎样训练它。'},review:{en:'',zh:''}},
-{t:{en:'Atomic Habits',zh:'原子习惯'},a:{en:'James Clear, 2018',zh:'詹姆斯·克利尔，2018'},s:{en:'Clear',zh:'克利尔'},about:{en:'How small habits add up, and four simple laws for building good ones and dropping bad ones.',zh:'微小的习惯如何积累成大的改变，以及养成好习惯、戒掉坏习惯的四条法则。'},review:{en:'',zh:''}},
+{t:{en:'Atomic Habits',zh:'原子习惯'},a:{en:'James Clear, 2018',zh:'詹姆斯·克利尔，2018'},s:{en:'Clear',zh:'克利尔'},about:{en:'How small habits add up, and four simple laws for building good ones and dropping bad ones.',zh:'微小的习惯如何积累成大的改变，以及养成好习惯、戒掉坏习惯的四条法则。'},review:{en:`I have read this book three times.
+
+I picked it up because I wanted to scroll less. My usual pattern with habits is a strong first few days, and then I stop. Two ideas stayed with me: build a system instead of staring at the goal, and change your surroundings instead of leaning on willpower. So I keep my phone in the kitchen and leave it there unless I need it. I still do.
+
+The methods were the same on every reading, but I understood them better each time. The book says your habits shape who you are, and I agree: we are what we do again and again. Musashi’s thousand days to forge and ten thousand days to refine say the same thing.
+
+What I don’t quite buy is how easily it turns life into endless self-improvement. My phone is in the kitchen so that I scroll less, not so that every minute becomes more productive.
+
+I’d recommend it to anyone who wants to change but doesn’t know where to start, and to anyone who starts strong and fades, like me.`,zh:`这本书我读了三遍。
+
+翻开它，是因为想少刷点手机。我养习惯有个老毛病：头几天很猛，后来就断了。书里有两个观点我印象最深：不要只盯着目标，要建立系统；改变环境，比靠意志力管用。我的做法很简单，把手机放在厨房，除非必要，不去拿。这个习惯到现在还在。
+
+三遍读下来，方法还是那些方法，我对它们的理解却一遍比一遍深。书里说，习惯决定你是谁，我同意，人就是自己反复做的事。宫本武藏说“千日之练为锻，万日之练为炼”，讲的也是这个意思。
+
+我不太买账的，是它容易把人生变成不断优化自己。手机放在厨房，是为了少刷一会儿，不是为了把每一分钟都用得更有效率。
+
+推荐给想改变却不知道从哪里开始的人，也推荐给总是三分钟热度的人，比如我。`}},
 {t:{en:'Work, Consumerism and the New Poor',zh:'工作、消费主义和新穷人'},a:{en:'Zygmunt Bauman, 1998',zh:'齐格蒙特·鲍曼，1998'},s:{en:'Bauman',zh:'鲍曼'},about:{en:'How a society of producers became a society of consumers, and what being poor means in each.',zh:'社会如何从生产者社会变成消费者社会，“贫穷”的含义又怎样随之改变。'},review:{en:'',zh:''}},
 {t:{en:'Cognitive Awakening',zh:'认知觉醒'},a:{en:'Zhou Ling (in Chinese)',zh:'周岭'},s:{en:'Zhou Ling',zh:'周岭'},about:{en:'How the brain works, and how attention and self-awareness can drive change.',zh:'从大脑的运作方式讲起，谈如何用专注力和元认知推动自我改变。'},review:{en:'',zh:''}},
 {t:{en:'Underlying Logic',zh:'底层逻辑'},a:{en:'Liu Run (in Chinese)',zh:'刘润'},s:{en:'Liu Run',zh:'刘润'},about:{en:'A business consultant looks for the logic that stays the same while circumstances change.',zh:'一位商业顾问在不断变化的现象背后，寻找不变的逻辑。'},review:{en:'',zh:''}},
@@ -456,8 +473,8 @@ const BOOKS=[
 {t:{en:'The Diary of a CEO',zh:'The Diary of a CEO'},a:{en:'Steven Bartlett, 2023',zh:'史蒂文·巴特利特，2023'},s:{en:'Bartlett',zh:'巴特利特'},about:{en:'Thirty-three laws of business and life from the host of the podcast of the same name.',zh:'同名播客主持人总结的 33 条商业与人生法则。'},review:{en:'',zh:''}}];
 const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#34373a','#f1f1ee'],['#ecece9','#141514'],['#777b76','#fff'],['#a9aca7','#141514'],['#454845','#f1f1ee'],['#cfd0cc','#141514'],['#5d615d','#fff']],WID=[62,56,74,66,70,64,72,60,68,76],HEI=[372,344,400,360,384,408,352,376,416,366];
 const NAMES={projects:{en:'Projects',zh:'项目'},books:{en:'Book reviews',zh:'书评'}};
-let book=0;const shelf=$('.shelf');
-shelf.innerHTML=BOOKS.map((b,i)=>`<button class="spine" type="button" style="--w:${WID[i]}px;--h:${HEI[i]}px;--b:${COVER[i][0]};--c:${COVER[i][1]}"><span></span><small></small></button>`).join('');
+let book=BOOKS.findIndex(b=>b.review.en||b.review.zh);if(book<0)book=0;const shelf=$('.shelf');
+shelf.innerHTML=BOOKS.map((b,i)=>`<button class="spine${b.review.en||b.review.zh?' has':''}" type="button" style="--w:${WID[i]}px;--h:${HEI[i]}px;--b:${COVER[i][0]};--c:${COVER[i][1]}"><span></span><small></small></button>`).join('');
 /* a function declaration, so the language button can call it at any time */
 function showBook(){const l=root.lang,b=BOOKS[book];$$('.spine').forEach((e,i)=>{e.setAttribute('aria-pressed',i===book);e.firstChild.textContent=BOOKS[i].t[l];e.lastChild.textContent=BOOKS[i].s[l]});
 $('#bt').textContent=b.t[l];$('#ba').textContent=b.a[l];$('#bb').textContent=b.about[l];
@@ -466,7 +483,7 @@ $$('.spine').forEach((e,i)=>e.onclick=()=>{book=i;showBook()});showBook();
 
 const route=first=>{const h=location.hash.slice(1),v=NAMES[h]?h:'',was=root.dataset.view||'';if(v)root.dataset.view=v;else if(h!=='contact')delete root.dataset.view;
 showBook();$$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-if(v){scrollTo({top:0,behavior:'instant'});if(!first)$('#'+v+' h1').focus({preventScroll:true})}else if(was&&h&&h!=='contact')requestAnimationFrame(()=>$('#'+CSS.escape(h))?.scrollIntoView({behavior:'instant'}))};
+if(v){scrollTo({top:0,behavior:'instant'});if(v==='books'){const e=$$('.spine')[book],h=$('.hold');h.scrollLeft+=e.getBoundingClientRect().left-h.getBoundingClientRect().left-(h.clientWidth-e.offsetWidth)/2}if(!first)$('#'+v+' h1').focus({preventScroll:true})}else if(was&&h&&h!=='contact')requestAnimationFrame(()=>$('#'+CSS.escape(h))?.scrollIntoView({behavior:'instant'}))};
 addEventListener('hashchange',()=>route());route(true);if(root.dataset.view){history.scrollRestoration='manual';addEventListener('load',()=>requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'})))}
 
 let rw=innerWidth;const ro=new ResizeObserver(()=>size());ro.observe($('#top'));const rt=new ResizeObserver(drawTree);rt.observe(grow);
