@@ -7,6 +7,10 @@
 <meta name="description" content="Leaves. I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.">
 <meta property="og:title" content="Leaves">
 <meta property="og:description" content="I follow a problem down to its root, work on the part that is mine to change, and practise until the answer is simple.">
+<link rel="canonical" href="https://leaves32.github.io/leaves/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leaves"><meta property="og:url" content="https://leaves32.github.io/leaves/">
+<meta property="og:image" content="https://leaves32.github.io/leaves/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The name Leaves beside a circle made of dark leaves">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23dededb'/%3E%3Cpath d='M7 59Q27 28 59 5 41 41 7 59Z' fill='%23a82117'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Serif+SC:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
@@ -90,9 +94,10 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--hot);te
 .view h1{font-size:clamp(48px,6vw,84px);outline:0}.view{padding-top:clamp(28px,4vw,56px)}
 .lead{font:400 clamp(19px,1.5vw,22px)/1.5 var(--serif);max-width:36em;margin:14px 0 clamp(28px,3vw,40px)}
 #books{padding-bottom:0}
-.rack{background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8}.rack .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:48px}
+.rack{background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8}.rack .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:48px}
+.pulled{display:grid;grid-template-columns:clamp(116px,41%,210px) minmax(0,1fr);gap:28px;align-items:center}.cov{aspect-ratio:2/3;display:grid;align-items:center}.cov img{width:100%;height:auto}
 .hold{overflow-x:auto;overflow-y:hidden;padding-top:30px}.shelf{display:flex;align-items:flex-end;gap:4px;width:max-content;border-bottom:12px solid #2f322f}
-.rack h2{font-size:clamp(32px,3.6vw,52px);margin:0 0 12px}.rack .t{margin-top:20px}
+.rack h2{font-size:clamp(28px,2.6vw,38px);margin:0 0 12px}.rack .t{margin-top:20px}
 .spine{flex:none;writing-mode:vertical-rl;width:var(--w);height:var(--h);padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font:500 20px/1.15 var(--serif);color:var(--c);background:linear-gradient(90deg,#0005,#0000 14%,#fff2 32%,#0000 55%,#0004),var(--b);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s}
 .spine small{font:500 13px/1 "Hanken Grotesk","PingFang SC",sans-serif;opacity:.85;white-space:nowrap}
 .spine.has{position:relative}.spine.has::before{content:'';position:absolute;top:9px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#a82117}.spine.has[aria-pressed=true]::before{background:#fff}
@@ -100,6 +105,7 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--hot);te
 .spine:focus-visible{outline-color:#fff;outline-offset:-5px}
 .note{background:#fff;padding-block:clamp(36px,5vw,72px)}
 #rev{font:400 20px/1.7 var(--serif);max-width:38em;margin-top:12px;white-space:pre-line}#rev.none{color:var(--mute)}
+#own{display:inline-block;margin-top:28px;padding:8px 0;font-weight:600;color:var(--hot);text-underline-offset:5px}#own[hidden]{display:none}
 
 .past{background:var(--bg)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
@@ -126,7 +132,7 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 @media(max-width:1160px){.rack .in{grid-template-columns:minmax(0,1fr);padding-block:24px 40px}}
 @media(max-width:1000px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){nav{gap:0 18px}nav{flex-wrap:wrap}nav .opt{order:10;font-size:15px}nav #n1{flex-basis:100%;height:0;padding:0;overflow:hidden;visibility:hidden}nav #play{margin-left:auto}[data-view] nav #play{margin-left:0}}
-@media(max-width:360px){nav{gap:0 11px}nav .opt{font-size:14px}}
+@media(max-width:360px){nav{gap:0 11px}nav .opt{font-size:14px}nav #snd{padding:0 10px;gap:7px}nav #tune{padding:0 8px}nav #lang{padding:0 10px}[data-view] nav .home{font-size:26px}}
 @media(max-width:760px){footer .in{padding-bottom:104px}
 .stage,.way .in,.cols,.side,.work,.duo{grid-template-columns:minmax(0,1fr)}
 .o[lang=ja]{font-size:min(6vw,25px)}.fig{order:-1;height:min(40svh,88vw)}.stage{gap:8px;align-content:start}.seal{font-size:19px;padding:7px}.bio{margin-top:12px}
@@ -279,9 +285,9 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 </div>
 <div class="rack"><div class="in">
 <div class="hold"><div class="shelf" role="group" aria-label="Bookshelf"></div></div>
-<div aria-live="polite"><h2 id="bt"></h2><p class="by" id="ba"></p><p class="t" id="bb"></p></div>
+<div class="pulled"><div class="cov"><img id="cv" alt=""></div><div aria-live="polite"><h2 id="bt"></h2><p class="by" id="ba"></p><p class="t" id="bb"></p></div></div>
 </div></div>
-<div class="note"><div class="in"><h3><span lang="en">My review</span><span lang="zh">我的书评</span></h3><p id="rev"></p></div></div></section>
+<div class="note"><div class="in"><h3><span lang="en">My review</span><span lang="zh">我的书评</span></h3><p id="rev"></p><a id="own"><span lang="en">Open this review on its own page</span><span lang="zh">单独打开这篇书评</span></a></div></div></section>
 
 </main>
 
@@ -425,7 +431,8 @@ const io2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.
 size();aim();for(const p of P){p.x=R()*W*1.1-W*.1;p.y=R()*H*1.2-H*.3}label();
 if(moving)requestAnimationFrame(tick);else snap();
 
-/* Bookshelf. To publish a review, fill in `review` for that book; a blank line starts a new paragraph. */
+/* Bookshelf. To publish a review, fill in `review` for that book; a blank line starts a new paragraph.
+   Then run build.cjs, which makes that review's own page and sharing image. */
 const BOOKS=[
 {t:{en:'The Stranger',zh:'局外人'},a:{en:'Albert Camus, 1942',zh:'阿尔贝·加缪，1942'},s:{en:'Camus',zh:'加缪'},about:{en:'Meursault, a clerk in Algiers, kills a man. At his trial he is judged as much for not weeping at his mother’s funeral.',zh:'阿尔及尔的小职员默尔索杀了一个人。法庭审判他时，他没有在母亲葬礼上流泪这件事，和杀人本身一样被拿来定罪。'},review:{en:'',zh:''}},
 {t:{en:'Strait Is the Gate',zh:'窄门'},a:{en:'André Gide, 1909',zh:'安德烈·纪德，1909'},s:{en:'Gide',zh:'纪德'},about:{en:'Jérôme and his cousin Alissa love each other, but she gives up earthly happiness for her faith.',zh:'杰罗姆和表姐阿莉莎彼此相爱，阿莉莎却为了信仰放弃了尘世的幸福。'},review:{en:'',zh:''}},
@@ -460,7 +467,8 @@ shelf.innerHTML=BOOKS.map((b,i)=>`<button class="spine${b.review.en||b.review.zh
 /* a function declaration, so the language button can call it at any time */
 function showBook(){const l=root.lang,b=BOOKS[book];$$('.spine').forEach((e,i)=>{e.setAttribute('aria-pressed',i===book);e.firstChild.textContent=BOOKS[i].t[l];e.lastChild.textContent=BOOKS[i].s[l]});
 $('#bt').textContent=b.t[l];$('#ba').textContent=b.a[l];$('#bb').textContent=b.about[l];
-const v=b.review[l]||b.review.zh||b.review.en;$('#rev').textContent=v||(l==='zh'?'还没写。':'Not written yet.');$('#rev').classList.toggle('none',!v);const n=NAMES[root.dataset.view];document.title=n?n[l]+' · Leaves':'Leaves'}
+const v=b.review[l]||b.review.zh||b.review.en;$('#rev').textContent=v||(l==='zh'?'还没写。':'Not written yet.');$('#rev').classList.toggle('none',!v);
+const own=$('#own'),slug=b.t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),cv=$('#cv'),src='covers/'+slug+'.jpg';own.hidden=!v;own.href='books/'+slug+'/';if(cv.getAttribute('src')!==src)cv.src=src;cv.alt=l==='zh'?'《'+b.t.zh+'》封面':'Cover of '+b.t.en;const n=NAMES[root.dataset.view];document.title=n?n[l]+' · Leaves':'Leaves'}
 $$('.spine').forEach((e,i)=>e.onclick=()=>{book=i;showBook()});showBook();
 
 const route=first=>{const h=location.hash.slice(1),v=NAMES[h]?h:'',was=root.dataset.view||'';if(v)root.dataset.view=v;else if(h!=='contact')delete root.dataset.view;
