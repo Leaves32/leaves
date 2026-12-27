@@ -87,13 +87,13 @@ fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<ur
 /* Sharing images, 1200 x 630, photographed from the site itself */
 if (process.env.PLAYWRIGHT) (async () => {
   const { chromium } = require(process.env.PLAYWRIGHT), br = await chromium.launch(); fs.mkdirSync(at('og'), { recursive: true });
-  const shot = async (hash, css, file, wait, act) => {
-    const g = await br.newPage({ viewport: { width: 1200, height: 630 }, locale: 'en-CA' });
+  const shot = async (hash, css, file, wait, act, reducedMotion) => {
+    const g = await br.newPage({ viewport: { width: 1200, height: 630 }, locale: 'en-CA', reducedMotion });
     await g.goto('file://' + at('index.html') + '?lang=en' + hash); await g.addStyleTag({ content: css }); await g.evaluate(() => document.fonts.ready);
     if (act) await act(g); await g.waitForTimeout(wait); await g.screenshot({ path: at('og', file), type: 'jpeg', quality: 88 }); await g.close(); console.log('og/' + file);
   };
   await Promise.all([
-    shot('', 'nav,.pick{display:none!important}#play{display:none!important}', 'home.jpg', 5500),
+    shot('', 'nav,#pause,#skip,#play{display:none!important}', 'home.jpg', 1500, null, 'reduce'),
     ...done.map(b => shot('#books', 'nav,.cov,.view>.in,.view h1,.view .lead,.note,footer{display:none!important}#books{padding:0!important}.rack{height:630px;display:grid;align-items:center}.rack .in{padding:0!important;gap:56px!important}.pulled{display:block!important}.rack h2{font-size:58px!important}#ba{font-size:20px}#bb{font:400 24px/1.4 var(--serif);color:#f1f1ee}', slug(b) + '.jpg', 900,
       g => g.evaluate(([i, zh]) => { document.querySelectorAll('.spine')[i].click(); document.querySelector('#ba').textContent = zh; document.querySelector('#bb').textContent = 'A review by Leaves'; }, [BOOKS.indexOf(b), b.t.zh === b.t.en ? '' : b.t.zh])))
   ]);
