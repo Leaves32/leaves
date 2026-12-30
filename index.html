@@ -71,7 +71,7 @@ h3{font-size:clamp(25px,2.3vw,32px)}
 
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3.5vw,48px)}
 article{display:flex;flex-direction:column;gap:10px}
-article.big{grid-column:1/-1}.duo>div{align-self:center}
+article.big{grid-column:1/-1}.duo>div{align-self:center;display:grid;gap:10px}
 .pic{display:block;overflow:hidden;margin-bottom:8px;background:#fff}
 .pic img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .8s,filter .5s}
 @media(hover:hover){.pic img{filter:grayscale(1) contrast(1.05)}article:hover .pic img,.pic:focus-visible img{filter:none}.pic:hover img{transform:scale(1.03)}}
@@ -82,10 +82,10 @@ article p{max-width:62ch}.by{color:var(--mute);font-size:15px}
 .book{grid-column:1/-1;border-top:1px solid var(--line);padding-top:clamp(24px,3vw,36px)}
 
 
-/* Projects and Book reviews are views of this page, so the music keeps playing between them */
+/* Projects and Essays are views of this page, so the music keeps playing between them */
 #n1{margin-left:auto}[data-view] #n1{margin-left:0}.view{display:none}.home{display:none;font:400 30px/1 var(--serif)}
 [data-view] :is(.trip,#past){display:none}[data-view] nav .home{display:block;margin-right:auto}
-[data-view=projects] #projects,[data-view=books] #books{display:block}
+[data-view=projects] #projects,[data-view=essays] #essays{display:block}
 /* The menu is drawn, not written: the name appears on hover, on focus, and under the page you are on */
 nav .opt{position:relative;width:48px;height:48px;padding:0;margin-right:-20px;display:grid;place-items:center}nav .opt{text-decoration:none!important}nav .opt[href="#contact"]{margin-right:0}
 .opt svg{width:30px;height:30px;transition:transform .25s}.k{fill:var(--ink)}.r{fill:var(--hot)}
@@ -95,19 +95,15 @@ nav:has(.opt:focus-visible) .opt:not(:focus-visible) em{opacity:0}.opt:focus-vis
 @media(hover:hover){nav:has(.opt:hover) .opt:not(:hover) em{opacity:0}.opt:hover em{opacity:1!important}.opt:hover svg{transform:translateY(-4px)}}
 .view h1{font-size:clamp(48px,6vw,84px);outline:0}.view{padding-top:clamp(28px,4vw,56px)}
 .lead{font:400 clamp(19px,1.5vw,22px)/1.5 var(--serif);max-width:36em;margin:14px 0 clamp(28px,3vw,40px)}
-#books{padding-bottom:0}
-.rack{background:#0e0f0e;color:#f1f1ee;--mute:#a9aca8}.rack .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:48px}
-.pulled{display:grid;grid-template-columns:clamp(116px,41%,210px) minmax(0,1fr);gap:28px;align-items:center}.cov{aspect-ratio:2/3;display:grid;align-items:center}.cov img{width:100%;height:auto}
-.hold{overflow-x:auto;overflow-y:hidden;padding-top:30px}.shelf{display:flex;align-items:flex-end;gap:4px;width:max-content;border-bottom:12px solid #2f322f}
-.rack h2{font-size:clamp(28px,2.6vw,38px);margin:0 0 12px}.rack .t{margin-top:20px}
-.spine{flex:none;writing-mode:vertical-rl;width:var(--w);height:var(--h);padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font:500 20px/1.15 var(--serif);color:var(--c);background:linear-gradient(90deg,#0005,#0000 14%,#fff2 32%,#0000 55%,#0004),var(--b);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s}
-.spine small{font:500 13px/1 "Hanken Grotesk","PingFang SC",sans-serif;opacity:.85;white-space:nowrap}
-.spine.has{position:relative}.spine.has::before{content:'';position:absolute;top:9px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#a82117}.spine.has[aria-pressed=true]::before{background:#fff}
-.spine:hover{transform:translateY(-12px)}.spine[aria-pressed=true]{--b:#a82117!important;--c:#fff!important;transform:translateY(-26px)}
-.spine:focus-visible{outline-color:#fff;outline-offset:-5px}
 .note{background:#fff;padding-block:clamp(36px,5vw,72px)}
-#rev{font:400 20px/1.7 var(--serif);max-width:38em;margin-top:12px;white-space:pre-line}#rev.none{color:var(--mute)}
-#own{display:inline-block;margin-top:28px;padding:8px 0;font-weight:600;color:var(--hot);text-underline-offset:5px}#own[hidden]{display:none}
+.own{display:inline-block;margin-top:28px;padding:8px 0;font-weight:600;color:var(--hot);text-underline-offset:5px}.own[hidden]{display:none}
+
+/* Essays: the sign on the left, the text in a reading column. .text is also used on the essay's own page */
+#essays{padding-bottom:0}.essay{display:grid;grid-template-columns:clamp(150px,20vw,230px) minmax(0,1fr);gap:clamp(36px,7vw,104px)}.essay+.essay{margin-top:clamp(48px,7vw,96px);padding-top:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.essay picture{display:block;position:sticky;top:40px}.sign{display:block;width:100%;height:auto}.essay h2{font-size:clamp(36px,4.4vw,60px);margin:0 0 12px}
+.text{font:400 20px/1.72 var(--serif);max-width:34em;margin-top:clamp(24px,3vw,40px)}.text p+p{margin-top:1.1em}.text strong{display:block;font-weight:500;font-size:1.22em;line-height:1.35;margin:1.7em 0 .35em}.text hr{width:56px;height:1px;border:0;background:var(--ink);margin:2.2em 0}
+.from{font-size:15px;color:var(--mute);max-width:46em;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:760px){.essay{grid-template-columns:minmax(0,1fr);gap:24px}.essay picture{position:static;width:112px}}
 
 .past{background:var(--bg)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
@@ -131,7 +127,6 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 .to{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .to a{border:1px solid #f1f1ee;font-weight:600;text-decoration:none;padding:11px 24px}.to a:hover{background:#f1f1ee;color:#0e0f0e}
 
-@media(max-width:1160px){.rack .in{grid-template-columns:minmax(0,1fr);padding-block:24px 40px}}
 @media(max-width:760px){nav{gap:0 18px;flex-wrap:wrap;padding-bottom:20px}nav::after{content:"";order:10;flex-basis:100%}nav .opt,nav .opt[href="#contact"]{order:11;flex:1 1 14%;width:auto;margin:4px 0 0}nav{column-gap:0}nav #lang{margin-left:14px}nav #play{margin-left:auto}[data-view] nav #play{margin-left:0}}
 @media(max-width:360px){nav #lang{margin-left:10px}nav #snd{padding:0 10px;gap:7px}nav #tune{padding:0 8px}nav #lang{padding:0 10px}[data-view] nav .home{font-size:26px}}
 @media(max-width:760px){footer .in{padding-bottom:104px}
@@ -151,7 +146,7 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 <a class="opt" href="#ways" id="n1"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M46.0 14.0L47.2 15.9L48.1 17.8L48.9 19.7L50.0 21.3L51.0 23.0L51.8 24.7L52.4 26.6L52.9 28.5L53.1 30.4L53.2 32.4L53.2 34.3L52.9 36.3L52.5 38.2L51.9 40.1L51.1 41.9L50.1 43.7L49.0 45.3L47.7 46.9L46.3 48.3L44.8 49.6L43.1 50.7L41.4 51.7L39.5 52.6L37.6 53.2L35.6 53.7L33.6 54.0L31.6 54.1L29.5 54.0L27.5 53.7L25.5 53.3L23.5 52.6L21.6 51.8L19.8 50.8L18.1 49.6L16.5 48.3L15.0 46.9L13.7 45.3L12.5 43.5L11.5 41.7L10.6 39.8L9.9 37.8L9.5 35.7L9.2 33.6L9.1 31.5L9.1 29.4L9.4 27.3L9.9 25.2L10.6 23.2L11.5 21.2L12.5 19.3L13.7 17.6L15.1 15.9L16.6 14.4L18.3 13.0L20.1 11.8L22.0 10.7L24.0 9.8L26.0 9.1L28.2 8.6L30.4 8.3L30.1 5.8L27.7 6.0L25.4 6.5L23.0 7.2L20.7 8.1L18.6 9.2L16.5 10.5L14.5 12.0L12.7 13.6L11.0 15.5L9.6 17.4L8.3 19.5L7.2 21.8L6.3 24.1L5.6 26.5L5.2 28.9L5.0 31.4L5.0 33.9L5.2 36.4L5.7 38.9L6.4 41.3L7.3 43.7L8.5 45.9L9.8 48.1L11.3 50.1L13.1 51.9L15.0 53.7L17.0 55.2L19.2 56.5L21.5 57.6L23.9 58.5L26.4 59.2L28.9 59.7L31.5 59.9L34.0 59.9L36.6 59.6L39.2 59.1L41.7 58.4L44.1 57.4L46.4 56.2L48.6 54.9L50.7 53.3L52.6 51.5L54.3 49.5L55.9 47.4L57.3 45.2L58.4 42.8L59.4 40.3L60.1 37.8L60.5 35.1L60.7 32.5L60.7 29.8L60.4 27.2L59.9 24.6L59.2 22.0L58.2 19.5L57.0 17.1L55.5 14.9L53.4 13.2L51.1 11.7L48.8 10.6Z"/><path class="r" d="M46 18 37.500 37.500 26.500 26.500Z"/><path class="k" d="M18 46 26.500 26.500 37.500 37.500Z"/></svg><em><span lang="en">Principles</span><span lang="zh">信条</span></em></a>
 <a class="opt" href="#past"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M33.7 61.5L34.9 59.9L36.1 58.4L36.3 56.7L36.4 54.9L36.5 53.2L36.5 51.4L36.5 49.7L36.6 47.9L36.5 46.1L36.5 44.4L36.4 42.6L36.4 40.8L36.2 39.0L36.1 37.3L36.0 35.5L35.8 33.7L35.6 31.9L35.4 30.1L35.2 28.3L34.9 26.5L34.7 24.6L34.4 22.8L34.1 21.0L33.8 19.2L33.4 17.3L33.0 15.5L32.6 13.7L32.2 11.8L29.8 12.2L29.9 14.0L30.0 15.9L30.1 17.7L30.2 19.6L30.3 21.4L30.3 23.2L30.3 25.0L30.3 26.8L30.3 28.5L30.3 30.3L30.2 32.1L30.1 33.8L30.0 35.5L29.9 37.3L29.7 39.0L29.6 40.7L29.4 42.3L29.2 44.0L29.0 45.7L28.7 47.3L28.5 49.0L28.2 50.6L27.9 52.2L27.5 53.8L27.2 55.4L26.9 57.0L27.6 58.8L28.3 60.5Z"/><path class="k" d="M32.6 42.6L32.1 41.8L31.7 41.0L31.0 40.7L30.4 40.5L29.7 40.2L29.0 39.8L28.3 39.5L27.6 39.1L27.0 38.7L26.3 38.3L25.6 37.8L24.9 37.3L24.2 36.8L23.5 36.3L22.8 35.8L22.2 35.2L21.5 34.6L20.8 34.0L20.1 33.3L19.4 32.6L18.7 32.0L18.0 31.2L17.3 30.5L16.6 29.7L16.0 28.9L15.3 28.1L14.6 27.2L13.9 26.4L12.1 27.6L12.7 28.6L13.3 29.5L13.9 30.5L14.5 31.4L15.2 32.2L15.8 33.1L16.4 33.9L17.1 34.7L17.7 35.5L18.3 36.3L19.0 37.1L19.6 37.8L20.3 38.5L21.0 39.2L21.6 39.9L22.3 40.5L23.0 41.1L23.7 41.7L24.4 42.3L25.1 42.9L25.8 43.4L26.5 43.9L27.2 44.4L28.0 44.9L28.7 45.3L29.5 45.7L30.5 45.6L31.4 45.4Z"/><path class="k" d="M33.4 38.3L34.3 38.5L35.2 38.7L36.0 38.4L36.7 38.0L37.4 37.6L38.1 37.2L38.8 36.8L39.5 36.3L40.1 35.8L40.8 35.3L41.4 34.8L42.0 34.2L42.6 33.6L43.2 33.0L43.8 32.4L44.3 31.8L44.9 31.1L45.4 30.4L45.9 29.7L46.4 29.0L46.9 28.2L47.3 27.5L47.8 26.7L48.2 25.9L48.7 25.1L49.1 24.2L49.5 23.3L49.9 22.4L48.1 21.6L47.6 22.4L47.2 23.1L46.7 23.9L46.2 24.6L45.7 25.3L45.2 26.0L44.6 26.6L44.1 27.3L43.6 27.9L43.0 28.4L42.5 29.0L41.9 29.5L41.4 30.0L40.8 30.5L40.2 30.9L39.7 31.3L39.1 31.7L38.5 32.1L37.9 32.5L37.3 32.8L36.7 33.1L36.1 33.4L35.5 33.6L34.8 33.9L34.2 34.1L33.6 34.3L33.1 35.0L32.6 35.7Z"/><path class="k" d="M12.0 31.0L13.2 30.0L13.7 29.2L14.1 28.4L14.4 27.7L14.6 26.9L14.8 26.2L14.9 25.4L15.0 24.7L15.0 24.0L14.9 23.3L14.8 22.6L14.7 21.9L14.5 21.3L14.3 20.6L14.1 19.9L13.8 19.3L13.5 18.6L13.1 18.0L12.8 17.4L12.4 16.8L11.9 16.1L11.5 15.5L11.0 14.9L10.5 14.3L10.0 13.7L9.4 13.1L8.8 12.5L8.0 12.0L8.0 12.0L7.5 12.8L7.2 13.6L6.9 14.4L6.6 15.1L6.4 15.9L6.2 16.6L6.1 17.4L5.9 18.1L5.8 18.8L5.7 19.6L5.7 20.3L5.6 21.0L5.7 21.7L5.7 22.4L5.8 23.1L5.9 23.8L6.0 24.5L6.2 25.1L6.5 25.8L6.8 26.4L7.1 27.1L7.5 27.7L7.9 28.3L8.4 28.9L9.0 29.5L9.7 30.1L10.6 30.6L12.0 31.0Z"/><path class="k" d="M12.0 29.0L13.3 29.4L14.3 29.4L15.1 29.3L15.9 29.2L16.7 29.0L17.4 28.7L18.1 28.4L18.7 28.1L19.3 27.7L19.9 27.3L20.5 26.9L21.0 26.5L21.6 26.0L22.1 25.5L22.5 24.9L23.0 24.4L23.4 23.8L23.8 23.2L24.2 22.6L24.6 21.9L25.0 21.3L25.3 20.6L25.7 19.9L26.0 19.2L26.3 18.4L26.6 17.7L26.8 16.9L27.0 16.0L27.0 16.0L26.1 16.0L25.3 16.2L24.5 16.3L23.7 16.5L23.0 16.7L22.2 17.0L21.5 17.2L20.8 17.5L20.1 17.8L19.4 18.1L18.8 18.4L18.2 18.8L17.5 19.1L16.9 19.5L16.4 20.0L15.8 20.4L15.3 20.9L14.8 21.4L14.3 21.9L13.8 22.5L13.4 23.1L13.0 23.7L12.7 24.4L12.4 25.1L12.1 25.9L11.9 26.7L11.8 27.6L12.0 29.0Z"/><path class="k" d="M31.0 18.0L32.3 17.8L33.1 17.4L33.7 17.0L34.3 16.5L34.8 16.1L35.2 15.6L35.6 15.1L36.0 14.5L36.3 14.0L36.5 13.5L36.8 12.9L37.0 12.3L37.1 11.8L37.2 11.2L37.3 10.6L37.4 10.0L37.4 9.3L37.4 8.7L37.4 8.1L37.4 7.4L37.3 6.8L37.2 6.1L37.1 5.5L37.0 4.8L36.8 4.1L36.6 3.4L36.4 2.7L36.0 2.0L36.0 2.0L35.3 2.4L34.7 2.8L34.1 3.3L33.6 3.8L33.1 4.2L32.7 4.7L32.2 5.2L31.8 5.7L31.4 6.2L31.0 6.7L30.7 7.2L30.3 7.8L30.0 8.3L29.8 8.8L29.5 9.4L29.3 10.0L29.2 10.5L29.0 11.1L28.9 11.7L28.9 12.3L28.9 12.9L28.9 13.6L29.0 14.2L29.1 14.9L29.3 15.6L29.6 16.3L30.1 17.1L31.0 18.0Z"/><path class="r" d="M47.0 27.0L48.8 27.4L49.9 27.3L50.9 27.1L51.8 26.8L52.6 26.5L53.4 26.1L54.1 25.7L54.8 25.3L55.4 24.8L55.9 24.2L56.5 23.7L56.9 23.1L57.4 22.4L57.8 21.8L58.1 21.1L58.5 20.4L58.8 19.6L59.0 18.9L59.3 18.1L59.5 17.3L59.7 16.5L59.8 15.6L60.0 14.8L60.1 13.9L60.1 13.0L60.2 12.1L60.2 11.1L60.0 10.0L60.0 10.0L58.9 10.1L58.0 10.4L57.1 10.7L56.2 11.0L55.4 11.3L54.6 11.7L53.8 12.0L53.1 12.4L52.4 12.8L51.7 13.3L51.0 13.7L50.4 14.2L49.8 14.7L49.2 15.2L48.7 15.8L48.2 16.4L47.8 17.0L47.3 17.6L47.0 18.3L46.6 19.0L46.4 19.8L46.2 20.6L46.0 21.4L45.9 22.3L45.9 23.3L46.0 24.3L46.2 25.4L47.0 27.0Z"/><path class="k" d="M48.0 28.0L48.2 29.3L48.5 30.0L48.9 30.6L49.2 31.1L49.6 31.5L50.0 31.9L50.5 32.2L50.9 32.5L51.3 32.7L51.8 32.9L52.2 33.1L52.7 33.2L53.1 33.3L53.6 33.3L54.1 33.3L54.6 33.3L55.1 33.3L55.6 33.2L56.1 33.1L56.6 33.0L57.2 32.8L57.7 32.7L58.2 32.5L58.7 32.3L59.3 32.0L59.8 31.8L60.4 31.5L61.0 31.0L61.0 31.0L60.7 30.3L60.3 29.8L59.9 29.3L59.5 28.9L59.1 28.4L58.8 28.0L58.3 27.7L57.9 27.3L57.5 27.0L57.1 26.7L56.7 26.4L56.3 26.1L55.8 25.9L55.4 25.7L54.9 25.5L54.5 25.4L54.0 25.3L53.5 25.2L53.0 25.2L52.6 25.2L52.0 25.3L51.5 25.4L51.0 25.6L50.5 25.8L49.9 26.1L49.3 26.4L48.7 27.0L48.0 28.0Z"/></svg><em><span lang="en">Background</span><span lang="zh">经历</span></em></a>
 <a class="opt" href="#projects"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M11.7 59.5L13.3 58.8L15.0 58.2L16.0 57.0L17.1 55.9L18.1 54.7L19.1 53.5L20.1 52.3L21.1 51.1L22.1 49.9L23.1 48.7L24.2 47.5L25.2 46.3L26.2 45.1L27.2 43.9L28.2 42.7L29.2 41.5L30.2 40.3L31.3 39.1L32.3 37.9L33.3 36.7L34.3 35.5L35.3 34.3L36.3 33.1L37.3 31.9L38.4 30.7L39.4 29.5L40.4 28.3L41.4 27.1L36.6 22.9L35.5 24.0L34.5 25.2L33.4 26.4L32.4 27.5L31.3 28.7L30.3 29.8L29.2 31.0L28.1 32.2L27.1 33.3L26.0 34.5L25.0 35.6L23.9 36.8L22.9 38.0L21.8 39.1L20.7 40.3L19.7 41.4L18.6 42.6L17.6 43.8L16.5 44.9L15.5 46.1L14.4 47.2L13.3 48.4L12.3 49.6L11.2 50.7L10.2 51.9L9.2 53.1L8.8 54.8L8.3 56.5Z"/><path class="k" d="M25 13 34 5 59 29 57 40 50 38Z"/><path class="r" d="M22 16 25 13 50 38 46 41Z"/></svg><em><span lang="en">Projects</span><span lang="zh">项目</span></em></a>
-<a class="opt" href="#books"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M33.1 17.8L32.6 16.5L32.1 15.3L31.1 14.5L30.1 13.8L29.1 13.2L28.1 12.6L27.1 12.1L26.0 11.6L25.0 11.1L23.9 10.7L22.8 10.3L21.7 10.0L20.6 9.7L19.5 9.5L18.4 9.3L17.3 9.2L16.2 9.1L15.0 9.1L13.9 9.0L12.7 9.1L11.6 9.2L10.4 9.3L9.3 9.5L8.1 9.7L6.9 10.0L5.7 10.3L4.6 10.6L3.4 11.0L4.6 15.0L5.7 14.7L6.8 14.5L7.8 14.3L8.9 14.1L9.9 14.0L10.9 13.9L11.9 13.8L12.9 13.8L13.8 13.8L14.8 13.9L15.7 14.0L16.7 14.1L17.6 14.3L18.5 14.5L19.4 14.7L20.2 15.0L21.1 15.3L21.9 15.7L22.8 16.1L23.6 16.5L24.4 16.9L25.2 17.4L26.1 18.0L26.9 18.5L27.6 19.2L28.5 19.8L29.7 20.0L30.9 20.2Z"/><path class="k" d="M3.6 12.0L3.1 13.3L2.6 14.6L2.6 16.0L2.6 17.3L2.6 18.6L2.6 19.9L2.6 21.3L2.6 22.6L2.7 23.9L2.7 25.2L2.7 26.5L2.7 27.9L2.7 29.2L2.8 30.5L2.8 31.8L2.8 33.1L2.8 34.5L2.8 35.8L2.8 37.1L2.9 38.4L2.9 39.8L2.9 41.1L2.9 42.4L2.9 43.7L2.9 45.0L3.0 46.4L3.0 47.7L3.0 49.0L7.0 49.0L7.0 47.7L7.0 46.4L7.1 45.0L7.1 43.7L7.1 42.4L7.1 41.1L7.1 39.8L7.1 38.4L7.2 37.1L7.2 35.8L7.2 34.5L7.2 33.1L7.2 31.8L7.3 30.5L7.3 29.2L7.3 27.9L7.3 26.5L7.3 25.2L7.3 23.9L7.4 22.6L7.4 21.3L7.4 19.9L7.4 18.6L7.4 17.3L7.4 16.0L7.4 14.6L6.9 13.3L6.4 12.0Z"/><path class="k" d="M4.4 49.3L5.7 49.5L6.9 49.8L7.9 49.7L8.9 49.5L9.9 49.4L10.9 49.3L11.9 49.2L12.8 49.2L13.8 49.3L14.7 49.4L15.6 49.5L16.5 49.6L17.4 49.8L18.3 50.0L19.2 50.3L20.0 50.6L20.9 50.9L21.7 51.3L22.5 51.7L23.4 52.2L24.2 52.7L25.0 53.2L25.8 53.8L26.6 54.4L27.4 55.1L28.2 55.8L28.9 56.5L29.7 57.3L34.3 52.7L33.3 51.8L32.4 51.0L31.4 50.2L30.4 49.4L29.4 48.7L28.4 48.0L27.3 47.4L26.3 46.9L25.2 46.3L24.1 45.9L23.0 45.4L21.9 45.1L20.8 44.7L19.7 44.5L18.6 44.2L17.4 44.1L16.3 43.9L15.1 43.8L14.0 43.8L12.8 43.8L11.6 43.9L10.4 44.0L9.3 44.1L8.1 44.3L6.9 44.6L5.7 44.9L4.6 45.8L3.6 46.7Z"/><path class="k" d="M33.1 20.2L34.3 20.0L35.5 19.8L36.4 19.2L37.1 18.5L37.9 18.0L38.8 17.4L39.6 16.9L40.4 16.5L41.2 16.1L42.1 15.7L42.9 15.3L43.8 15.0L44.6 14.7L45.5 14.5L46.4 14.3L47.3 14.1L48.3 14.0L49.2 13.9L50.2 13.8L51.1 13.8L52.1 13.8L53.1 13.9L54.1 14.0L55.1 14.1L56.2 14.3L57.2 14.5L58.3 14.7L59.4 15.0L60.6 11.0L59.4 10.6L58.3 10.3L57.1 10.0L55.9 9.7L54.7 9.5L53.6 9.3L52.4 9.2L51.3 9.1L50.1 9.0L49.0 9.1L47.8 9.1L46.7 9.2L45.6 9.3L44.5 9.5L43.4 9.7L42.3 10.0L41.2 10.3L40.1 10.7L39.0 11.1L38.0 11.6L36.9 12.1L35.9 12.6L34.9 13.2L33.9 13.8L32.9 14.5L31.9 15.3L31.4 16.5L30.9 17.8Z"/><path class="k" d="M57.6 12.0L57.1 13.3L56.6 14.6L56.6 16.0L56.6 17.3L56.6 18.6L56.6 19.9L56.6 21.3L56.6 22.6L56.7 23.9L56.7 25.2L56.7 26.5L56.7 27.9L56.7 29.2L56.8 30.5L56.8 31.8L56.8 33.1L56.8 34.5L56.8 35.8L56.8 37.1L56.9 38.4L56.9 39.8L56.9 41.1L56.9 42.4L56.9 43.7L56.9 45.0L57.0 46.4L57.0 47.7L57.0 49.0L61.0 49.0L61.0 47.7L61.0 46.4L61.1 45.0L61.1 43.7L61.1 42.4L61.1 41.1L61.1 39.8L61.1 38.4L61.2 37.1L61.2 35.8L61.2 34.5L61.2 33.1L61.2 31.8L61.3 30.5L61.3 29.2L61.3 27.9L61.3 26.5L61.3 25.2L61.3 23.9L61.4 22.6L61.4 21.3L61.4 19.9L61.4 18.6L61.4 17.3L61.4 16.0L61.4 14.6L60.9 13.3L60.4 12.0Z"/><path class="k" d="M60.4 46.7L59.4 45.8L58.3 44.9L57.1 44.6L55.9 44.3L54.7 44.1L53.6 44.0L52.4 43.9L51.2 43.8L50.0 43.8L48.9 43.8L47.7 43.9L46.6 44.1L45.4 44.2L44.3 44.5L43.2 44.7L42.1 45.1L41.0 45.4L39.9 45.9L38.8 46.3L37.7 46.9L36.7 47.4L35.6 48.0L34.6 48.7L33.6 49.4L32.6 50.2L31.6 51.0L30.7 51.8L29.7 52.7L34.3 57.3L35.1 56.5L35.8 55.8L36.6 55.1L37.4 54.4L38.2 53.8L39.0 53.2L39.8 52.7L40.6 52.2L41.5 51.7L42.3 51.3L43.1 50.9L44.0 50.6L44.8 50.3L45.7 50.0L46.6 49.8L47.5 49.6L48.4 49.5L49.3 49.4L50.2 49.3L51.2 49.2L52.1 49.2L53.1 49.3L54.1 49.4L55.1 49.5L56.1 49.7L57.1 49.8L58.3 49.5L59.6 49.3Z"/><path class="k" d="M30.6 18.0L30.1 19.4L29.6 20.7L29.6 22.1L29.6 23.4L29.6 24.8L29.6 26.1L29.6 27.5L29.6 28.9L29.7 30.2L29.7 31.6L29.7 32.9L29.7 34.3L29.7 35.6L29.8 37.0L29.8 38.4L29.8 39.7L29.8 41.1L29.8 42.4L29.8 43.8L29.9 45.1L29.9 46.5L29.9 47.9L29.9 49.2L29.9 50.6L29.9 51.9L30.0 53.3L30.0 54.6L30.0 56.0L34.0 56.0L34.0 54.6L34.0 53.3L34.1 51.9L34.1 50.6L34.1 49.2L34.1 47.9L34.1 46.5L34.1 45.1L34.2 43.8L34.2 42.4L34.2 41.1L34.2 39.7L34.2 38.4L34.3 37.0L34.3 35.6L34.3 34.3L34.3 32.9L34.3 31.6L34.3 30.2L34.4 28.9L34.4 27.5L34.4 26.1L34.4 24.8L34.4 23.4L34.4 22.1L34.4 20.7L33.9 19.4L33.4 18.0Z"/><path class="r" d="M42 11 50 10.500 50 35 46 30 42 35Z"/></svg><em><span lang="en">Book reviews</span><span lang="zh">书评</span></em></a>
+<a class="opt" href="#essays"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M38.1 2.4L37.7 3.8L37.2 5.2L36.9 6.7L36.6 8.1L36.4 9.6L36.1 11.0L35.6 12.4L35.3 13.9L35.0 15.3L34.6 16.7L34.3 18.2L34.0 19.6L33.7 21.1L33.2 22.5L33.1 24.0L32.4 25.3L32.4 26.8L31.7 28.2L39.1 29.8L39.4 28.3L39.7 26.9L39.9 25.4L40.3 24.0L40.4 22.5L40.9 21.1L40.9 19.6L41.3 18.2L41.7 16.7L41.7 15.2L42.2 13.8L42.4 12.3L42.7 10.9L42.9 9.4L43.2 8.0L43.5 6.5L43.6 5.1L44.0 3.6Z"/><path class="k" d="M31.7 25.7L31.4 26.4L31.0 27.1L30.9 27.9L30.4 28.6L30.2 29.3L30.3 30.1L30.1 30.9L30.0 31.7L40.0 34.3L40.1 33.6L40.5 32.8L40.9 32.2L41.1 31.4L41.3 30.7L41.2 29.8L41.5 29.1L41.3 28.3Z"/><path class="r" d="M30.4 33.6L40 35.6C40 42 35.5 47.500 28.500 51.500 28.800 45.500 28.300 39 30.400 33.600Z"/><path class="k" d="M4.1 54.5L5.9 55.9L7.6 57.4L9.5 58.3L11.3 59.2L13.2 59.9L15.1 60.1L17.0 60.4L18.8 60.4L20.6 60.8L22.4 60.6L24.1 60.4L25.8 60.1L27.5 59.9L29.2 59.8L30.8 59.2L32.5 59.2L34.2 58.7L35.9 58.4L37.6 57.9L39.3 57.5L41.1 57.2L42.9 56.8L44.7 56.3L46.6 56.1L48.5 55.9L50.5 56.0L52.5 56.1L54.6 56.3L56.6 56.7L58.7 57.1L59.2 55.0L57.0 54.5L54.9 54.1L52.7 53.9L50.6 53.7L48.6 53.7L46.6 53.4L44.6 53.1L42.6 53.1L40.7 52.9L38.9 52.9L37.0 52.9L35.2 52.8L33.4 53.0L31.7 52.8L30.0 52.8L28.3 52.9L26.7 53.2L25.2 53.4L23.6 53.4L22.1 53.4L20.5 53.7L19.0 53.8L17.5 53.7L16.0 53.4L14.5 53.2L12.9 53.3L11.3 53.0L9.6 52.6L7.9 52.1L6.0 51.4Z"/></svg><em><span lang="en">Essays</span><span lang="zh">随笔</span></em></a>
 <a class="opt" href="#contact"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M3.0 15.6L5.1 16.2L7.2 16.8L9.3 16.8L11.3 16.7L13.4 16.6L15.5 16.5L17.5 16.4L19.6 16.4L21.7 16.3L23.8 16.2L25.8 16.1L27.9 16.1L30.0 16.0L32.0 15.9L34.1 15.8L36.2 15.7L38.3 15.7L40.3 15.6L42.4 15.5L44.5 15.4L46.5 15.3L48.6 15.3L50.7 15.2L52.7 15.1L54.8 15.0L56.9 15.0L59.0 14.9L61.0 14.8L61.0 11.2L58.9 11.2L56.8 11.2L54.8 11.2L52.7 11.2L50.6 11.2L48.5 11.2L46.5 11.2L44.4 11.1L42.3 11.1L40.2 11.1L38.2 11.1L36.1 11.1L34.0 11.1L32.0 11.1L29.9 11.1L27.8 11.1L25.7 11.1L23.7 11.1L21.6 11.1L19.5 11.1L17.5 11.1L15.4 11.0L13.3 11.0L11.2 11.0L9.2 11.0L7.1 11.1L5.0 11.7L3.0 12.4Z"/><path class="k" d="M3.5 12.0L2.9 13.5L2.4 14.9L2.4 16.4L2.5 17.8L2.5 19.2L2.6 20.6L2.6 22.1L2.7 23.5L2.7 24.9L2.8 26.3L2.9 27.8L2.9 29.2L3.0 30.6L3.0 32.1L3.1 33.5L3.1 34.9L3.2 36.3L3.2 37.8L3.3 39.2L3.4 40.6L3.4 42.1L3.5 43.5L3.5 44.9L3.6 46.3L3.6 47.8L3.7 49.2L3.7 50.6L3.8 52.1L8.2 51.9L8.2 50.5L8.2 49.1L8.2 47.7L8.1 46.2L8.1 44.8L8.1 43.4L8.1 41.9L8.1 40.5L8.1 39.1L8.0 37.7L8.0 36.2L8.0 34.8L8.0 33.4L8.0 31.9L8.0 30.5L7.9 29.1L7.9 27.7L7.9 26.2L7.9 24.8L7.9 23.4L7.9 21.9L7.8 20.5L7.8 19.1L7.8 17.6L7.8 16.2L7.7 14.8L7.1 13.4L6.5 12.0Z"/><path class="k" d="M57.6 12.0L57.1 13.4L56.5 14.8L56.4 16.2L56.4 17.7L56.4 19.1L56.4 20.5L56.4 21.9L56.4 23.4L56.3 24.8L56.3 26.2L56.3 27.7L56.3 29.1L56.3 30.5L56.3 31.9L56.2 33.4L56.2 34.8L56.2 36.2L56.2 37.7L56.2 39.1L56.1 40.5L56.1 41.9L56.1 43.4L56.1 44.8L56.1 46.2L56.1 47.7L56.0 49.1L56.0 50.5L56.0 52.0L60.0 52.0L60.1 50.6L60.1 49.2L60.2 47.8L60.2 46.3L60.3 44.9L60.3 43.5L60.4 42.1L60.4 40.6L60.5 39.2L60.5 37.8L60.6 36.3L60.6 34.9L60.7 33.5L60.7 32.1L60.8 30.6L60.9 29.2L60.9 27.8L61.0 26.3L61.0 24.9L61.1 23.5L61.1 22.1L61.2 20.6L61.2 19.2L61.3 17.8L61.3 16.3L61.3 14.9L60.9 13.5L60.4 12.0Z"/><path class="k" d="M4.0 52.4L6.0 52.9L8.0 53.5L10.0 53.6L12.0 53.6L14.0 53.6L16.0 53.6L18.0 53.6L20.0 53.6L22.0 53.7L24.0 53.7L26.0 53.7L28.0 53.7L30.0 53.7L32.0 53.8L34.0 53.8L36.0 53.8L38.0 53.8L40.0 53.8L42.0 53.8L44.0 53.9L46.0 53.9L48.0 53.9L50.0 53.9L52.0 53.9L54.0 53.9L56.0 54.0L58.0 54.0L60.0 54.0L60.0 48.0L58.0 48.0L56.0 48.0L54.0 48.1L52.0 48.1L50.0 48.1L48.0 48.1L46.0 48.1L44.0 48.1L42.0 48.2L40.0 48.2L38.0 48.2L36.0 48.2L34.0 48.2L32.0 48.3L30.0 48.3L28.0 48.3L26.0 48.3L24.0 48.3L22.0 48.3L20.0 48.4L18.0 48.4L16.0 48.4L14.0 48.4L12.0 48.4L10.0 48.4L8.0 48.5L6.0 49.1L4.0 49.6Z"/><path class="k" d="M5.1 16.1L5.8 17.3L6.4 18.4L7.3 19.3L8.3 20.0L9.3 20.8L10.3 21.6L11.2 22.3L12.2 23.1L13.2 23.9L14.2 24.7L15.2 25.4L16.1 26.2L17.1 27.0L18.1 27.7L19.1 28.5L20.0 29.3L21.0 30.1L22.0 30.8L23.0 31.6L23.9 32.4L24.9 33.1L25.9 33.9L26.9 34.7L27.8 35.5L28.8 36.2L29.8 37.0L30.8 37.8L31.7 38.6L34.3 35.4L33.3 34.6L32.4 33.9L31.4 33.1L30.5 32.3L29.5 31.5L28.5 30.7L27.6 29.9L26.6 29.1L25.7 28.3L24.7 27.5L23.8 26.7L22.8 25.9L21.9 25.1L20.9 24.3L20.0 23.5L19.0 22.7L18.1 21.9L17.1 21.1L16.2 20.3L15.2 19.5L14.3 18.7L13.3 17.9L12.3 17.1L11.4 16.3L10.4 15.5L9.5 14.7L8.2 14.3L6.9 13.9Z"/><path class="k" d="M57.1 13.9L55.8 14.3L54.5 14.7L53.6 15.5L52.6 16.3L51.7 17.1L50.7 17.9L49.7 18.7L48.8 19.5L47.8 20.3L46.9 21.1L45.9 21.9L45.0 22.7L44.0 23.5L43.1 24.3L42.1 25.1L41.2 25.9L40.2 26.7L39.3 27.5L38.3 28.3L37.4 29.1L36.4 29.9L35.5 30.7L34.5 31.5L33.5 32.3L32.6 33.1L31.6 33.9L30.7 34.6L29.7 35.4L32.3 38.6L33.2 37.8L34.2 37.0L35.2 36.2L36.2 35.5L37.1 34.7L38.1 33.9L39.1 33.1L40.1 32.4L41.0 31.6L42.0 30.8L43.0 30.1L44.0 29.3L44.9 28.5L45.9 27.7L46.9 27.0L47.9 26.2L48.8 25.4L49.8 24.7L50.8 23.9L51.8 23.1L52.8 22.3L53.7 21.6L54.7 20.8L55.7 20.0L56.7 19.3L57.6 18.4L58.2 17.3L58.9 16.1Z"/><circle class="r" cx="32" cy="36" r="7.500"/></svg><em><span lang="en">Contact</span><span lang="zh">联系</span></em></a>
 </nav>
 </header>
@@ -215,20 +210,14 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 <div class="go2"><a data-zh="https://leaves32.github.io/realty-crm-demo/?lang=zh" href="https://leaves32.github.io/realty-crm-demo/"><span lang="en">Open the demo</span><span lang="zh">打开演示</span></a><a class="src" href="https://github.com/Leaves32/realty-crm-demo"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
 </article>
 
-<article>
+<article class="big duo">
 <a class="pic" href="https://leaves32.github.io/personality-town/"><img loading="lazy" src="images/town.jpg" width="1280" height="800" alt="Personality Town pixel-art home page"></a>
+<div>
 <h3><span lang="en">Personality Town</span><span lang="zh">人格小镇</span></h3>
 <p><span lang="en">A pixel-art town where everyday situations, with follow-up questions that adapt to your answers, lead to a personal report. For reflection, not diagnosis.</span><span lang="zh">在像素小镇里回答日常情境题，系统会根据你的回答追问，最后生成一份报告。用于自我探索，不是专业测评。</span></p>
 <p class="by"><span lang="en">In Chinese. React, TypeScript, Vite.</span><span lang="zh">中文。使用 React、TypeScript 和 Vite。</span></p>
 <div class="go2"><a href="https://leaves32.github.io/personality-town/"><span lang="en">Visit the town</span><span lang="zh">进入小镇</span></a><a class="src" href="https://github.com/Leaves32/personality-town"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
-</article>
-
-<article>
-<a class="pic" href="https://leaves32.github.io/#/sql"><img loading="lazy" src="images/sql.jpg" width="1280" height="800" alt="SQL course lesson on INNER JOIN"></a>
-<h3><span lang="en">Family site and SQL course</span><span lang="zh">家庭网站与 SQL 课程</span></h3>
-<p><span lang="en">Our family blog, which also holds a full SQL course: 19 illustrated lessons, 2 projects and 104 exercises that run and grade themselves in the browser.</span><span lang="zh">我们家的博客，里面有一套完整的 SQL 课程：19 节图解课、2 个实战项目和 104 道练习，直接在浏览器里运行并自动批改。</span></p>
-<p class="by"><span lang="en">English, Chinese and Vietnamese. SQLite in the browser.</span><span lang="zh">中文、英文和越南语。在浏览器里运行 SQLite。</span></p>
-<div class="go2"><a href="https://leaves32.github.io/#/sql"><span lang="en">Start the course</span><span lang="zh">开始学 SQL</span></a><a href="https://leaves32.github.io/"><span lang="en">Family site</span><span lang="zh">家庭网站</span></a><a class="src" href="https://github.com/Leaves32/Leaves32.github.io"><span lang="en">Source code</span><span lang="zh">源代码</span></a></div>
+</div>
 </article>
 
 <article class="book">
@@ -238,15 +227,10 @@ footer h2{margin-bottom:20px}footer p{max-width:46ch;color:#b9bcb8}
 </article>
 </div></div></section>
 
-<section class="view" id="books"><div class="in">
-<h1 tabindex="-1"><span lang="en">Book reviews</span><span lang="zh">书评</span></h1>
-<p class="lead"><span lang="en">Books on my shelf. A dot on the spine means I’ve written a review.</span><span lang="zh">我书架上的书，书脊上有圆点的已经写了书评。</span></p>
-</div>
-<div class="rack"><div class="in">
-<div class="hold"><div class="shelf" role="group" aria-label="Bookshelf"></div></div>
-<div class="pulled"><div class="cov"><img id="cv" alt=""></div><div aria-live="polite"><h2 id="bt"></h2><p class="by" id="ba"></p><p class="t" id="bb"></p></div></div>
-</div></div>
-<div class="note"><div class="in"><h3><span lang="en">My review</span><span lang="zh">我的书评</span></h3><p id="rev"></p><a id="own"><span lang="en">Open this review on its own page</span><span lang="zh">单独打开这篇书评</span></a></div></div></section>
+<section class="view" id="essays"><div class="in">
+<h1 tabindex="-1"><span lang="en">Essays</span><span lang="zh">随笔</span></h1>
+<p class="lead"><span lang="en">Things I wanted to think through, so I wrote them down.</span><span lang="zh">想理清楚的事，就写下来。</span></p></div>
+<div class="note"><div class="in" id="es"></div></div></section>
 
 </main>
 
@@ -262,7 +246,7 @@ const root=document.documentElement,q=new URLSearchParams(location.search).get('
 let saved=null;try{saved=localStorage.getItem('home-lang')}catch{}
 const setLang=l=>{root.lang=l};
 setLang([q,saved].find(l=>l==='en'||l==='zh')||(navigator.language.startsWith('zh')?'zh':'en'));
-$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(drawTree);showBook()};
+$('#lang').onclick=()=>{const l=root.lang==='en'?'zh':'en';setLang(l);try{localStorage.setItem('home-lang',l)}catch{};requestAnimationFrame(drawTree);setTitle()};
 
 /* The skill tree is drawn to fit the list: trunk first, then limbs, twigs and leaves */
 const grow=$('.grow'),drawTree=()=>{const b=grow.getBoundingClientRect(),h=b.height;if(!h)return;const X=y=>26+10*Math.sin(y/h*5+.6),mid=e=>{const r=e.getBoundingClientRect();return r.top-b.top+Math.min(r.height/2,16)};
@@ -305,69 +289,75 @@ const label=()=>{$('#pause').innerHTML=moving?'<span lang="en">Pause motion</spa
 $('#pause').onclick=()=>{moving=!moving;label()};label();
 new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('go')},{threshold:.25}).observe(grow);
 
-/* Bookshelf. To publish a review, fill in `review` for that book; a blank line starts a new paragraph.
-   Then run build.cjs, which makes that review's own page and sharing image. */
-const BOOKS=[
-{t:{en:'The Stranger',zh:'局外人'},a:{en:'Albert Camus, 1942',zh:'阿尔贝·加缪，1942'},s:{en:'Camus',zh:'加缪'},about:{en:'Meursault, a clerk in Algiers, kills a man. At his trial he is judged as much for not weeping at his mother’s funeral.',zh:'阿尔及尔的小职员默尔索杀了一个人。法庭审判他时，他没有在母亲葬礼上流泪这件事，和杀人本身一样被拿来定罪。'},review:{en:'',zh:''}},
-{t:{en:'Strait Is the Gate',zh:'窄门'},a:{en:'André Gide, 1909',zh:'安德烈·纪德，1909'},s:{en:'Gide',zh:'纪德'},about:{en:'Jérôme and his cousin Alissa love each other, but she gives up earthly happiness for her faith.',zh:'杰罗姆和表姐阿莉莎彼此相爱，阿莉莎却为了信仰放弃了尘世的幸福。'},review:{en:'',zh:''}},
-{t:{en:'Counselling for Toads',zh:'蛤蟆先生去看心理医生'},a:{en:'Robert de Board, 1998',zh:'罗伯特·戴博德，1998'},s:{en:'de Board',zh:'戴博德'},about:{en:'Toad from The Wind in the Willows sinks into depression and works through it in a series of counselling sessions.',zh:'《柳林风声》里的蛤蟆陷入抑郁，在一次次心理咨询中慢慢认识自己。'},review:{en:'',zh:''}},
-{t:{en:'Deep Work',zh:'深度工作'},a:{en:'Cal Newport, 2016',zh:'卡尔·纽波特，2016'},s:{en:'Newport',zh:'纽波特'},about:{en:'Why undistracted concentration is becoming rare and valuable, and how to train it.',zh:'为什么不受干扰的专注越来越稀缺、越来越有价值，以及怎样训练它。'},review:{en:'',zh:''}},
-{t:{en:'Atomic Habits',zh:'原子习惯'},a:{en:'James Clear, 2018',zh:'詹姆斯·克利尔，2018'},s:{en:'Clear',zh:'克利尔'},about:{en:'How small habits add up, and four simple laws for building good ones and dropping bad ones.',zh:'微小的习惯如何积累成大的改变，以及养成好习惯、戒掉坏习惯的四条法则。'},review:{en:`I have read this book three times.
+/* Essays, newest first. **words** at the start of a paragraph become its heading, --- is a short line. Each needs essays/<name>/sign.svg and still.svg, the same without motion; then run build.cjs */
+const ESSAYS=[
+{t:{en:'One more question',zh:'多问一句'},d:{en:'28 December 2026',zh:'2026 年 12 月 28 日'},body:{en:`Say someone forwards a health article to the family group chat. Nobody asks who wrote it. Everyone just starts doing what it says.
 
-I picked it up because I wanted to scroll less. My usual pattern with habits is a strong first few days, and then I stop. Two ideas stayed with me: build a system instead of staring at the goal, and change your surroundings instead of leaning on willpower. So I keep my phone in the kitchen and leave it there unless I need it. I still do.
+Many people around me are like this: they hear a claim and believe it. Now that we have AI, answers come fast and read smoothly, and it is even easier not to think.
 
-The methods were the same on every reading, but I understood them better each time. The book says your habits shape who you are, and I agree: we are what we do again and again. Musashi’s thousand days to forge and ten thousand days to refine say the same thing.
+What I mean by critical thinking isn’t complicated. It is four things: don’t believe too easily, follow a thing down to its real cause, tell facts from opinions, and be willing to doubt yourself.
 
-What I don’t quite buy is how easily it turns life into endless self-improvement. My phone is in the kitchen so that I scroll less, not so that every minute becomes more productive.
+The last one is the hardest. I stop thinking too: when I’m tired or in a hurry, when I’m upset, or when the conclusion is exactly what I wanted to hear. The first two I can still notice. The third is the hardest to catch, because at that moment I feel I’m right.
 
-I’d recommend it to anyone who wants to change but doesn’t know where to start, and to anyone who starts strong and fades, like me.`,zh:`这本书我读了三遍。
+So these days I ask one more question.
 
-翻开它，是因为想少刷点手机。我养习惯有个老毛病：头几天很猛，后来就断了。书里有两个观点我印象最深：不要只盯着目标，要建立系统；改变环境，比靠意志力管用。我的做法很简单，把手机放在厨房，除非必要，不去拿。这个习惯到现在还在。
+**Where does the evidence come from?** Many people have heard that it takes 21 days to build a habit. Trace it back and you reach a book a plastic surgeon published in 1960. What he wrote was that patients needed at least about 21 days to get used to their new look. Later, researchers at University College London measured how long it takes people to form a habit. The average was 66 days, and it varied a lot from person to person. As the line was passed along, the “at least” fell off, and what it was about changed too.
 
-三遍读下来，方法还是那些方法，我对它们的理解却一遍比一遍深。书里说，习惯决定你是谁，我同意，人就是自己反复做的事。宫本武藏说“千日之练为锻，万日之练为炼”，讲的也是这个意思。
+**Which parts are facts, and which are my judgment?** Stoicism taught me this one. What happened is one thing. How I see it is another.
 
-我不太买账的，是它容易把人生变成不断优化自己。手机放在厨房，是为了少刷一会儿，不是为了把每一分钟都用得更有效率。
+**What is one layer further down?** This is first principles. I want to scroll less on my phone. On the surface it looks like weak self-control. One layer down, the phone is simply within reach. So I put it in the kitchen and leave it there unless I need it. I still do.
 
-推荐给想改变却不知道从哪里开始的人，也推荐给总是三分钟热度的人，比如我。`}},
-{t:{en:'Work, Consumerism and the New Poor',zh:'工作、消费主义和新穷人'},a:{en:'Zygmunt Bauman, 1998',zh:'齐格蒙特·鲍曼，1998'},s:{en:'Bauman',zh:'鲍曼'},about:{en:'How a society of producers became a society of consumers, and what being poor means in each.',zh:'社会如何从生产者社会变成消费者社会，“贫穷”的含义又怎样随之改变。'},review:{en:`I opened this book to find out why I always want to buy things. It is heavy on theory, and I read it in fits and starts.
+**Do I believe it because it’s true, or because I want to hear it?** This one I keep for myself.
 
-What stayed with me most is one shift: society used to value you for what you produce, and now it values you for what you consume. I have bought plenty of things I didn’t need, too.
+---
 
-I used to agree that not working is shameful. Now I’m less sure. Much of our pain comes from desires we can’t satisfy: the big house, the sports car, a place above other people. Once I realised that the small things in life can bring happiness too, I saw that for most people work is simply a way to make a living. It doesn’t have to be interesting.
+It’s the same with AI. I think it through myself first, then see what it says. If the answer reads very smoothly, I ask again in a different way and see whether it changes.
 
-The final goal of work is not to work: to have time for what you want to do, even if that is just staring into space. We work to buy freedom, then spend that freedom on things we don’t need.
+I don’t think AI only makes people lazy. People who think will get stronger with it, and people who don’t will get weaker. It is also forcing us to learn how to ask questions.
 
-My complaint is that the book criticises a lot and offers few solutions. Bauman wants to separate income from work. It’s a fine ideal, but hard to achieve.
+Still, thinking too much has a cost. Think for too long and you put off starting. Question everything and you hurt people, or spoil the moment. I’m still learning when to stop.
 
-I’d recommend it to anyone who cares about social issues.`,zh:`翻开它，是想弄懂自己为什么总想买东西。书里理论很多，我读得断断续续。
+When I change my mind, sometimes it’s because I saw new facts, sometimes because I paid for being wrong, and sometimes time just passed and I slowly changed. So what I’ve written today, I may change later too.
 
-印象最深的是一个转变：以前社会看重你生产什么，现在看重你消费什么。我自己也买过不少不需要的东西。
+If you also have the habit of asking one more question, we’re quite alike.`,zh:`比如家人群里转来一条养生文章，没人问是谁写的，大家马上就照做了。
 
-我以前认同“不工作是可耻的”，现在动摇了。人的很多痛苦来自无法满足的欲望：想要大房子，想开跑车，想当人上人。当我意识到生活中的点点滴滴也可以带来幸福，我就明白了，工作对大多数人来说只是维持生计的手段，它不必有趣。
+我身边很多人都是这样，听到一个说法就信了。现在有了 AI，答案来得又快又顺，不想就更容易了。
 
-工作的最终目标是不工作，是有时间做自己想做的事，哪怕这件事就是发呆。工作是为了换自由，可买不需要的东西，又把换来的自由花掉了。
+我说的批判性思维没那么复杂，就四件事：不轻易相信，追到最底下的原因，分清事实和看法，还有敢怀疑自己。
 
-我不太满意的是，它批评得多，办法少。鲍曼主张把收入和工作分开，理想很好，但很难实现。
+最后一件最难。我也有不动脑子的时候：累了或者赶时间，情绪上来了，或者结论正好是我想听的。前两种自己还能察觉，第三种最难发现，因为那时候我觉得自己是对的。
 
-推荐给关心社会问题的人。`}},
-{card:1,t:{en:'Cognitive Awakening',zh:'认知觉醒'},a:{en:'Zhou Ling (in Chinese)',zh:'周岭'},s:{en:'Zhou Ling',zh:'周岭'},about:{en:'How the brain works, and how attention and self-awareness can drive change.',zh:'从大脑的运作方式讲起，谈如何用专注力和元认知推动自我改变。'},review:{en:'',zh:''}},
-{card:1,t:{en:'Underlying Logic',zh:'底层逻辑'},a:{en:'Liu Run (in Chinese)',zh:'刘润'},s:{en:'Liu Run',zh:'刘润'},about:{en:'A business consultant looks for the logic that stays the same while circumstances change.',zh:'一位商业顾问在不断变化的现象背后，寻找不变的逻辑。'},review:{en:'',zh:''}},
-{t:{en:'How to Stop Worrying and Start Living',zh:'人性的优点'},a:{en:'Dale Carnegie, 1948',zh:'戴尔·卡耐基，1948'},s:{en:'Carnegie',zh:'卡耐基'},about:{en:'Practical ways to handle worry, starting with living one day at a time.',zh:'应对忧虑的实用方法，第一条就是只活在今天。'},review:{en:'',zh:''}},
-{t:{en:'The Diary of a CEO',zh:'The Diary of a CEO'},a:{en:'Steven Bartlett, 2023',zh:'史蒂文·巴特利特，2023'},s:{en:'Bartlett',zh:'巴特利特'},about:{en:'Thirty-three laws of business and life from the host of the podcast of the same name.',zh:'同名播客主持人总结的 33 条商业与人生法则。'},review:{en:'',zh:''}}];
-const COVER=[['#d9dad6','#141514'],['#5d615d','#fff'],['#c3c5c0','#141514'],['#34373a','#f1f1ee'],['#ecece9','#141514'],['#777b76','#fff'],['#a9aca7','#141514'],['#454845','#f1f1ee'],['#cfd0cc','#141514'],['#5d615d','#fff']],WID=[62,56,74,66,70,64,72,60,68,76],HEI=[372,344,400,360,384,408,352,376,416,366];
-const NAMES={projects:{en:'Projects',zh:'项目'},books:{en:'Book reviews',zh:'书评'}};
-let book=BOOKS.findIndex(b=>b.review.en||b.review.zh);if(book<0)book=0;const shelf=$('.shelf');
-shelf.innerHTML=BOOKS.map((b,i)=>`<button class="spine${b.review.en||b.review.zh?' has':''}" type="button" style="--w:${WID[i]}px;--h:${HEI[i]}px;--b:${COVER[i][0]};--c:${COVER[i][1]}"><span></span><small></small></button>`).join('');
+所以我现在习惯多问一句。
+
+**这个说法的证据从哪来？** 很多人都听过，21 天就能养成一个习惯。往回找，它来自一位整形医生 1960 年的书。他写的是，病人适应自己的新样子，至少要 21 天左右。后来伦敦大学学院的研究者去测人养成习惯要多久，平均是 66 天，而且每个人差得很远。一句话传久了，“至少”没了，讲的是什么事也变了。
+
+**哪些是事实，哪些是我的判断？** 这是斯多葛主义教我的。事情是一回事，我怎么看它是另一回事。
+
+**再往下一层是什么？** 这是第一性原理。我想少刷手机，表面上看是自制力不够。再往下拆，是手机就在手边。所以我把它放进厨房，除非必要，不去拿。这个习惯到现在还在。
+
+**我信它，是因为它对，还是因为我想听？** 这一句留给自己。
+
+---
+
+用 AI 也一样。我会先自己想好，再看它怎么说。它答得很流畅，我就换个问法再问一遍，看答案会不会变。
+
+我不觉得 AI 只会让人变懒。会想的人用它会更强，不想的人用它会更弱。它也在逼我们学会问问题。
+
+不过想太多也有坏处。想久了会迟迟不动手，什么都要追问也会伤感情、扫兴。我也还在学什么时候该停。
+
+我改变看法，有时是因为看到了新的事实，有时是因为自己吃了亏，有时只是时间久了，慢慢就变了。所以今天写的这些，以后我可能也会改。
+
+如果你也习惯多问一句，那我们挺像的。`},
+from:{en:'Where the 21 and 66 days come from:',zh:'21 天和 66 天的出处：'},links:[['UCL','https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/'],['Scientific American','https://www.scientificamerican.com/article/how-long-does-it-really-take-to-form-a-habit/']]}];
+const NAMES={projects:{en:'Projects',zh:'项目'},essays:{en:'Essays',zh:'随笔'}};
+const slugOf=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),two=o=>`<span lang="en">${o.en}</span><span lang="zh">${o.zh}</span>`,said=(l,s)=>`<div lang="${l}">${s.split(/\n\s*\n/).map(p=>p==='---'?'<hr>':`<p>${p.replace(/\*\*(.+?)\*\*\s*/,'<strong>$1</strong>')}</p>`).join('')}</div>`;
+$('#es').innerHTML=ESSAYS.map(e=>{const s='essays/'+slugOf(e.t.en)+'/';return`<article class="essay"><div><picture><source media="(prefers-reduced-motion:reduce)" srcset="${s}still.svg"><img class="sign" src="${s}sign.svg" width="240" height="350" alt=""></picture></div><div><h2>${two(e.t)}</h2><p class="by">${two(e.d)}</p><div class="text">${said('en',e.body.en)}${said('zh',e.body.zh)}</div><p class="from">${two(e.from)} ${e.links.map(([n,u])=>`<a href="${u}">${n}</a>`).join(', ')}</p><a class="own" href="${s}">${two({en:'Open this essay on its own page',zh:'单独打开这篇随笔'})}</a></div></article>`}).join('');
 /* a function declaration, so the language button can call it at any time */
-function showBook(){const l=root.lang,b=BOOKS[book];$$('.spine').forEach((e,i)=>{e.setAttribute('aria-pressed',i===book);e.firstChild.textContent=BOOKS[i].t[l];e.lastChild.textContent=BOOKS[i].s[l]});
-$('#bt').textContent=b.t[l];$('#ba').textContent=b.a[l];$('#bb').textContent=b.about[l];
-const v=b.review[l]||b.review.zh||b.review.en;$('#rev').textContent=v||(l==='zh'?'还没写。':'Not written yet.');$('#rev').classList.toggle('none',!v);
-const own=$('#own'),slug=b.t.en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),cv=$('#cv'),src='covers/'+slug+'.jpg';own.hidden=!v;own.href='books/'+slug+'/';if(cv.getAttribute('src')!==src)cv.src=src;/* card: no English edition, so the picture is a title card made for this site */cv.alt=l==='zh'?'《'+b.t.zh+'》'+(b.card?'书名卡':'封面'):(b.card?'Title card for ':'Cover of ')+b.t.en;const n=NAMES[root.dataset.view];document.title=n?n[l]+' · Leaves':'Leaves'}
-$$('.spine').forEach((e,i)=>e.onclick=()=>{book=i;showBook()});showBook();
+function setTitle(){const n=NAMES[root.dataset.view];document.title=n?n[root.lang]+' · Leaves':'Leaves'}
 
 const route=first=>{const h=location.hash.slice(1),v=NAMES[h]?h:'',was=root.dataset.view||'';if(v)root.dataset.view=v;else if(h!=='contact')delete root.dataset.view;
-showBook();$$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-if(v){scrollTo({top:0,behavior:'instant'});if(v==='books'){const e=$$('.spine')[book],h=$('.hold');h.scrollLeft+=e.getBoundingClientRect().left-h.getBoundingClientRect().left-(h.clientWidth-e.offsetWidth)/2}if(!first)$('#'+v+' h1').focus({preventScroll:true})}else if(was&&h&&h!=='contact')requestAnimationFrame(()=>$('#'+CSS.escape(h))?.scrollIntoView({behavior:'instant'}))};
+setTitle();$$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(v){scrollTo({top:0,behavior:'instant'});if(!first)$('#'+v+' h1').focus({preventScroll:true})}else if(was&&h&&h!=='contact')requestAnimationFrame(()=>$('#'+CSS.escape(h))?.scrollIntoView({behavior:'instant'}))};
 addEventListener('hashchange',()=>route());route(true);if(root.dataset.view){history.scrollRestoration='manual';addEventListener('load',()=>requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'})))}
 
 new ResizeObserver(drawTree).observe(grow);document.fonts?.ready.then(drawTree);
