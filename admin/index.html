@@ -41,14 +41,27 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}foote
 @media(max-width:800px){.ans .in,.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.top .in{gap:8px}.brand{font-size:18px;gap:8px}.top .btn{padding-inline:10px;font-size:14.5px}#log td.no{display:none}.seg{flex:1 1 100%}.seg button{flex:1;padding-inline:6px}.fn li{grid-template-columns:6.4em minmax(0,1fr) 2.8em;gap:8px}#log thead{display:none}#log tr{display:grid;border-bottom:1px solid var(--line);padding-block:12px}#log td{border:0;padding:2px 0 2px 5.5em;position:relative}#log td::before{content:attr(data-l);position:absolute;left:0;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs{display:flex;gap:4px;margin-right:auto;margin-left:clamp(8px,3vw,36px)}.tabs a{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:700;text-decoration:none}.tabs [aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--y)}.tabs b{min-width:24px;padding:0 7px;border-radius:12px;background:var(--y);text-align:center;font-size:14px;line-height:24px}.brand{margin-right:0}
+body:not(.in-ok) :is(.tabs,.bar,main,#csv,#out,footer),body.t-inbox :is(#data,.bar,footer),body.t-data #inbox{display:none}
+body:not(.in-ok) .brand{margin-right:auto}
+/* Sign in */
+#login{max-width:420px;margin:clamp(40px,10vh,110px) auto;padding-inline:20px}#login h2{font-size:30px}#login form{display:grid;gap:18px;margin-top:24px}label{font-weight:600}input,textarea{font:inherit;color:inherit;width:100%;border:1px solid #87909a;border-radius:10px;padding:10px 14px;min-height:48px;background:#fff;margin-top:6px}textarea{resize:vertical;display:block}.btn.full{background:var(--ink);color:#fff}.btn.full:hover{background:#333b44}.btn:disabled{opacity:.5;cursor:default}.bad{color:#b3261e;font-weight:600}
+/* Messages: the list on the left, the open one on the right */
+#inbox{padding-block:clamp(20px,3vw,36px) 60px}.pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.pick input{flex:1 1 220px;max-width:340px;min-height:46px;margin:0}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);border:1px solid var(--ink);border-radius:14px;overflow:hidden;min-height:560px}.ls{border-right:1px solid var(--ink);height:0;min-height:100%;overflow-y:auto}.ls button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}.ls button:hover{background:var(--soft)}.ls [aria-current]{background:var(--ink)!important;color:#fff}.ls button:focus-visible{outline-offset:-4px}.ls [aria-current]:focus-visible{outline-color:var(--y)}.ls b{font-size:16.5px;overflow-wrap:anywhere}.ls time,.ls .wh{font-size:14px;color:var(--mute)}.ls [aria-current] :is(time,.wh){color:#c6ccd2}.ls .ex{grid-column:1/-1;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{justify-self:end;font-size:13.5px;font-weight:700;padding:0 9px;border-radius:12px;line-height:24px;border:1px solid #87909a}.tag.new{background:var(--y);border-color:var(--ink);color:var(--ink)}
+.md{padding:clamp(18px,2.6vw,34px);display:grid;gap:22px;align-content:start}.md h2{font-size:27px;overflow-wrap:anywhere}.md .said{font-size:18px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;background:var(--soft);padding:18px 20px;border-radius:10px}.act{display:flex;flex-wrap:wrap;gap:10px}.md dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 14px;font-size:15px}.md dt{color:var(--mute)}.md dd{overflow-wrap:anywhere}.md .seg{width:max-content;max-width:100%}.md .seg button{padding-inline:14px}.lab{font-weight:600;margin-bottom:6px}.ok2{font-weight:400;color:var(--mute);font-size:14px;margin-left:8px}.empty{color:var(--mute);padding:28px 20px}.back{display:none}
+@media(max-width:800px){.mb{grid-template-columns:minmax(0,1fr);min-height:0}.ls{border-right:0;height:auto}.md{display:none}.mb.open .ls{display:none}.mb.open .md{display:grid}.back{display:inline-flex;width:max-content}.tabs{order:9;flex:1 1 100%;margin:0}.brand{margin-right:auto}}@media(max-width:600px){.md .seg{width:100%}.md .seg button{padding-inline:4px}.pick .seg{flex:1 1 100%}.pick input{max-width:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1 class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101418"/><path fill="#ffd84a" d="M7 25C5 14 12 8 25 7c0 12-6 18-14 16l5-7-7 9z"/></svg>Leaves 后台</h1><button class="btn" id="csv" type="button">导出表格</button><a class="btn" href="../">打开网站</a></div></header>
-<div class="sample" id="sample"><div class="in"><b>示例数据。</b>网站还没有开始统计，下面的数字都是编的，只用来看样子。</div></div>
+<header class="top"><div class="in"><h1 class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101418"/><path fill="#ffd84a" d="M7 25C5 14 12 8 25 7c0 12-6 18-14 16l5-7-7 9z"/></svg>Leaves 后台</h1><nav class="tabs"><a href="#inbox">留言<b id="fresh" hidden></b></a><a href="#data">数据</a></nav><button class="btn" id="csv" type="button">导出表格</button><a class="btn" href="../">打开网站</a><button class="btn" id="out" type="button" hidden>退出</button></div></header>
+<div class="sample" id="sample"><div class="in"><b>示例数据。</b>留言、姓名和数字都是编的，只用来看样子。改动不会保存。</div></div>
+<div id="login" hidden><h2>登录后台</h2><form><label>邮箱<input id="em" type="email" autocomplete="username" required></label><label>密码<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn full" type="submit">登录</button><p class="bad" id="lerr" role="alert" hidden></p></form></div>
 <div class="bar"><div class="in" id="filters"><div class="seg" role="group" aria-label="时间范围"><button type="button" data-d="7">近 7 天</button><button type="button" data-d="30">近 30 天</button><button type="button" data-d="90">近 90 天</button></div><span class="hint" id="hint">点下面的来源、地区、语言或设备，可以只看那一类访客。</span></div></div>
 <main>
-<div class="ans"><div class="in"><div aria-live="polite"><div class="big"><b id="n"></b>次想联系你</div><p id="say"></p><p class="fine">点了“写邮件”或“复制邮箱”就算一次。对方最后有没有发出邮件，要看你的邮箱。</p></div><ol class="fn" id="fn"></ol></div></div>
+<div id="inbox"><div class="in"><div class="pick"><div class="seg" role="group" aria-label="类型"><button type="button" data-k="">全部</button><button type="button" data-k="enquiry">问询</button><button type="button" data-k="message">留言</button></div><input id="find" type="search" placeholder="搜姓名、邮箱或内容" aria-label="搜索"></div><div class="mb" id="mb"><div class="ls" id="ls"></div><div class="md" id="md"></div></div></div></div>
+<div id="data">
+<div class="ans"><div class="in"><div aria-live="polite"><div class="big"><b id="n"></b>次想联系你</div><p id="say"></p><p class="fine">提交了表单、点了“写邮件”或“复制邮箱”，都算一次。</p></div><ol class="fn" id="fn"></ol></div></div>
 <section><div class="in"><div class="head"><div><h2 id="dt"></h2><p class="sub" id="ds"></p></div><div class="key"><span><i></i>访问次数</span><span><i class="m"></i>有人想联系你</span></div></div><svg id="days" role="group" aria-label="访问次数柱状图"></svg><details><summary>看数字表</summary><div class="tw"><table id="dtab"><thead><tr><th>日期</th><th class="num">访问</th><th class="num">想联系你</th></tr></thead><tbody></tbody></table></div></details></div></section>
 <section class="two"><div class="in grid">
 <div><h2>他们想问哪项服务</h2><p class="sub">点了“询问这项”的次数</p><ul class="rk" data-many="asks"></ul></div>
@@ -58,28 +71,40 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}foote
 <div><h2>用哪种语言看</h2><p class="sub">访问次数，点一行可以筛选</p><ul class="rk" data-one="lang"></ul></div>
 <div><h2>用什么设备</h2><p class="sub">访问次数，点一行可以筛选</p><ul class="rk" data-one="dev"></ul></div>
 </div></section>
-<section><div class="in"><h2>最近想联系你的访客</h2><p class="sub">邮箱里收到询问时，可以对照这里看对方先看了什么</p><div class="tw" style="margin-top:12px"><table id="log"><thead><tr><th>时间</th><th>想问的服务</th><th>看过的作品</th><th>来源</th><th>地区</th><th>语言</th><th>设备</th></tr></thead><tbody></tbody></table></div><p class="none" id="nolog" hidden>这段时间还没有。</p><button class="btn" id="more" type="button" style="margin-top:18px" hidden>显示全部</button></div></section>
+<section><div class="in"><h2>最近想联系你的访客</h2><p class="sub">提交了表单，或点了“写邮件”“复制邮箱”</p><div class="tw" style="margin-top:12px"><table id="log"><thead><tr><th>时间</th><th>想问的服务</th><th>看过的作品</th><th>来源</th><th>地区</th><th>语言</th><th>设备</th></tr></thead><tbody></tbody></table></div><p class="none" id="nolog" hidden>这段时间还没有。</p><button class="btn" id="more" type="button" style="margin-top:18px" hidden>显示全部</button></div></section>
+</div>
 </main>
 <footer><div class="in">统计的是访问次数，不是人数：网站不给访客编号，同一个人来两次算两次。</div></footer>
+<script src="../config.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* text only: some of these words will come from other websites once the data is real */
 const el=(tag,a={},...kids)=>{const e=document.createElement(tag);for(const k in a)k==='on'?e.onclick=a[k]:k==='css'?e.style.cssText=a[k]:e.setAttribute(k,a[k]);e.append(...kids);return e};
-const WORD={asks:{web:'网站',tools:'内部系统',data:'数据整理与迁移',ai:'日常工作里的 AI'},demos:{stock:'库存台账',crm:'地产团队 CRM'},lang:{en:'英文',zh:'中文',fr:'法语'},dev:{phone:'手机',desk:'电脑',tab:'平板'}},TITLE={src:'来源',reg:'地区',lang:'语言',dev:'设备'};
+const WORD={src:{direct:'直接打开',linkedin:'LinkedIn',google:'Google',github:'GitHub',xiaohongshu:'小红书'},reg:{'ca-west':'加拿大西部','ca-east':'加拿大东部',us:'美国',cn:'中国',asia:'亚洲其他地区',eu:'欧洲',other:'其他'},asks:{web:'网站',tools:'内部系统',data:'数据整理与迁移',ai:'日常工作里的 AI'},demos:{stock:'库存台账',crm:'地产团队 CRM'},lang:{en:'英文',zh:'中文',fr:'法语'},dev:{phone:'手机',desk:'电脑',tab:'平板'}},TITLE={src:'来源',reg:'地区',lang:'语言',dev:'设备'};
 const word=(k,v)=>WORD[k]?.[v]||v;
 
-/* ---- Data. One object per visit: {t,src,reg,lang,dev,saw,asks,demos,mail}.
-   This is the only part to replace when the real numbers are connected. ---- */
-const SAMPLE=true;
+/* ---- Data. With config.js filled in: sign in, then read the database. Without it: made-up visits and messages. ---- */
+const DB=window.LEAVES||{},SAMPLE=!DB.url||!DB.key;
 const load=()=>{let s=20261230;const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},pick=o=>{let x=r()*Object.values(o).reduce((a,b)=>a+b);for(const k in o)if((x-=o[k])<0)return k;return Object.keys(o)[0]};
 const out=[],now=new Date(),hours=[1,1,0,0,0,0,1,2,4,6,8,8,7,7,8,8,7,6,5,6,7,6,4,2];
 for(let d=179;d>=0;d--){const day=new Date(now.getFullYear(),now.getMonth(),now.getDate()-d),wk=day.getDay()%6===0?.6:1,n=Math.round((5+(180-d)*.055+r()*7)*wk+(d===41||d===12?22:0));
-for(let i=0;i<n;i++){const t=new Date(+day);t.setHours(+pick(hours),r()*60);if(t>now)continue;const src=pick(d===41||d===12?{LinkedIn:8,'直接打开':1,Google:1}:{'直接打开':34,LinkedIn:27,Google:20,GitHub:12,'小红书':7}),reg=pick({'加拿大西部':46,'加拿大东部':12,'美国':16,'中国':17,'欧洲':6,'其他':3});
-const lang=pick(reg==='中国'?{zh:85,en:15}:reg==='加拿大东部'?{en:66,fr:30,zh:4}:{en:78,zh:20,fr:2}),dev=pick({phone:52,desk:43,tab:5}),saw=r()<.68,demos=saw&&r()<.3?(r()<.25?['stock','crm']:[r()<.58?'stock':'crm']):[],asks=saw&&r()<.13?[pick({web:38,tools:34,data:12,ai:16})]:[],mail=asks.length?r()<.32:saw&&r()<.012;out.push({t,src,reg,lang,dev,saw,asks,demos,mail})}}
+for(let i=0;i<n;i++){const t=new Date(+day);t.setHours(+pick(hours),r()*60);if(t>now)continue;const src=pick(d===41||d===12?{linkedin:8,direct:1,google:1}:{direct:34,linkedin:27,google:20,github:12,xiaohongshu:7}),reg=pick({'ca-west':46,'ca-east':12,us:16,cn:17,eu:6,other:3});
+const lang=pick(reg==='cn'?{zh:85,en:15}:reg==='ca-east'?{en:66,fr:30,zh:4}:{en:78,zh:20,fr:2}),dev=pick({phone:52,desk:43,tab:5}),saw=r()<.68,demos=saw&&r()<.3?(r()<.25?['stock','crm']:[r()<.58?'stock':'crm']):[],asks=saw&&r()<.13?[pick({web:38,tools:34,data:12,ai:16})]:[],mail=asks.length?r()<.32:saw&&r()<.012;out.push({id:'v'+out.length,t,src,reg,lang,dev,saw,asks,demos,mail})}}
 return out.sort((a,b)=>a.t-b.t)};
+const letters=()=>{const T=[['Maya Collins','Harbour & Pine Tea','web','en','We sell loose tea at two markets and need a small site with our schedule. Our old one is hard to change.'],['周雨桐','晴川美妆','tools','zh','现在库存记在三张表里，每周都对不上。想看看能不能做一个像你演示里那样的系统。'],['Luc Gagnon','','message','fr','Bonjour, votre démo de gestion des stocks est très claire. Bravo !'],['Priya Nair','Northline Realty','tools','en','Our team of six tracks clients in a shared spreadsheet.\nWe would like follow-up reminders and a weekly report.'],['Tom Becker','Becker Cycles','data','en','We are moving to a new till system and have about 9,000 customer records to bring over. Many are duplicates.'],['陈嘉怡','','ai','zh','我们每天要把商品说明翻成英文，想知道 AI 能帮到哪一步，哪些还是要人来看。'],['Sofia Marques','Studio Marques','web','en','Can you add a booking page to a site you did not build?'],['Daniel Wu','','message','en','Nice work on the order demo. I kept trying to ship the wrong box.'],['Hannah Reid','Reid Physio','unsure','en','I am not sure whether we need a new website or just a better way to answer enquiries. Could we talk it through?'],['林浩','远山文创','web','zh','想做一个中英双语的作品展示网站，图片比较多。大概要准备哪些东西？']],ST=['new','new','new','replied','active','replied','done','done','active','done'];
+const v=ALL.filter(x=>x.mail).reverse();return T.map(([name,biz,need,lang,msg],i)=>{const o=v[i];Object.assign(o,{lang,asks:['message','unsure'].includes(need)?[]:[need]});return{id:'e'+i,at:new Date(+o.t+24e4),visit:o.id,kind:need==='message'?'message':'enquiry',need:[need],start:need==='message'?null:['now','soon','soon','later'][i%4],name,biz,email:['maya','yutong','luc','priya','tom','jiayi','sofia','daniel','hannah','hao'][i]+'@example.com',msg,lang,status:ST[i],note:i===4?'已约周四下午通话，先要一份样本数据。':''}})};
 
-const ALL=load();$('#sample').hidden=!SAMPLE;let days=30,all=false;const pickd={};
+/* Supabase over plain HTTPS. The sign-in lasts until 退出; the database checks every request. */
+const keep1=s=>{try{s?localStorage.setItem('leaves-admin',JSON.stringify(s)):localStorage.removeItem('leaves-admin')}catch{}},saved=()=>{try{return JSON.parse(localStorage.getItem('leaves-admin'))}catch{return null}};let me=null;
+const token=async(type,body)=>{const r=await fetch(DB.url+'/auth/v1/token?grant_type='+type,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Object.assign(Error('sign in'),{status:r.status});const s=await r.json();me={a:s.access_token,r:s.refresh_token,end:Date.now()+(s.expires_in-60)*1000};keep1(me)};
+let turn=null;const fresh=()=>turn??=token('refresh_token',{refresh_token:me.r}).finally(()=>turn=null);
+const db=async(path,o={})=>{if(Date.now()>me.end)await fresh();const r=await fetch(DB.url+'/rest/v1/'+path,{...o,headers:{apikey:DB.key,Authorization:'Bearer '+me.a,'Content-Type':'application/json',...o.headers}});if(!r.ok)throw Object.assign(Error('data'),{status:r.status});return r.status===204?null:r.json()};
+const pages=async path=>{const out=[];for(let i=0;;i+=1000){const a=await db(path+'&limit=1000&offset='+i);out.push(...a);if(a.length<1000)return out}};
+const save=async(id,change)=>{if(!SAMPLE){const r=await db('enquiries?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(change)});if(!r.length)throw Error('not saved')}Object.assign(MAIL.find(m=>m.id===id),change)};
+const drop=async id=>{if(!SAMPLE)await db('enquiries?id=eq.'+encodeURIComponent(id),{method:'DELETE'});MAIL=MAIL.filter(m=>m.id!==id)};
+
+let ALL=[],MAIL=[],days=30,all=false;$('#sample').hidden=!SAMPLE;const pickd={};
 const start=n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-n+1)};
 const keep=v=>Object.keys(pickd).every(k=>v[k]===pickd[k]);
 const slice=(a,b)=>ALL.filter(v=>v.t>=a&&v.t<b&&keep(v));
@@ -103,7 +128,7 @@ const on=()=>show(g,b.n+' 次访问',b.m?b.m+' 次想联系你':'没有人联系
 s.replaceChildren(...out);$('#ds').textContent=step>1?'每根柱子是一周':'每根柱子是一天';
 $('#dtab tbody').replaceChildren(...[...bins].reverse().map(b=>el('tr',{},el('td',{},step>1?md(b.from)+' 到 '+md(b.to):md(b.from)),el('td',{class:'num'},b.n+''),el('td',{class:'num'},b.m+''))))};
 
-const count=(rows,k,many)=>{const c={};if(WORD[k])for(const w in WORD[k])c[w]=0;rows.forEach(v=>(many?v[k]:[v[k]]).forEach(x=>c[x]=(c[x]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+const count=(rows,k,many)=>{const c={};if(many)for(const w in WORD[k])c[w]=0;rows.forEach(v=>(many?v[k]:[v[k]]).forEach(x=>c[x]=(c[x]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])};
 const draw=()=>{const a=start(days),end=new Date(8e15),before=slice(start(days*2),a);now=slice(a,end);
 const m=now.filter(v=>v.mail).length,pm=before.filter(v=>v.mail).length,diff=m-pm,N=now.length;
 $$('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===days));$$('.chip').forEach(c=>c.remove());for(const k in pickd)$('#hint').before(el('button',{type:'button',class:'chip','aria-label':'取消筛选 '+word(k,pickd[k]),on:()=>{delete pickd[k];draw()}},TITLE[k]+'：'+word(k,pickd[k])));$('#hint').hidden=Object.keys(pickd).length>0;
@@ -113,13 +138,42 @@ $('#fn').replaceChildren(...st.map(([w,n])=>el('li',{},el('span',{},w),el('span'
 $('#dt').textContent=`近 ${days} 天的访问`;chart();
 $$('.rk').forEach(u=>{const many=u.dataset.many,k=many||u.dataset.one,c=count(now,k,many),top=Math.max(1,...c.map(x=>x[1]));u.replaceChildren(...(c.length?c:[['没有数据',0]]).map(([v,n])=>{const kids=[el('span',{class:'nm'},word(k,v)),el('span',{class:'v'},...(n?[el('i',{css:`width:calc((100% - 3.2em)*${n/top})`})]:[]),n+'')];return el('li',{},many||!n?el('div',{},...kids):el('button',{type:'button','aria-pressed':pickd[k]===v,on:()=>{pickd[k]===v?delete pickd[k]:pickd[k]=v;draw()}},...kids))}))});
 const got=now.filter(v=>v.mail).reverse(),see=all?got:got.slice(0,8),j=(k,l)=>l.map(x=>word(k,x)).join('、')||'–';
-$('#log tbody').replaceChildren(...see.map(v=>el('tr',{},...[['时间',stamp(v.t).slice(5)],['服务',j('asks',v.asks)],['作品',j('demos',v.demos)],['来源',v.src],['地区',v.reg],['语言',word('lang',v.lang)],['设备',word('dev',v.dev)]].map(([l,x])=>el('td',{'data-l':l,...(x==='–'&&{class:'no'})},x)))));
+$('#log tbody').replaceChildren(...see.map(v=>el('tr',{},...[['时间',stamp(v.t).slice(5)],['服务',j('asks',v.asks)],['作品',j('demos',v.demos)],['来源',word('src',v.src)],['地区',word('reg',v.reg)],['语言',word('lang',v.lang)],['设备',word('dev',v.dev)]].map(([l,x])=>el('td',{'data-l':l,...(x==='–'&&{class:'no'})},x)))));
 $('#log').hidden=!got.length;$('#nolog').hidden=!!got.length;$('#more').hidden=got.length<=8;$('#more').textContent=all?'只看最近 8 次':`显示全部 ${got.length} 次`};
 $$('[data-d]').forEach(b=>b.onclick=()=>{days=+b.dataset.d;all=false;draw()});$('#more').onclick=()=>{all=!all;draw()};
 /* the visits now on screen, one per row; a leading = + - @ is quoted so a spreadsheet won't run it */
-$('#csv').onclick=()=>{const q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',rows=[['时间','来源','地区','语言','设备','看到服务','询问的服务','打开的作品','想联系你'],...now.map(v=>[stamp(v.t),v.src,v.reg,word('lang',v.lang),word('dev',v.dev),v.saw?'是':'否',v.asks.map(x=>word('asks',x)).join('、'),v.demos.map(x=>word('demos',x)).join('、'),v.mail?'是':'否'])];
-const a=el('a',{download:(SAMPLE?'示例-':'')+'leaves-'+stamp(new Date()).slice(0,10)+'.csv',href:URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-const size=new ResizeObserver(()=>{if(now.length)chart()});draw();size.observe($('#days'));document.fonts?.ready.then(chart);
+$('#csv').onclick=()=>{const box=document.body.classList.contains('t-inbox'),q=x=>'"'+String(x).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"',rows=box?[['时间','类型','姓名','公司','邮箱','需要','开始','内容','语言','状态','备注'],...listed().map(m=>[stamp(m.at),KIND[m.kind],m.name,m.biz,m.email,needs(m),START[m.start]||'',m.msg,word('lang',m.lang),STATE[m.status],m.note])]:[['时间','来源','地区','语言','设备','看到服务','询问的服务','打开的作品','想联系你'],...now.map(v=>[stamp(v.t),word('src',v.src),word('reg',v.reg),word('lang',v.lang),word('dev',v.dev),v.saw?'是':'否',v.asks.map(x=>word('asks',x)).join('、'),v.demos.map(x=>word('demos',x)).join('、'),v.mail?'是':'否'])];
+const a=el('a',{download:(SAMPLE?'示例-':'')+'leaves-'+(box?'留言-':'访问-')+stamp(new Date()).slice(0,10)+'.csv',href:URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+/* ---- Messages ---- */
+const KIND={enquiry:'问询',message:'留言'},STATE={new:'新',replied:'已回复',active:'进行中',done:'已结束'},START={now:'这个月',soon:'1 到 3 个月内',later:'先了解一下'};let kind='',open=null;
+const needs=m=>m.need.map(x=>({unsure:'还不确定',message:'只是留言'})[x]||word('asks',x)).join('、'),when=d=>{const n=new Date(),same=d.toDateString()===n.toDateString();return same?'今天 '+stamp(d).slice(11):stamp(d).slice(d.getFullYear()===n.getFullYear()?5:0,16)};
+const listed=()=>{const f=$('#find').value.trim().toLowerCase();return MAIL.filter(m=>(!kind||m.kind===kind)&&(!f||[m.name,m.email,m.biz,m.msg,m.note].join('\n').toLowerCase().includes(f)))};
+const list=()=>{const a=listed(),n=MAIL.filter(m=>m.status==='new').length;$('#fresh').textContent=n;$('#fresh').hidden=!n;$('#fresh').title=n+' 条新的';$$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+$('#ls').replaceChildren(...(a.length?a.map(m=>el('button',{type:'button',...(m.id===open&&{'aria-current':'true'}),on:()=>{open=m.id;$('#mb').classList.add('open');list();read()}},el('b',{},m.name),el('time',{},when(m.at)),el('span',{class:'wh'},KIND[m.kind]+(m.kind==='enquiry'?'：'+needs(m):'')),el('span',{class:'tag '+m.status},STATE[m.status]),el('span',{class:'ex'},m.msg.replace(/\s+/g,' ')))):[el('p',{class:'empty'},MAIL.length?'没有符合的留言。':'还没有人留言。')]))};
+const read=()=>{const m=MAIL.find(x=>x.id===open),d=$('#md');if(!m){$('#mb').classList.remove('open');d.replaceChildren(el('p',{class:'empty'},'从左边选一条来看。'));return}
+const oops=el('p',{class:'bad',role:'alert',hidden:''}),fail=()=>{oops.textContent='没有保存成功，请再试一次。';oops.hidden=false},v=ALL.find(x=>x.id===m.visit);
+const RE={en:['Your enquiry to Leaves','Hi '+m.name+',','You wrote:'],zh:['关于你给 Leaves 的询问',m.name+'，你好：','你写的是：'],fr:['Votre demande à Leaves','Bonjour '+m.name+',','Vous avez écrit :']}[m.lang];
+const mail='mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent(RE[0])+'&body='+encodeURIComponent([RE[1],'','','',RE[2],...m.msg.split('\n').map(x=>'> '+x)].join('\r\n'));
+const copy=el('button',{class:'btn',type:'button',on:async()=>{try{await navigator.clipboard.writeText(m.email);copy.textContent='已复制';setTimeout(()=>copy.textContent='复制邮箱',1600)}catch{prompt('',m.email)}}},'复制邮箱');
+const seg=el('div',{class:'seg',role:'group','aria-label':'状态'},...Object.entries(STATE).map(([s,w])=>el('button',{type:'button','aria-pressed':m.status===s,on:async()=>{oops.hidden=true;try{await save(m.id,{status:s});list();if(open===m.id)[...seg.children].forEach((b,i)=>b.setAttribute('aria-pressed',Object.keys(STATE)[i]===s))}catch{fail()}}},w)));
+const said=el('span',{class:'ok2','aria-live':'polite'}),note=el('textarea',{rows:3,id:'note',maxlength:5000});note.value=m.note;let t,last=m.note;const keepNote=async()=>{clearTimeout(t);const x=note.value;if(x===last)return;try{await save(m.id,{note:x});last=x;said.textContent=SAMPLE?'示例，不会保存':'已保存';oops.hidden=true}catch{fail()}};note.oninput=()=>{said.textContent='';clearTimeout(t);t=setTimeout(keepNote,900)};note.onblur=keepNote;
+const ask=el('div',{class:'act',hidden:''},el('span',{style:'align-self:center'},'删除后找不回来。'),el('button',{class:'btn',type:'button',on:async()=>{try{await drop(m.id);open=null;list();read()}catch{fail()}}},'确认删除'),el('button',{class:'btn',type:'button',on:()=>{ask.hidden=true;del.hidden=false}},'取消')),del=el('button',{class:'btn',type:'button',css:'width:max-content',on:()=>{ask.hidden=false;del.hidden=true}},'删除这条');
+const facts=[['邮箱',m.email],['公司',m.biz],['需要',m.kind==='enquiry'&&needs(m)],['想什么时候开始',START[m.start]],['语言',word('lang',m.lang)],...(v?[['从哪里来',word('src',v.src)],['地区',word('reg',v.reg)],['看过的作品',v.demos.map(x=>word('demos',x)).join('、')],['设备',word('dev',v.dev)]]:[])].filter(f=>f[1]);
+d.replaceChildren(el('button',{class:'btn back',type:'button',on:()=>{open=null;list();read()}},'返回列表'),el('div',{},el('h2',{},m.name),el('p',{class:'sub'},KIND[m.kind]+'，'+stamp(m.at))),el('p',{class:'said',lang:m.lang},m.msg),el('div',{class:'act'},el('a',{class:'btn full',href:mail},'用邮件回复'),copy),el('div',{},el('p',{class:'lab'},'状态'),seg),el('div',{},el('label',{for:'note'},'给自己的备注',said),note),el('dl',{},...facts.flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)])),oops,del,ask)};
+$$('[data-k]').forEach(b=>b.onclick=()=>{kind=b.dataset.k;list()});$('#find').oninput=list;
+
+/* ---- Start ---- */
+const size=new ResizeObserver(()=>{if(now.length)chart()});
+const tab=()=>{const d=location.hash==='#data';document.body.classList.toggle('t-data',d);document.body.classList.toggle('t-inbox',!d);$$('.tabs a').forEach((a,i)=>i===+d?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#csv').textContent=d?'导出访问':'导出留言';if(d)chart()};addEventListener('hashchange',tab);
+const begin=()=>{$('#login').hidden=true;document.body.classList.add('in-ok');if(innerWidth>800)open=MAIL[0]?.id??null;tab();draw();list();read();size.observe($('#days'));document.fonts?.ready.then(()=>chart())};
+const away=()=>{keep1(null);me=null;location.reload()};$('#out').onclick=()=>{fetch(DB.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:DB.key,Authorization:'Bearer '+me.a}}).catch(()=>{}).finally(away)};
+const enter=async()=>{if(!await db('rpc/is_admin',{method:'POST',body:'{}'}))throw Object.assign(Error('owner'),{status:403});const from=start(180).toISOString();const[a,b]=await Promise.all([pages('visits?select=*&order=at.asc,id.asc&at=gte.'+encodeURIComponent(from)),pages('enquiries?select=*&order=at.desc,id.asc')]);
+ALL=a.map(v=>({...v,t:new Date(v.at)}));MAIL=b.map(m=>({...m,at:new Date(m.at)}));$('#out').hidden=false;try{localStorage.setItem('leaves-mine','1')}catch{}begin()};
+const no=e=>{const p=$('#lerr');p.textContent=e.status===400||e.status===401?'邮箱或密码不对。':e.status===403?'这个账号没有权限看后台。':e.status===429?'试的次数太多，请过一会儿再试。':'连不上数据库，请稍后再试。如果很久没用，可能是 Supabase 暂停了项目。';p.hidden=false};
+if(SAMPLE){ALL=load();MAIL=letters();begin()}else{$('#login').hidden=false;$('#login form').onsubmit=async e=>{e.preventDefault();const b=$('#login [type=submit]');b.disabled=true;$('#lerr').hidden=true;try{await token('password',{email:$('#em').value.trim(),password:$('#pw').value});await enter()}catch(x){me=null;keep1(null);no(x)}b.disabled=false};
+me=saved();if(me)enter().catch(x=>{if([400,401,403].includes(x.status)){me=null;keep1(null)}else no(x)})}
+
 }
 </script>
 </body>
